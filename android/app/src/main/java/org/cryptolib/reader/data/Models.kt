@@ -22,11 +22,17 @@ data class LibraryEntry(
     val artifacts: Map<String, Artifact> = emptyMap(),
 ) {
     val path: String
-        get() = artifacts["json"]?.path ?: artifacts["md"]?.path.orEmpty()
+        get() = preferredReadingArtifact()?.second?.path.orEmpty()
     val isStructuredReview: Boolean
         get() = kind == "eprint-review"
     val isReview: Boolean
         get() = isStructuredReview || kind == "review-document"
+
+    fun preferredReadingArtifact(): Pair<String, Artifact>? = when {
+        isStructuredReview -> artifacts["json"]?.let { "json" to it }
+        artifacts.containsKey("html") -> artifacts["html"]?.let { "html" to it }
+        else -> artifacts["md"]?.let { "md" to it }
+    }
 }
 
 @Serializable
@@ -56,7 +62,9 @@ data class LibraryManifest(
         else -> glossary
     }
 
-    fun findEntry(path: String): LibraryEntry? = allEntries.firstOrNull { it.path == path }
+    fun findEntry(path: String): LibraryEntry? = allEntries.firstOrNull { entry ->
+        entry.path == path || entry.artifacts.values.any { artifact -> artifact.path == path }
+    }
 }
 
 @Serializable
@@ -99,4 +107,5 @@ data class Review(
 sealed interface DocumentContent {
     data class FullReview(val review: Review) : DocumentContent
     data class Markdown(val source: String) : DocumentContent
+    data class Html(val source: String) : DocumentContent
 }

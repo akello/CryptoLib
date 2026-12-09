@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-09T18:25:57Z",
-  "content_version": "15a4c9b3468403dba5a5239a9675e35aed042311f6e068f4c04862502f146ec4",
+  "generated_at": "2026-12-09T20:22:32Z",
+  "content_version": "f94332999e22954eefbcc003bf71fd9096052901fda48548497698b365a0be0e",
   "counts": {
     "reviews": 30,
     "papers": 4,
-    "topics": 4,
+    "topics": 5,
     "glossary": 1
   },
   "reviews": [
@@ -70,8 +70,13 @@
       "artifacts": {
         "md": {
           "path": "content/reviews/archive/crypto_review_2026-11-11_12-03.md",
-          "size_bytes": 8345,
-          "sha256": "a8670b1c17cafb9192d88acb51822958e29dd54a938b3ba3743ce9608a42097b"
+          "size_bytes": 8398,
+          "sha256": "7d553825ccb560c25368cc36325044a70ca81d9b062ce3d077b3fa9a12c528ce"
+        },
+        "html": {
+          "path": "content/reviews/archive/crypto_review_2026-11-11_12-03.html",
+          "size_bytes": 14220,
+          "sha256": "90ace147c54802e9b1417153b24a227a81eb837e426bdfa4d895512d782b5ad8"
         },
         "pdf": {
           "path": "content/reviews/archive/crypto_review_2026-11-11_12-03.pdf",
@@ -104,8 +109,13 @@
       "artifacts": {
         "md": {
           "path": "content/reviews/archive/crypto_review_2026-10-27_11-10.md",
-          "size_bytes": 21110,
-          "sha256": "ae06341b2f27c65ef86d99945159dc3205650270be464fccfa34d17c87e48775"
+          "size_bytes": 21083,
+          "sha256": "5bd1d0338d5fe4e7e66a18ada92d593f2bdf11401305718aa7d716219dc2102e"
+        },
+        "html": {
+          "path": "content/reviews/archive/crypto_review_2026-10-27_11-10.html",
+          "size_bytes": 22425,
+          "sha256": "57bffa8df7dd9d3886dd6efb3e35ac27536bdc0e5f07a0a82804860ffc6c5840"
         },
         "pdf": {
           "path": "content/reviews/archive/crypto_review_2026-10-27_11-10.pdf",
@@ -182,8 +192,13 @@
       "artifacts": {
         "md": {
           "path": "content/reviews/archive/crypto_review_2026-10-13_26.md",
-          "size_bytes": 23203,
-          "sha256": "64f8f8e712a403fdb88fc497dd3a3e23501b2c8c12ca4e52a5f78ebf2d694d09"
+          "size_bytes": 23167,
+          "sha256": "b88cafcc4cf0942c14056819a59d70aeca96c03e6249ed0f80bc68111853e531"
+        },
+        "html": {
+          "path": "content/reviews/archive/crypto_review_2026-10-13_26.html",
+          "size_bytes": 24539,
+          "sha256": "ed0ccad8e43053d880e7f9c782ecdf513eb4ff2f72897d1f2d01f85903a19a4d"
         },
         "pdf": {
           "path": "content/reviews/archive/crypto_review_2026-10-13_26.pdf",
@@ -256,8 +271,13 @@
       "artifacts": {
         "md": {
           "path": "content/reviews/archive/crypto_review_2026-09-29_10-12.md",
-          "size_bytes": 24038,
-          "sha256": "4975deab2e6a6a041d65fd72546c775f0faa83ae1d8c4f42e4947db7d6ffa75e"
+          "size_bytes": 24013,
+          "sha256": "cdc438d7ae092632be2fb1224f3f2eec800018281fd6a932972e254f35597984"
+        },
+        "html": {
+          "path": "content/reviews/archive/crypto_review_2026-09-29_10-12.html",
+          "size_bytes": 25699,
+          "sha256": "1f73f767c6cd147a5f218716ac133b80adb363d5f274b5cd50216e05db870548"
         },
         "pdf": {
           "path": "content/reviews/archive/crypto_review_2026-09-29_10-12.pdf",
@@ -330,6 +350,11 @@
           "path": "content/reviews/paper-analyses/2026-2403_MPC_from_FHE_without_ZKPoKs.md",
           "size_bytes": 9902,
           "sha256": "25fa863b0ba8db0341294048ffc5cfbd23366d8a29c310751de52ef58ea2ba9b"
+        },
+        "html": {
+          "path": "content/reviews/paper-analyses/2026-2403_MPC_from_FHE_without_ZKPoKs.html",
+          "size_bytes": 9978,
+          "sha256": "345a39a27f08b54fe662df32219cbd4bdb061f42ad9081a8f44479b0aa33b423"
         }
       },
       "paper_ids": [
@@ -354,6 +379,11 @@
           "path": "content/reviews/paper-analyses/ESSAY_Ascon_trail_bounds_state_of_the_art.md",
           "size_bytes": 28294,
           "sha256": "b189b2b5a566e734cbcab074b20faeb6d1498743a7476717812ed171eb97df67"
+        },
+        "html": {
+          "path": "content/reviews/paper-analyses/ESSAY_Ascon_trail_bounds_state_of_the_art.html",
+          "size_bytes": 30713,
+          "sha256": "3db20d8a6e755b2092b2e6753adae9bfa846f7312024a4735ceff4fa116c36e3"
         }
       },
       "paper_ids": [
@@ -384,6 +414,11 @@
           "path": "content/reviews/paper-analyses/2022-1377_Ascon_Trail_Bounds.md",
           "size_bytes": 10021,
           "sha256": "082966dd240587ef7e3b21a2359e24c40d6a5006d2b571917817d4663fc10631"
+        },
+        "html": {
+          "path": "content/reviews/paper-analyses/2022-1377_Ascon_Trail_Bounds.html",
+          "size_bytes": 10191,
+          "sha256": "82dc9a6916dd9538c514c9029478b0c247c13ee10eab929dd0cebd7696d1a8cf"
         }
       },
       "paper_ids": [
@@ -405,8 +440,13 @@
       "artifacts": {
         "md": {
           "path": "content/reviews/archive/crypto_review_2026-09-22_28.md",
-          "size_bytes": 23973,
-          "sha256": "b2aa79a5f001ec14dba7fea2c8238352449b3dd932dd683f30f9a020779004d9"
+          "size_bytes": 23938,
+          "sha256": "7bb3b4957101e864a34cf6cbb413d15212803d5eb125797f9dfb4e9881c03eb1"
+        },
+        "html": {
+          "path": "content/reviews/archive/crypto_review_2026-09-22_28.html",
+          "size_bytes": 25608,
+          "sha256": "b11e2322edb5e6c1e0319d81068b983bd130dc0e721a8d5a58423c083ad0f536"
         },
         "pdf": {
           "path": "content/reviews/archive/crypto_review_2026-09-22_28.pdf",
@@ -473,6 +513,11 @@
           "path": "content/reviews/paper-analyses/2026-2225_Breaking_GTLN_Knapsack_LLL.md",
           "size_bytes": 10247,
           "sha256": "e60005fc14a8a0e580292e91f187b1ea008989827ca4edac79cb3f1afd174f95"
+        },
+        "html": {
+          "path": "content/reviews/paper-analyses/2026-2225_Breaking_GTLN_Knapsack_LLL.html",
+          "size_bytes": 10131,
+          "sha256": "64ad90a0d75aa939ef7ca7ec24c79d0de7fdd07879be750212b89ecf272bc505"
         }
       },
       "paper_ids": [
@@ -493,8 +538,13 @@
       "artifacts": {
         "md": {
           "path": "content/reviews/archive/crypto_review_2026-09-15_21.md",
-          "size_bytes": 22778,
-          "sha256": "978b5386ae8b19ca7ccc7af66df357c389b925723f6bb92331c435665c9ba436"
+          "size_bytes": 22694,
+          "sha256": "c828bf73ad6b54a1cdf7b6d611b3ba6ebf54ea19bfa009d9976ee110898c23c7"
+        },
+        "html": {
+          "path": "content/reviews/archive/crypto_review_2026-09-15_21.html",
+          "size_bytes": 24295,
+          "sha256": "fc11bb9e5fd20f4f8855325ee495b00cff2fcf498c8de4c445839c870eaaf0ba"
         },
         "pdf": {
           "path": "content/reviews/archive/crypto_review_2026-09-15_21.pdf",
@@ -562,8 +612,13 @@
       "artifacts": {
         "md": {
           "path": "content/reviews/archive/crypto_review_2026-09-02_14.md",
-          "size_bytes": 20530,
-          "sha256": "1a3cc184e1e6e8e4cb3fa40dc2d664487e90bf0243469de6b0672908d5b56ccc"
+          "size_bytes": 20426,
+          "sha256": "edcedf67e7b54674ad6d7e716dd1db9716d94ae63cc18705e5d92237540a629e"
+        },
+        "html": {
+          "path": "content/reviews/archive/crypto_review_2026-09-02_14.html",
+          "size_bytes": 21890,
+          "sha256": "65251fe07acba54d957200d92836c00a8ce5023955a1bc9577183c250d2f18a1"
         },
         "pdf": {
           "path": "content/reviews/archive/crypto_review_2026-09-02_14.pdf",
@@ -622,6 +677,11 @@
           "path": "content/reviews/paper-analyses/2026-1979_From_Specs_to_Apps_Signal_WhatsApp.md",
           "size_bytes": 13377,
           "sha256": "530bc9554acceccc8e9c7ad85ab66b2c18717f1db54b0fd1159e47656c88ab35"
+        },
+        "html": {
+          "path": "content/reviews/paper-analyses/2026-1979_From_Specs_to_Apps_Signal_WhatsApp.html",
+          "size_bytes": 13464,
+          "sha256": "8b6b13530457544443c95eb72f7f97ff96ae7bcd9ccfc904aced82bb7d529e3e"
         }
       },
       "paper_ids": [
@@ -644,6 +704,11 @@
           "path": "content/reviews/paper-analyses/2026-1980_Better_Security_Proofs_X3DH_XHMQV.md",
           "size_bytes": 10943,
           "sha256": "7f2c0bf57c340f47e054d22447ae839102c5fede740275c95024ca9a5fd1641f"
+        },
+        "html": {
+          "path": "content/reviews/paper-analyses/2026-1980_Better_Security_Proofs_X3DH_XHMQV.html",
+          "size_bytes": 11135,
+          "sha256": "3a77a149ca8fe0fe160096ab1e61359196a8ba3c60e6d46ed7a20e42f92cd6d8"
         }
       },
       "paper_ids": [
@@ -664,8 +729,13 @@
       "artifacts": {
         "md": {
           "path": "content/reviews/archive/crypto_review_14days_2026-09-01.md",
-          "size_bytes": 21679,
-          "sha256": "bbc58e90c4e1bd7510e0584391ff40ab7e56b62f461ac013e1d2574d915a87d3"
+          "size_bytes": 21473,
+          "sha256": "e051999fbda50a025b71ca7490f42651aef2b9f4419d7ce1644d207a542c9dbf"
+        },
+        "html": {
+          "path": "content/reviews/archive/crypto_review_14days_2026-09-01.html",
+          "size_bytes": 22828,
+          "sha256": "6bf891482d50caa0410e93514f7e1b3fbedab60bff856aac7a1f14b5a3c3242a"
         },
         "pdf": {
           "path": "content/reviews/archive/crypto_review_14days_2026-09-01.pdf",
@@ -716,8 +786,13 @@
       "artifacts": {
         "md": {
           "path": "content/reviews/paper-analyses/2026-100_BREAKMEIFYOUCAN_NFC.md",
-          "size_bytes": 23590,
-          "sha256": "75aba0a6aaf5db1d43be355c2893cba7abe38ae3a9c7251e21681bcdda826bc5"
+          "size_bytes": 23592,
+          "sha256": "dc647c7576ae24e188549c6c0a8818702cad1e47e81e9b509d29896bd2028bf5"
+        },
+        "html": {
+          "path": "content/reviews/paper-analyses/2026-100_BREAKMEIFYOUCAN_NFC.html",
+          "size_bytes": 23753,
+          "sha256": "00040836701fe9a9ac91746acf5c99b152c9b7755204ec5e4006a3ac390eccb3"
         }
       },
       "paper_ids": [
@@ -738,8 +813,13 @@
       "artifacts": {
         "md": {
           "path": "content/reviews/archive/crypto_review_7days_2026-08-19.md",
-          "size_bytes": 22341,
-          "sha256": "ee4ead784c1963486b48d390b26915e092c15647cc7b2462a6cad00b368ab178"
+          "size_bytes": 22214,
+          "sha256": "bb7ecf0ae8e702f37f00a200d7603073158e0d10f781538503b4fe1828981315"
+        },
+        "html": {
+          "path": "content/reviews/archive/crypto_review_7days_2026-08-19.html",
+          "size_bytes": 23682,
+          "sha256": "e43ffcab9a4dab22c9419e242dbc910eb25aa98fdda4e3ff8fb472c2fa1ef441"
         },
         "pdf": {
           "path": "content/reviews/archive/crypto_review_7days_2026-08-19.pdf",
@@ -797,6 +877,11 @@
           "path": "content/reviews/paper-analyses/2026-484_Signal_Message_Injection.md",
           "size_bytes": 13029,
           "sha256": "a321ab5da321a5ea311f666215116308b265ed9ed4110eb73b5587da35cf4ac3"
+        },
+        "html": {
+          "path": "content/reviews/paper-analyses/2026-484_Signal_Message_Injection.html",
+          "size_bytes": 13156,
+          "sha256": "2c5c460ebd854025a651ca871ca2e3b0a161dcad31322c39e1c003f66e497f07"
         }
       },
       "paper_ids": [
@@ -819,6 +904,11 @@
           "path": "content/reviews/paper-analyses/2026-1657_Ideal_Pseudorandom_Code_Revisited.md",
           "size_bytes": 12317,
           "sha256": "23a0cb229f1113acd6632b05e274b0d1638d23bffbec06adaa5cb0ddad1ff9f3"
+        },
+        "html": {
+          "path": "content/reviews/paper-analyses/2026-1657_Ideal_Pseudorandom_Code_Revisited.html",
+          "size_bytes": 12624,
+          "sha256": "a769c0e311278fe8e613c0b40a0b4851342575c7369ab996b84821121dc02dea"
         }
       },
       "paper_ids": [
@@ -841,6 +931,11 @@
           "path": "content/reviews/paper-analyses/2026-1672_AFS_ARX_Large_State_S-boxes.md",
           "size_bytes": 13800,
           "sha256": "ebaf088bde5339b2f798127fa80263c135e48aec609c97e5b6773b312368ee1a"
+        },
+        "html": {
+          "path": "content/reviews/paper-analyses/2026-1672_AFS_ARX_Large_State_S-boxes.html",
+          "size_bytes": 13926,
+          "sha256": "4210270ac7b0bc772065cc91f40b01e1eddd6b1a6032186d82da76d54386bdd4"
         }
       },
       "paper_ids": [
@@ -861,8 +956,13 @@
       "artifacts": {
         "md": {
           "path": "content/reviews/archive/crypto_review_7days_2026-08-12.md",
-          "size_bytes": 22622,
-          "sha256": "2a65e0153b88a2ff8bfadf0240fbf874ac60ad0821353000502684133a58eaba"
+          "size_bytes": 22538,
+          "sha256": "4f4d708e5d343fa927a6408263642241a5f3810b606f171bdac4abc4866eb20f"
+        },
+        "html": {
+          "path": "content/reviews/archive/crypto_review_7days_2026-08-12.html",
+          "size_bytes": 24213,
+          "sha256": "de6ea196183ac41917e5355659c0e4ff186ba06cd07f64506f9d1bb4a8c6ea0f"
         },
         "pdf": {
           "path": "content/reviews/archive/crypto_review_7days_2026-08-12.pdf",
@@ -917,8 +1017,13 @@
       "artifacts": {
         "md": {
           "path": "content/reviews/archive/crypto_review_7days_2026-08-03.md",
-          "size_bytes": 18306,
-          "sha256": "bed0b600c7360bed1c0544cf4230a2d489f8643ffe9b14e19916b6108f09efc8"
+          "size_bytes": 18187,
+          "sha256": "8dd2b7fbfb564a6f5c38ba31b3071ec72e26a3c5cbbfe792fc3e335ad911de9f"
+        },
+        "html": {
+          "path": "content/reviews/archive/crypto_review_7days_2026-08-03.html",
+          "size_bytes": 19572,
+          "sha256": "5056721f1d6538fade7835d626d50c37b3210d5789cbe5a8276d332c5f14bcfd"
         },
         "pdf": {
           "path": "content/reviews/archive/crypto_review_7days_2026-08-03.pdf",
@@ -967,8 +1072,13 @@
       "artifacts": {
         "md": {
           "path": "content/reviews/archive/crypto_review_7days_2026-07-15.md",
-          "size_bytes": 25646,
-          "sha256": "370c203ff5a42c0835e0c0a786a2254a5bab4c6356f9c13c1aa1e7a9bcc0cfc5"
+          "size_bytes": 25788,
+          "sha256": "a2b9351bdeb755b072401f7771656e857905439fb5de805ffb5fb8bb97affbb3"
+        },
+        "html": {
+          "path": "content/reviews/archive/crypto_review_7days_2026-07-15.html",
+          "size_bytes": 27598,
+          "sha256": "d79886c9d24e20b78852c86caeae4a331d5131292f9926de97b1d339d0c642ed"
         },
         "pdf": {
           "path": "content/reviews/archive/crypto_review_7days_2026-07-15.pdf",
@@ -1033,6 +1143,11 @@
           "size_bytes": 18788,
           "sha256": "2303cbc1b9031f3d1299976e965c02b66b20a21921b9688bbfa26c47d14f6a07"
         },
+        "html": {
+          "path": "content/reviews/on-extending-integral-distinguishers.html",
+          "size_bytes": 118515,
+          "sha256": "5efb07f4edf08a144cbaa88ee8a6206d84b57492b78b97c60e2a519933e8fce3"
+        },
         "pdf": {
           "path": "content/reviews/on-extending-integral-distinguishers.pdf",
           "size_bytes": 96652,
@@ -1059,8 +1174,13 @@
       "artifacts": {
         "md": {
           "path": "content/reviews/archive/crypto_review_10days_2026-07-07.md",
-          "size_bytes": 25202,
-          "sha256": "6ace214ab983c870c086a3ec296b94a6c4105eb2d093fff852908d62ff93b489"
+          "size_bytes": 25592,
+          "sha256": "131eba719b371c448f9f639e5effd7de8d987d2f88eb4a8da4d5aee3dca0d633"
+        },
+        "html": {
+          "path": "content/reviews/archive/crypto_review_10days_2026-07-07.html",
+          "size_bytes": 30585,
+          "sha256": "88e464103cee9370685d19f0763ddd50db0227fa15fa61e476f497f619f46343"
         },
         "pdf": {
           "path": "content/reviews/archive/crypto_review_10days_2026-07-07.pdf",
@@ -1084,8 +1204,13 @@
       "artifacts": {
         "md": {
           "path": "content/reviews/archive/crypto_review_week_2026-06-30.md",
-          "size_bytes": 18490,
-          "sha256": "4a61b791ce567aa02712b1a96df87540f575781f00d7f883a2c8d95d204577c0"
+          "size_bytes": 18878,
+          "sha256": "0cd25aaa89ea09505ccc578f83c6f667808d533fb934f11a38642bb72624e2ec"
+        },
+        "html": {
+          "path": "content/reviews/archive/crypto_review_week_2026-06-30.html",
+          "size_bytes": 26504,
+          "sha256": "1b726205e8a0d9ed3068b621715c2d36db2001933fd548ad7607afb14613e49b"
         },
         "pdf": {
           "path": "content/reviews/archive/crypto_review_week_2026-06-30.pdf",
@@ -1112,6 +1237,11 @@
           "path": "content/reviews/gai-physical-layer-security.md",
           "size_bytes": 28602,
           "sha256": "fb096e8d59ac782fc19b87ac157d2335d28bc7e44f58a9be4fe941da2199ff9a"
+        },
+        "html": {
+          "path": "content/reviews/gai-physical-layer-security.html",
+          "size_bytes": 30792,
+          "sha256": "38e223299352f690dcae45662c41ce003e46f84c90eb572e0b9dab1df32959a3"
         }
       },
       "paper_ids": []
@@ -1131,8 +1261,13 @@
       "artifacts": {
         "md": {
           "path": "content/reviews/schnorr_vs_elgamal.md",
-          "size_bytes": 19947,
-          "sha256": "053cf6c7662694ec7f6145580342ba569fef65bad0dcb813dff1e3d021cec346"
+          "size_bytes": 22086,
+          "sha256": "3b19740ae5e9e06179cd927e3cec4d9829f47a001b4fff7f6f04a46677ddd3a9"
+        },
+        "html": {
+          "path": "content/reviews/schnorr_vs_elgamal.html",
+          "size_bytes": 223523,
+          "sha256": "cd59b554727722ee3b118d49a6fe0f4a4ac6c83f891456ba5e0b90a89ea9286b"
         },
         "pdf": {
           "path": "content/reviews/schnorr_vs_elgamal.pdf",
@@ -1158,8 +1293,13 @@
       "artifacts": {
         "md": {
           "path": "content/reviews/schnorr_vs_elgamal_EN.md",
-          "size_bytes": 18133,
-          "sha256": "506de701224b366ec6c7853bc089e718763eb064a47f4a472bf149cfae145e97"
+          "size_bytes": 17081,
+          "sha256": "c13f029dbe9e7e56e67a9d4231b5f28e30f56951637e3ab4e142995594c2f105"
+        },
+        "html": {
+          "path": "content/reviews/schnorr_vs_elgamal_EN.html",
+          "size_bytes": 245811,
+          "sha256": "5f9c1676342aa86dbfa55cc29d37246336707be171a5702259a7410e63ebddf5"
         },
         "pdf": {
           "path": "content/reviews/schnorr_vs_elgamal_EN.pdf",
@@ -1186,6 +1326,11 @@
           "path": "content/reviews/starlink-dtc-kassas-2026.md",
           "size_bytes": 117427,
           "sha256": "c8263fe4ea67adecf022a8b5c2b100052067227161ddf92ef8769fbff59bb054"
+        },
+        "html": {
+          "path": "content/reviews/starlink-dtc-kassas-2026.html",
+          "size_bytes": 124961,
+          "sha256": "ef3bf1817337162aa87d2adb8ee869e00eff7c28f4375ffd9cd8cf7f904bf9d3"
         },
         "pdf": {
           "path": "content/reviews/starlink-dtc-kassas-2026.pdf",
@@ -1216,8 +1361,13 @@
       "artifacts": {
         "md": {
           "path": "content/topics/authenticated_encryption_modes.md",
-          "size_bytes": 17436,
-          "sha256": "48412382c1fa0d9799890a0dffcfa540fdd90de6b2178478be455ba8e9344f23"
+          "size_bytes": 17643,
+          "sha256": "fe8d03e5499a8c04db6271d11ebc9daad9691e9d9ef94ecb92b4157214806059"
+        },
+        "html": {
+          "path": "content/topics/authenticated_encryption_modes.html",
+          "size_bytes": 78964,
+          "sha256": "b5f23b57fdcc9c4478ed6e20c3d2f2170bcc1d8bf40ea266d1e2983154656701"
         }
       }
     },
@@ -1238,8 +1388,45 @@
       "artifacts": {
         "md": {
           "path": "content/topics/birthday_paradox_cryptography.md",
-          "size_bytes": 10445,
-          "sha256": "dc039208c9b7f9cb12864b435ab5f18faea11d46e665b8fa0e953d398169e589"
+          "size_bytes": 10400,
+          "sha256": "38367b3b37f8287f2cd2629bbddc9bd9c1a6331c74fcd592230a69d53ca2b65f"
+        },
+        "html": {
+          "path": "content/topics/birthday_paradox_cryptography.html",
+          "size_bytes": 110831,
+          "sha256": "94c95b4d6172780e4aa8d0ad0b97bf81b2d9423a498e2aada202237e2be78a3d"
+        }
+      }
+    },
+    {
+      "kind": "topic",
+      "title": "Формальные модели стойкости в криптографии: IND, INT, EUF и SUF",
+      "status": "published",
+      "date": "2026-12-09",
+      "summary": "Формальные игры безопасности, преимущество противника, модели конфиденциальности, целостности и неподделываемости, связь с аутентифицированным шифрованием.",
+      "tags": [
+        "security-models",
+        "IND-CPA",
+        "IND-CCA",
+        "INT-CTXT",
+        "EUF-CMA",
+        "SUF-CMA",
+        "AEAD"
+      ],
+      "related": [
+        "content/topics/authenticated_encryption_modes.md",
+        "content/topics/birthday_paradox_cryptography.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/topics/formal_cryptographic_security_models.md",
+          "size_bytes": 35192,
+          "sha256": "3b3eb9d795333185c968b02dd6db200228df097c582e9d2e8a39b84bb89131ef"
+        },
+        "html": {
+          "path": "content/topics/formal_cryptographic_security_models.html",
+          "size_bytes": 265010,
+          "sha256": "fef511a86c9884a92b46127ce60167a89cf00fe2cd237ca88881cf633de92f0c"
         }
       }
     },
@@ -1262,6 +1449,11 @@
           "path": "content/topics/gnss-code-crypto-sources.md",
           "size_bytes": 94033,
           "sha256": "c76e44a8e17c76c0c3e838d4d3355ef8a4a0954a81147e0a4265f0bb7d039c8b"
+        },
+        "html": {
+          "path": "content/topics/gnss-code-crypto-sources.html",
+          "size_bytes": 106778,
+          "sha256": "57caab60a22cf4eb7a6e3c7ba57f2c149c0ddd07ea7021464db420b659ae4bea"
         }
       }
     },
@@ -1284,6 +1476,11 @@
           "path": "content/topics/zero-knowledge-basics.md",
           "size_bytes": 5541,
           "sha256": "901a1621324eef89921dc32ef09eeb964fe1d7f51ac0f076646d5f3da62032b3"
+        },
+        "html": {
+          "path": "content/topics/zero-knowledge-basics.html",
+          "size_bytes": 5315,
+          "sha256": "f2f762d0b61d36f9a56b62844d812f2ae3b7c08b7f26001b682f110af57575c8"
         }
       }
     }
@@ -1307,6 +1504,11 @@
           "path": "content/glossary/soundness.md",
           "size_bytes": 2168,
           "sha256": "f26e4666449c8b31a0f318edd3f89d708635dab96b1a06e137c4dbe3046a955a"
+        },
+        "html": {
+          "path": "content/glossary/soundness.html",
+          "size_bytes": 1780,
+          "sha256": "7c99903777903c81fb04c7723e706831db7fe7c62a03a97201a50f6b5ff54d2e"
         }
       }
     }

@@ -1,0 +1,135 @@
+<h2>Охват обзора</h2>
+<p>Дата: 30.06.2026 | Всего статей: 76</p>
+<p>За последние 7 дней на eprint.iacr.org опубликовано 76 работ по гомоморфному шифрованию (FHE), постквантовой криптографии, многосторонним вычислениям, блокчейну, доказательствам с нулевым разглашением, атакам по сторонним каналам и другим темам. Ниже — наиболее значимые статьи.</p>
+<div class="table-scroll" tabindex="0"><table><thead><tr><th>Тематика</th><th style="text-align:right">Количество</th></tr></thead><tbody><tr><td>Полностью гомоморфное шифрование (FHE)</td><td style="text-align:right">9</td></tr><tr><td>Постквантовая криптография</td><td style="text-align:right">10</td></tr><tr><td>Доказательства с нулевым разглашением / SNARKs</td><td style="text-align:right">6</td></tr><tr><td>Многосторонние вычисления (MPC)</td><td style="text-align:right">8</td></tr><tr><td>Блокчейн / консенсус</td><td style="text-align:right">7</td></tr><tr><td>Атаки по сторонним каналам и fault-атаки</td><td style="text-align:right">5</td></tr><tr><td>Подписи и аутентификация</td><td style="text-align:right">7</td></tr><tr><td>Прочее (теория, hash, протоколы)</td><td style="text-align:right">24</td></tr></tbody></table></div>
+<h2>Полностью гомоморфное шифрование (FHE)</h2>
+<h3>Further Improvements in AES Execution over TFHE: Towards Breaking the 1 sec Barrier</h3>
+<p>Новый подход «Hippogryph» комбинирует LUT-ориентированный метод и p-кодирование для AES над TFHE. Достигнуто 32 с на одном ядре (ранее 46 с) и менее 1 с при умеренном параллелизме. AES — эталонный бенчмарк FHE и кандидат в конкурс NIST по пороговой криптографии.</p>
+<p><strong>Ключевые слова:</strong> TFHE, AES, производительность</p>
+<p>Приближение к барьеру 1 с — практически значимый рубеж для FHE-ускорителей.</p>
+<h3>Efficient Homomorphic Integer Computer from CKKS</h3>
+<p>64-битные целые числа представляются как векторы 4-битных блоков с CKKS-стиль бутстрапингом. 64-битное умножение: 17.9 мс на слот — более чем в 1000x быстрее TFHE-rs. Меняет расстановку сил среди FHE-схем для общих вычислений.</p>
+<p><strong>Ключевые слова:</strong> CKKS, целочисленная арифметика, производительность</p>
+<p>Опровергает мнение, что CKKS плохо подходит для целочисленной арифметики.</p>
+<h3>REED: Chiplet-Based Accelerator for FHE</h3>
+<p>Первый многочиплетный ASIC-ускоритель для FHE. Ускорение до 2991x vs CPU, 1.9x vs монолитных ASIC, снижение стоимости на 50%. Первое тестирование зашифрованного обучения нейросети (DNN).</p>
+<p><strong>Ключевые слова:</strong> FHE, ASIC, чиплеты, аппаратное ускорение</p>
+<h3>IND-CPA^C: Новое понятие безопасности для условного дешифрования в FHE</h3>
+<p>Показано, что ни одна из существующих практических FHE-схем не безопасна при наличии оракула условного дешифрования — возможна полная атака восстановления ключа. Предложен метод защиты через SNARKs.</p>
+<p><strong>Ключевые слова:</strong> FHE, безопасность, атака</p>
+<p>Критически важно: затрагивает все практические FHE-схемы (BGV, BFV, CKKS, TFHE).</p>
+<h3>XBOOT: Free-XOR Gates for CKKS with Applications to Transciphering</h3>
+<p>XOR-операции в CKKS становятся почти бесплатными за счёт отложенного сведения. AES-CKKS transciphering: &gt;1 КБ/с (улучшение в 2.5x); Rasta-CKKS: &gt;2 КБ/с (улучшение в 10x).</p>
+<p><strong>Ключевые слова:</strong> CKKS, XOR, транс-шифрование</p>
+<h2>Постквантовая криптография</h2>
+<h3>Triple Ratchet: Bandwidth Efficient Hybrid-Secure Signal Protocol</h3>
+<p>Новый гибридно-безопасный протокол для мессенджеров на основе Signal. Новая схема Katana сокращает ключ+шифротекст с 2272 до 1416 байт (37% экономия при 192-бит безопасности). Команда Signal активно рассматривает внедрение варианта этой работы в производство.</p>
+<p><strong>Ключевые слова:</strong> Signal, PQ3, Kyber, мессенджеры</p>
+<p>Исключительно высокая практическая значимость — миллиарды пользователей мессенджеров.</p>
+<h3>SQIsign2D-West: The Fast, the Small, and the Safer</h3>
+<p>Вариант SQIsign на 2D-изогениях. NIST уровень I: подпись 80 мс, верификация 4.5 мс — самая быстрая верификация среди всех вариантов SQIsign. Безопасность как у 8D-варианта.</p>
+<p><strong>Ключевые слова:</strong> постквантовые подписи, изогении, NIST</p>
+<h3>KyberSlash: Exploiting Secret-Dependent Division Timings in Kyber</h3>
+<p>Две тайминг-атаки на официальную реализацию ML-KEM (только что стандартизован NIST). На ARM Cortex-M4: ключ восстанавливается за минуты (KyberSlash2) или часы (KyberSlash1). Уязвимости исправлены; предложены методы формальной верификации отсутствия timing-зависимостей.</p>
+<p><strong>Ключевые слова:</strong> ML-KEM, тайминг-атака, боковые каналы</p>
+<p>Урок: стандартизация алгоритма не гарантирует безопасность реализации.</p>
+<h3>MAYO Key Recovery by Fixing Vinegar Seeds</h3>
+<p>Три fault-атаки первого порядка на MAYO (кандидат NIST 1-го раунда) на ARM Cortex-M4. Успешность от 36% до 99% за один запуск. Необходимость контрмер до массового внедрения PQC.</p>
+<p><strong>Ключевые слова:</strong> MAYO, fault-атака, NIST PQC, физические атаки</p>
+<h3>Time-Lock Puzzles from Lattices</h3>
+<p>Первые time-lock пазлы на решётках (постквантовые). Два варианта: шифрование за <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>log</mi><mo>⁡</mo><mi>T</mi></mrow><annotation encoding="application/x-tex">\log T</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em"></span><span class="mop">lo<span style="margin-right:0.01389em">g</span></span><span class="mspace" style="margin-right:0.1667em"></span><span class="mord mathnormal" style="margin-right:0.13889em">T</span></span></span></span> (модель предобработки) и <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mi>T</mi></msqrt></mrow><annotation encoding="application/x-tex">\sqrt{T}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.04em;vertical-align:-0.1133em"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9267em"><span class="svg-align" style="top:-3em"><span class="pstrut" style="height:3em"></span><span class="mord" style="padding-left:0.833em"><span class="mord mathnormal" style="margin-right:0.13889em">T</span></span></span><span style="top:-2.8867em"><span class="pstrut" style="height:3em"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"></path></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1133em"><span></span></span></span></span></span></span></span></span> (обычная модель). Долгожданное решение давно открытой проблемы.</p>
+<p><strong>Ключевые слова:</strong> time-lock, решётки, LWE, постквантовые</p>
+<p>Первая постквантовая замена конструкции на повторном возведении в квадрат.</p>
+<h3>Quantum-Safe Signatureless DNSSEC</h3>
+<p>SL-DNSSEC: замена подписей на KEM+MAC. Снижение трафика и latency на 60-95% vs PQ-подписей, сопоставимо с RSA-2048. Решает проблему IP-фрагментации и TCP-ретрансмиссий.</p>
+<p><strong>Ключевые слова:</strong> DNSSEC, KEM, практическое применение</p>
+<h2>Доказательства с нулевым разглашением и SNARKs</h2>
+<h3>Morgana: A Laconic Circuit Builder</h3>
+<p>Новая SNARK-система с ключами схемы, пропорциональными описанию (а не числу ограничений). Прямое ускорение vs Spartan для R1CS; новый подход к построению zk-VM.</p>
+<p><strong>Ключевые слова:</strong> SNARK, zk-VM</p>
+<h3>CAPSS: Framework for SNARK-Friendly Post-Quantum Signatures</h3>
+<p>Фреймворк для PQ-подписей, оптимизированных для верификации в SNARKs. Для Anemoi: подписи 9-13.3 КБ, R1CS 19-29K — улучшение в 4-6x по размеру и 5-8x по ограничениям vs Loquat.</p>
+<p><strong>Ключевые слова:</strong> постквантовые подписи, SNARKs</p>
+<h3>Quantum One-Wayness of the Single-Round Sponge with Invertible Permutations</h3>
+<p>Доказана квантовая односторонность губчатой конструкции с обратимыми перестановками — открытая проблема для модели SHA-3. Нижняя граница: <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Ω</mi><mo stretchy="false">(</mo><msup><mn>2</mn><mrow><mi>n</mi><mi mathvariant="normal">/</mi><mn>2</mn></mrow></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Omega(2^{n/2})</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.138em;vertical-align:-0.25em"></span><span class="mord">Ω</span><span class="mopen">(</span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.888em"><span style="top:-3.063em;margin-right:0.05em"><span class="pstrut" style="height:2.7em"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span><span class="mord mtight">/2</span></span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span> квантовых запросов.</p>
+<p><strong>Ключевые слова:</strong> SHA-3, постквантовая безопасность, теория</p>
+<p>Закрывает важный пробел в постквантовом обосновании безопасности SHA-3.</p>
+<h3>Foundations of Data Availability Sampling</h3>
+<p>Первые формальные определения и доказательства безопасности для DAS — технологии, которую Ethereum планирует внедрить для масштабирования. Новые конструкции без доверенной настройки.</p>
+<p><strong>Ключевые слова:</strong> DAS, Ethereum, формализация</p>
+<h2>Многосторонние вычисления (MPC)</h2>
+<h3>FOLEAGE: F4-OLE Based MPC for Boolean Circuits</h3>
+<p>Прорыв в предобработке MPC для булевых схем. Коммуникация: <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>⋅</mo><mi>m</mi><mo>+</mo><mi>O</mi><mo stretchy="false">(</mo><msup><mi>N</mi><mn>2</mn></msup><mi>log</mi><mo>⁡</mo><mi>m</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">N\cdot m+O(N^2\log m)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em"></span><span class="mord mathnormal" style="margin-right:0.10903em">N</span><span class="mspace" style="margin-right:0.2222em"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em"></span></span><span class="base"><span class="strut" style="height:0.6667em;vertical-align:-0.0833em"></span><span class="mord mathnormal">m</span><span class="mspace" style="margin-right:0.2222em"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em"></span></span><span class="base"><span class="strut" style="height:1.0641em;vertical-align:-0.25em"></span><span class="mord mathnormal" style="margin-right:0.02778em">O</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.10903em">N</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em"><span style="top:-3.063em;margin-right:0.05em"><span class="pstrut" style="height:2.7em"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em"></span><span class="mop">lo<span style="margin-right:0.01389em">g</span></span><span class="mspace" style="margin-right:0.1667em"></span><span class="mord mathnormal">m</span><span class="mclose">)</span></span></span></span> бит вместо прежних <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Ω</mi><mo stretchy="false">(</mo><msup><mi>N</mi><mn>2</mn></msup><mi>m</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Omega(N^2m)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0641em;vertical-align:-0.25em"></span><span class="mord">Ω</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.10903em">N</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em"><span style="top:-3.063em;margin-right:0.05em"><span class="pstrut" style="height:2.7em"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mord mathnormal">m</span><span class="mclose">)</span></span></span></span>. На одном ядре: &gt;12 млн троек умножения в секунду (2 стороны).</p>
+<p><strong>Ключевые слова:</strong> MPC, булевы схемы, предобработка</p>
+<p>Первое эффективное N-стороннее MPC для булевых схем.</p>
+<h3>SoK: Multiparty Computation in the Preprocessing Model</h3>
+<p>Систематизация 41 протокола MPC с предобработкой. Классификация по примитивам, математической структуре и целевой функции. Ценный справочник для разработчиков.</p>
+<p><strong>Ключевые слова:</strong> MPC, SoK, систематизация</p>
+<h3>Doubly Efficient Fuzzy PSI for High-Dimensional Data (Cosine Similarity)</h3>
+<p>FPHE — первый протокол Fuzzy PSI для косинусного сходства, работающий с 512-мерными данными (лица, эмбеддинги) за несколько минут. Линейная сложность по размерности.</p>
+<p><strong>Ключевые слова:</strong> PSI, биометрия, косинусное сходство, FHE</p>
+<p>Практически важно для приватной биометрической аутентификации и рекомендательных систем.</p>
+<h2>Блокчейн и распределённые протоколы</h2>
+<h3>Shielded CSV: Private and Efficient Client-Side Validation</h3>
+<p>Первая CSV-конструкция с истинной приватностью: лишь 64 байта (nullifier) на транзакцию. Один Schnorr-verify на nullifier; размер доказательства не зависит от истории монеты. 100 транзакций в секунду для Bitcoin при наличии bridging-механизма.</p>
+<p><strong>Ключевые слова:</strong> Bitcoin, приватность, CSV</p>
+<p>Концептуально важная работа: приватность Bitcoin без огромных накладных расходов.</p>
+<h3>BlindPerm: Efficient MEV Mitigation with Encrypted Mempool and Permutation</h3>
+<p>Комбинирует зашифрованный мемпул с рандомизированной перестановкой транзакций. Защита от sandwich и arbitrage MEV-атак практически без накладных расходов (piggyback).</p>
+<p><strong>Ключевые слова:</strong> MEV, Ethereum, мемпул</p>
+<h3>Trustless Bridges via Random Sampling Light Clients</h3>
+<p>Децентрализованный мост между блокчейнами (Polkadot и Ethereum задеплоено). Random Sampling снижает верификации подписей для легких клиентов; gas-стоимость ниже SNARK-подходов.</p>
+<p><strong>Ключевые слова:</strong> мосты, блокчейн, light client, Ethereum, Polkadot</p>
+<h2>Атаки по сторонним каналам и физические атаки</h2>
+<h3>CISELeaks: Leakage Assessment of Cryptographic ISE Prototypes</h3>
+<p>Фреймворк оценки утечек мощности для RISC-V крипто-расширений (RISCV-CRYPTO, XCRYPTO). 7 из 8 функциональных единиц AES/SHA уязвимы на уровне alpha=0.05.</p>
+<p><strong>Ключевые слова:</strong> RISC-V, ISE, боковые каналы, мощность</p>
+<h3>ProbeShooter: A New Practical Approach for Probe Aiming</h3>
+<p>Новая методология EM-локализации утечек для аппаратной криптографии. Работает с многоядерными SoC, адаптируется к неконтролируемым DUT. Проверена на Raspberry Pi 4.</p>
+<p><strong>Ключевые слова:</strong> EM, SoC, локализация утечек</p>
+<h2>Подписи и аутентификация</h2>
+<h3>The Many Faces of Schnorr: Toolkit for Threshold Schnorr Signatures</h3>
+<p>Модульный набор инструментов для проектирования пороговых подписей Schnorr с доказуемой безопасностью. Позволяет комбинировать техники из последних оптимизированных протоколов.</p>
+<p><strong>Ключевые слова:</strong> Schnorr, пороговые подписи, модульный дизайн</p>
+<h3>RSA Blind Signatures with Public Metadata</h3>
+<p>Расширение слепых RSA-подписей для привязки к публичным метаданным. Применяется в анонимных токенах, рекламных измерениях, VPN. Предложено как IRTF Internet Draft; уже задеплоено.</p>
+<p><strong>Ключевые слова:</strong> RSA, слепые подписи, анонимные токены</p>
+<h3>Provable Security Analysis of the Secure Remote Password Protocol (SRP)</h3>
+<p>Первый формальный UC-анализ SRP — протокола, используемого в Apple Homekit, 1Password, Telegram. Доказана безопасность против пассивных (CDH) и активных (новое допущение aSDH) атак.</p>
+<p><strong>Ключевые слова:</strong> SRP, UC-безопасность, PAKE, Apple, Telegram</p>
+<p>Долгожданный результат: SRP используется миллиардами устройств без формальных доказательств.</p>
+<h3>DSKE: Digital Signature with Key Extraction</h3>
+<p>Новая примитива: при превышении порога подписей секретный ключ раскрывается. Применения: RLN (анти-спам), GroupForge (отрицаемые подписи — замена Keyforge).</p>
+<p><strong>Ключевые слова:</strong> подписи, извлечение ключа, отрицаемость, спам</p>
+<h2>Также примечательные работы</h2>
+<ul>
+<li><strong>Decompose and Conquer: ZVP Attacks on GLV Curves.</strong> Атака нулевых точек на Bitcoin secp256k1: восстановление 63% приватного ключа.</li>
+<li><strong>Hash-Based Multi-Signatures for Post-Quantum Ethereum.</strong> Семейство хэш-основанных схем как PQ-замена BLS для консенсуса Ethereum PoS.</li>
+<li><strong>Advancements in Distributed RSA Key Generation.</strong> Вероятность принятия теста Бонэ-Франклина — не более 1/4 (а не 1/2): вдвое меньше итераций.</li>
+<li><strong>More Efficient Lattice-Based Electronic Voting from NTRU.</strong> Снижение размера шифротекста в 5.3x, трафика в 2.5x vs лучшего аналога (CCS 2023).</li>
+<li><strong>Skyscraper: Fast Hashing on Big Primes.</strong> 135 нс на элемент 256-бит поля — лишь в 3x медленнее SHA-256, тогда как конкуренты в 1000x.</li>
+<li><strong>SoK: Trusted Setups for Powers-of-Tau Strings.</strong> Систематизация доверенных настроек для zk-SNARK церемоний.</li>
+<li><strong>Registered ABE and Adaptively-Secure Broadcast Encryption from Succinct LWE.</strong> Первая схема broadcast encryption с адаптивной безопасностью из решёточных допущений.</li>
+</ul>
+<h2>Итоги</h2>
+<p>Несколько ключевых трендов недели:</p>
+<ul>
+<li>FHE взрослеет: CKKS обошёл TFHE-rs для 64-битной арифметики на 3 порядка; первый chiplet-ускоритель открывает путь к дешёвым ASIC; однако IND-CPA^C показал новый класс уязвимостей.</li>
+<li>Signal/мессенджеры: Triple Ratchet — редкий случай академической работы с прямым путём в продакшн: команда Signal рассматривает внедрение.</li>
+<li>ML-KEM: KyberSlash показывает, что стандартизация NIST — не конец истории; безопасная реализация по-прежнему критична.</li>
+<li>Ethereum: Foundations of DAS и Shielded CSV — формальное основание для ключевых технологий масштабирования и приватности.</li>
+<li>PQC-переход: Широкий спектр работ (SQIsign2D-West, MAYO, PQ DNSSEC, PQ voting, PQ Ethereum) отражает активную подготовку индустрии.</li>
+</ul>
+<h2>Источники</h2>
+<p><a href="https://eprint.iacr.org/days/7">IACR ePrint Archive</a> · Дата: 30.06.2026 · Всего статей: 76</p>

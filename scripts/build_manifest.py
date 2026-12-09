@@ -55,6 +55,11 @@ def markdown_metadata(path: Path) -> dict[str, Any]:
 
 def document_entry(path: Path, kind: str) -> dict[str, Any]:
     metadata = markdown_metadata(path)
+    artifacts = {"md": file_record(path)}
+    for extension in ("html", "pdf"):
+        artifact = path.with_suffix(f".{extension}")
+        if artifact.is_file():
+            artifacts[extension] = file_record(artifact)
     return {
         "kind": kind,
         "title": metadata["title"],
@@ -63,7 +68,7 @@ def document_entry(path: Path, kind: str) -> dict[str, Any]:
         "summary": metadata.get("summary", ""),
         "tags": metadata.get("tags", []),
         "related": metadata.get("related", []),
-        "artifacts": {"md": file_record(path)},
+        "artifacts": artifacts,
     }
 
 
@@ -89,9 +94,6 @@ def review_entry(path: Path) -> dict[str, Any]:
 def imported_review_entry(path: Path) -> dict[str, Any]:
     entry = document_entry(path, "review-document")
     entry["paper_ids"] = sorted(set(re.findall(r"\b20\d{2}/\d+\b", path.read_text(encoding="utf-8"))))
-    pdf = path.with_suffix(".pdf")
-    if pdf.is_file():
-        entry["artifacts"]["pdf"] = file_record(pdf)
     return entry
 
 

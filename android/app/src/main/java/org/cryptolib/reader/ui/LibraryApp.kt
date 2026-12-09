@@ -349,6 +349,24 @@ private fun Reader(entry: LibraryEntry, state: LibraryUiState, model: MainViewMo
     val context = LocalContext.current
     val review = (state.document as? DocumentContent.FullReview)?.review
     val listState = remember(entry.path) { LazyListState() }
+    val html = (state.document as? DocumentContent.Html)?.source
+    if (html != null && !state.documentLoading && state.documentError == null) {
+        HtmlReader(
+            entry = entry,
+            html = html,
+            showBack = showBack,
+            onBack = model::closeReader,
+            onPdf = entry.artifacts["pdf"]?.let { artifact ->
+                { openExternal(context, joinUrl(state.baseUrl, artifact.path)) }
+            },
+            onExternal = { url -> openExternal(context, url) },
+            related = entry.related.mapNotNull { path -> state.manifest?.findEntry(path) },
+            onRelated = { path ->
+                state.manifest?.findEntry(path)?.let(model::selectEntry)
+            },
+        )
+        return
+    }
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         state = listState,
@@ -467,7 +485,7 @@ private fun ReviewPaperBlock(paper: ReviewPaper, context: Context) {
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun TagRow(tags: List<String>) {
+internal fun TagRow(tags: List<String>) {
     FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.padding(top = 14.dp)) {
         tags.forEach { tag ->
             Surface(color = MaterialTheme.colorScheme.surfaceVariant, shape = MaterialTheme.shapes.small) {
@@ -586,7 +604,7 @@ private fun SourceDialog(initialUrl: String, error: String?, onDismiss: () -> Un
     )
 }
 
-private fun formatDate(value: String?): String {
+internal fun formatDate(value: String?): String {
     if (value.isNullOrBlank()) return ""
     return runCatching {
         LocalDate.parse(value.take(10)).format(DateTimeFormatter.ofPattern("d MMMM yyyy", Locale("ru")))

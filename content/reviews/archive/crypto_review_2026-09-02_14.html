@@ -1,0 +1,123 @@
+<h2>Охват обзора</h2>
+<p>Главные темы периода: практичная непрофилированная side-channel атака на ML-DSA (Dilithium) даже с маскированием; NP-трудность задач на идеальных решётках и новое ускорение точной SVP (фундамент стойкости решётчатой PQC); продолжение активной McEliece-дискуссии (решён челлендж TII-254); и атаки на целостность E2E-шифрованных Proton Docs/Sheets. Всего свежих статей 2026 года на eprint с прошлого обзора (2–14 сентября): 81. В обзор включены 28 наиболее содержательных, из них 10 отмечены как ключевые. Включены только статьи, впервые опубликованные в 2026 году.</p>
+<div class="table-scroll" tabindex="0"><table><thead><tr><th>Категория</th><th style="text-align:right">Статей в обзоре</th></tr></thead><tbody><tr><td>Атаки и криптоанализ</td><td style="text-align:right">7</td></tr><tr><td>Криптографические протоколы</td><td style="text-align:right">6</td></tr><tr><td>Теоретические основы</td><td style="text-align:right">4</td></tr><tr><td>Криптография с открытым ключом</td><td style="text-align:right">4</td></tr><tr><td>Приложения</td><td style="text-align:right">3</td></tr><tr><td>Реализация</td><td style="text-align:right">2</td></tr><tr><td>Симметричная криптография</td><td style="text-align:right">2</td></tr></tbody></table></div>
+<h2>Атаки и криптоанализ</h2>
+<h3>When Module Lattice Leaks: Horizontal Fusion Attacks on ML-DSA Implementation</h3>
+<p><a href="https://eprint.iacr.org/2026/1904">IACR ePrint 2026/1904</a> · 2026-09-11</p>
+<p>Атаки по побочному каналу на реализацию ML-DSA (Dilithium, стандарт NIST). Опровергает распространённое допущение, что непрофилированные атаки требуют многих трасс: horizontal fusion attacks делают восстановление ключа практичным по малому числу трасс даже против маскированных реализаций. Значимо для практической безопасности массово внедряемого постквантового стандарта подписи.</p>
+<blockquote>
+<p><strong>Выбор редакции.</strong> Атаки: практичная непрофилированная атака по побочному каналу на ML-DSA (Dilithium) даже против маскирования — прямая угроза реализациям стандарта NIST.</p>
+</blockquote>
+<h3>Data-strophy: When Your Integrity Goes Wild, So Does Your Data!</h3>
+<p><a href="https://eprint.iacr.org/2026/1994">IACR ePrint 2026/1994</a> · 2026-09-14</p>
+<p>Анализ криптографического дизайна Proton Docs/Sheets (популярный privacy-сервис с заявленным сквозным шифрованием). Демонстрирует три атаки на целостность совместного редактирования документов на основе разбора открытого веб-клиента. Реальная угроза для пользователей, полагающихся на E2E-гарантии Proton.</p>
+<blockquote>
+<p><strong>Выбор редакции.</strong> Атаки: три атаки на целостность E2E-шифрованных Proton Docs/Sheets — практическая значимость для реального privacy-сервиса.</p>
+</blockquote>
+<h3>Quantum Discrete Logarithms on Elliptic Curves with Fewer Logical Qubits and Toffoli Gates</h3>
+<p><a href="https://eprint.iacr.org/2026/2014">IACR ePrint 2026/2014</a> · 2026-09-14</p>
+<p>Квантовый алгоритм для ECDLP над n-битным простым полем с уменьшенным числом логических кубитов и Toffoli-вентилей по сравнению с прежними конструкциями (снижает ведущий член по кубитам и до почти-квадратичного число Toffoli). Строит точный in-place модулярный инвертер. Уточняет ресурсные оценки квантовой угрозы для ECC.</p>
+<blockquote>
+<p><strong>Выбор редакции.</strong> Атаки: улучшённые ресурсные оценки квантовой атаки на ECDLP (меньше кубитов и Toffoli) — уточняет горизонт квантовой угрозы для ECC.</p>
+</blockquote>
+<h3>Breaking ACDGV MinRank Gabidulin encryption schemes over matrix codes</h3>
+<p><a href="https://eprint.iacr.org/2026/972">IACR ePrint 2026/972</a> · 2026-09-14</p>
+<p>Криптоанализ схем шифрования Enhanced Gabidulin Matrix Codes (EGMC) на основе задачи MinRank над матричными кодами — взлом недавно предложенного направления rank-based постквантовой криптографии.</p>
+<h3>Two-Anchor Holdout/Hermite: Solving the TII-254 McEliece Key Recovery Challenge</h3>
+<p><a href="https://eprint.iacr.org/2026/1986">IACR ePrint 2026/1986</a> · 2026-09-11</p>
+<p>Решение задачи-вызова TII-254 по восстановлению ключа McEliece — на данный момент самой сложной решённой задачи по оригинальной brute-force метрике. Продолжение активной осенней McEliece-дискуссии: практическая демонстрация возможностей новых атак восстановления ключа на конкретных параметрах. McEliece-трек — Атаки: решение сложнейшего на сегодня McEliece-челленджа TII-254; вместе с 2026/1984 продолжает активную осеннюю дискуссию по кодовой криптографии.</p>
+<h3>Improving GIJS Key Recovery for Classic McEliece</h3>
+<p><a href="https://eprint.iacr.org/2026/1984">IACR ePrint 2026/1984</a> · 2026-09-11</p>
+<p>Улучшение атаки восстановления ключа GIJS на Classic McEliece (стандарт NIST) — ещё один вклад в интенсивную серию McEliece-работ последних недель, уточняющий практические границы стойкости.</p>
+<h3>Efficient Polynomial System Solving via Dixon Resultants: Applications to AO Primitives</h3>
+<p><a href="https://eprint.iacr.org/2026/1969">IACR ePrint 2026/1969</a> · 2026-09-14</p>
+<p>Эффективное решение полиномиальных систем через результанты Диксона с приложением к arithmetization-oriented примитивам (ZK-дружественные хеш-функции типа Poseidon/Rescue). Уточняет алгебраическую стойкость примитивов, критичных для SNARK-экосистем.</p>
+<h2>Теоретические основы</h2>
+<h3>NP-Hardness of Ideal Lattice Problems</h3>
+<p><a href="https://eprint.iacr.org/2026/2003">IACR ePrint 2026/2003</a> · 2026-09-13</p>
+<p>Устанавливает worst-case сложность нескольких задач на идеальных решётках (включая SVP и CVP в бесконечной норме) через размерность-сохраняющую детерминированную полиномиальную редукцию из их общих (generic) решётчатых версий. Важный теоретический результат: идеальные решётки (основа Ring/Module-LWE, то есть Kyber/Dilithium) в этой норме не проще общих решёток.</p>
+<blockquote>
+<p><strong>Выбор редакции.</strong> Основания: NP-трудность задач на идеальных решётках (SVP/CVP в ∞-норме) — фундамент под стойкостью Ring/Module-LWE (Kyber, Dilithium).</p>
+</blockquote>
+<h3>Discrete Gaussian Sampling Meets BDGL Decoding: Solving the SVP in Reduced Time</h3>
+<p><a href="https://eprint.iacr.org/2026/1844">IACR ePrint 2026/1844</a> · 2026-09-12</p>
+<p>Продолжение линии улучшений алгоритмов точной SVP (ADRS → GFH → эта работа): совмещает дискретное гауссовское сэмплирование на суперрешётках с BDGL-декодированием, снижая время решения задачи кратчайшего вектора. Часть активной серии работ по асимптотике SVP этой осенью (см. также 2026/1587 из прошлого обзора).</p>
+<blockquote>
+<p><strong>Выбор редакции.</strong> Основания: очередное ускорение алгоритма точной SVP — продолжение серии ADRS→GFH, важно для асимптотических оценок стойкости решёток.</p>
+</blockquote>
+<h3>Separating Pseudorandom Unitaries from Pseudorandom (Function-like) States</h3>
+<p><a href="https://eprint.iacr.org/2026/2002">IACR ePrint 2026/2002</a> · 2026-09-13</p>
+<p>Полное унитарно-оракульное разделение между PRFSG (псевдослучайные функциеподобные состояния) и PRU (псевдослучайные унитары) — устанавливает, что даже сильнейшее понятие состояний не влечёт слабейшее понятие унитаров. Фундаментальный результат для квантовой криптографии.</p>
+<blockquote>
+<p><strong>Выбор редакции.</strong> Основания: разделение PRU от PRFSG — фундаментальный результат квантовой криптографии.</p>
+</blockquote>
+<h3>Scale, Round, Break: Simple Leakage Attacks on Secret Sharing Schemes</h3>
+<p><a href="https://eprint.iacr.org/2026/833">IACR ePrint 2026/833</a> · 2026-09-14</p>
+<p>Простые атаки по утечке на схемы разделения секрета — показывают, что операции масштабирования и округления в некоторых конструкциях создают эксплуатируемые каналы утечки. Уточняет модель безопасности secret sharing при частичной утечке долей.</p>
+<h2>Криптография с открытым ключом</h2>
+<h3>Naor-Yung Transform for IND-CCA Probing Security with Lattice Instantiations</h3>
+<p><a href="https://eprint.iacr.org/2026/459">IACR ePrint 2026/459</a> · 2026-09-14</p>
+<p>Адаптация парадигмы Naor-Yung для достижения IND-CCA стойкости с защитой от probing-атак (side-channel) на решётчатых инстанциациях — совмещает классическую конструкцию CCA-безопасности с устойчивостью к утечкам.</p>
+<h3>Towards Practical Iterative Rejection Sampling: A Compact and Efficient Signature over Module Lattices</h3>
+<p><a href="https://eprint.iacr.org/2026/1991">IACR ePrint 2026/1991</a> · 2026-09-12</p>
+<p>Компактная и эффективная решётчатая подпись на модульных решётках через практичный итеративный rejection sampling — направление на уменьшение размера подписи относительно</p>
+<h3>Dilithium. Large-Universe (Multi-Authority) ABE from LWE</h3>
+<p><a href="https://eprint.iacr.org/2026/1895">IACR ePrint 2026/1895</a> · 2026-09-11</p>
+<p>Attribute-Based Encryption с большим пространством атрибутов и несколькими независимыми центрами выдачи (multi-authority) на основе LWE — постквантовое ABE без доверенного единого центра, ближе к практичному развёртыванию.</p>
+<h3>Bootstrapping via Ring Switching without Slot Recovery</h3>
+<p><a href="https://eprint.iacr.org/2026/1779">IACR ePrint 2026/1779</a> · 2026-09-13</p>
+<p>Новый подход к бутстрэппингу FHE через переключение колец без дорогостоящего восстановления слотов — потенциальное ускорение ключевой операции полностью гомоморфного шифрования.</p>
+<h2>Криптографические протоколы</h2>
+<h3>Better Security Proofs for X3DH and XHMQV</h3>
+<p><a href="https://eprint.iacr.org/2026/1980">IACR ePrint 2026/1980</a> · 2026-09-11</p>
+<p>Улучшенные доказательства безопасности для X3DH (ключевое соглашение Signal, используемое миллиардами) и XHMQV — более тесные и реалистичные гарантии для фундаментального протокола защищённых мессенджеров.</p>
+<blockquote>
+<p><strong>Выбор редакции.</strong> Протоколы: более тесные доказательства безопасности X3DH — фундамента ключевого обмена Signal/WhatsApp (миллиарды пользователей).</p>
+</blockquote>
+<h3>From Specs to Apps: Verifying and Monitoring Models of Signal and WhatsApp</h3>
+<p><a href="https://eprint.iacr.org/2026/1979">IACR ePrint 2026/1979</a> · 2026-09-11</p>
+<p>Восполняет разрыв между формальными гарантиями протокола Signal и его реальными реализациями (WhatsApp, Signal app) через верификацию и мониторинг моделей. Актуально на фоне недавних практических атак на реализацию Signal (см. 2026/484).</p>
+<h3>THED: Threshold Dilithium from FHE</h3>
+<p><a href="https://eprint.iacr.org/2026/638">IACR ePrint 2026/638</a> · 2026-09-13</p>
+<p>Пороговая версия Dilithium (стандарт NIST) на основе FHE — позволяет кворуму участников совместно создавать постквантовую подпись. Особая сложность порогового Dilithium — распараллеливание rejection sampling и генерации шума.</p>
+<blockquote>
+<p><strong>Выбор редакции.</strong> Протоколы: пороговый Dilithium из FHE — постквантовые пороговые подписи для распределённых систем.</p>
+</blockquote>
+<h3>On the (Im)possibility of Asynchronous Proactive Secret Sharing</h3>
+<p><a href="https://eprint.iacr.org/2026/2018">IACR ePrint 2026/2018</a> · 2026-09-14</p>
+<p>Исследует возможность и невозможность асинхронного проактивного разделения секрета — фундаментальный результат для долгосрочно защищённых распределённых систем в асинхронных сетевых условиях.</p>
+<h3>zkAgent: Verifiable LLM Agent Execution via One-Shot Transcript Proofs</h3>
+<p><a href="https://eprint.iacr.org/2026/199">IACR ePrint 2026/199</a> · 2026-09-13</p>
+<p>Проверяемое исполнение LLM-агентов через доказательства транскрипта за один проход — позволяет доказать корректность работы ИИ-агента без раскрытия внутренних данных. Актуальное направление на стыке ZK и агентного ИИ.</p>
+<h3>Bridging the Cryptographic Transition: A Unified Framework for Post-Quantum Key Exchange</h3>
+<p><a href="https://eprint.iacr.org/2026/1992">IACR ePrint 2026/1992</a> · 2026-09-12</p>
+<p>Унифицированный фреймворк для постквантового обмена ключами, охватывающий гибридные и переходные схемы — практический ориентир для организаций, планирующих миграцию на PQC.</p>
+<h2>Реализация</h2>
+<h3>Storing Less in-the-Head: An Area-Efficient Hardware Architecture for SDitH-v2</h3>
+<p><a href="https://eprint.iacr.org/2026/938">IACR ePrint 2026/938</a> · 2026-09-14</p>
+<p>Площадно-эффективная аппаратная архитектура для SDitH v2 (кандидат NIST доп. раунда PQC-подписей). Актуально на фоне недавней атаки восстановления ключа на SDitH v2 (2026/1808) — показывает, что направление продолжает активно развиваться и на уровне реализации.</p>
+<h3>Bounded Information: PAC Certification of Multivariate Side-Channel Traces</h3>
+<p><a href="https://eprint.iacr.org/2026/1990">IACR ePrint 2026/1990</a> · 2026-09-12</p>
+<p>PAC-сертификация многомерных трасс побочного канала — даёт формальные (в PAC-смысле) гарантии на количество информации, утекающей через side-channel, помогая обосновывать стойкость маскированных реализаций.</p>
+<h2>Приложения</h2>
+<h3>SoK: Private Transformer Inference Across Systems, Models, and Cryptography</h3>
+<p><a href="https://eprint.iacr.org/2026/2005">IACR ePrint 2026/2005</a> · 2026-09-14</p>
+<p>Систематизация знаний (SoK) по приватному инференсу трансформеров — сводит воедино системные, модельные и криптографические подходы к конфиденциальному исполнению LLM. Полезный обзорный ориентир для быстрорастущего направления.</p>
+<blockquote>
+<p><strong>Выбор редакции.</strong> Приложения: SoK по приватному инференсу трансформеров — ориентирующий обзор быстрорастущего направления конфиденциального ИИ.</p>
+</blockquote>
+<h3>Bonsai: Scalable Private Payments</h3>
+<p><a href="https://eprint.iacr.org/2026/1987">IACR ePrint 2026/1987</a> · 2026-09-12</p>
+<p>Масштабируемые приватные платежи — конструкция, нацеленная на сочетание конфиденциальности транзакций с приемлемой производительностью и масштабируемостью.</p>
+<h3>Angular Watermarking: Sharp Leakage Bounds and Public Subspace Validation</h3>
+<p><a href="https://eprint.iacr.org/2026/1989">IACR ePrint 2026/1989</a> · 2026-09-14</p>
+<p>Угловые водяные знаки с точными границами утечки и публичной валидацией подпространства — развитие направления водяных знаков для ИИ-контента (ср. с 2026/1657 из наших разборов) с более сильными формальными гарантиями.</p>
+<h2>Симметричная криптография</h2>
+<h3>Cryptanalysis of the Alternative Mod-2/Mod-3 Weak PRF</h3>
+<p><a href="https://eprint.iacr.org/2026/1982">IACR ePrint 2026/1982</a> · 2026-09-14</p>
+<p>Криптоанализ альтернативной конструкции слабой PRF на смешанной арифметике mod-2/mod-3 — уточняет стойкость этого класса низкоуровневых симметричных примитивов, используемых в MPC-дружественных конструкциях.</p>
+<h3>Parallelized Authenticated Encryption with Tag Combiners</h3>
+<p><a href="https://eprint.iacr.org/2026/1981">IACR ePrint 2026/1981</a> · 2026-09-11</p>
+<p>Распараллеливаемое аутентифицированное шифрование с комбинаторами тегов — направление на повышение пропускной способности AEAD-режимов при сохранении гарантий безопасности.</p>
+<h2>Источники</h2>
+<p>IACR ePrint Archive · <a href="https://eprint.iacr.org/days/14">https://eprint.iacr.org/days/14</a> · Дата формирования: 14 сентября 2026</p>

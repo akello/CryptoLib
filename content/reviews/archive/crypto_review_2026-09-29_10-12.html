@@ -1,0 +1,152 @@
+<h2>Главное</h2>
+<p>заявлены доказуемые субэкспоненциальные алгоритмы для параметрических семейств всех решёточных кандидатов NIST (2026/2386) — асимптотический результат, не снижающий стойкость стандартизированных параметров по признанию авторов. Также: (O)EKE и Masny–Rindal OT не UC-стойки против квантовых противников (2026/2280), Reverse-Bleichenbacher вновь делает атаку на RSA в TLS практичной (2026/2414), подделка Origami из NGCC (2026/2390). Примечание: 2026/1591 (опровергнутый квантовый алгоритм для DCP) обновлён 7 октября с ответом на опровержение 2026/1693 — дискуссия продолжается.</p>
+<h2>Охват обзора</h2>
+<p>Всего свежих статей 2026 года с прошлого обзора (29 сентября – 12 октября): 89. В обзор включены 37 наиболее содержательных, из них 10 отмечены как ключевые. Включены только статьи, впервые опубликованные в 2026 году.</p>
+<div class="table-scroll" tabindex="0"><table><thead><tr><th>Категория</th><th style="text-align:right">Статей в обзоре</th></tr></thead><tbody><tr><td>Криптографические протоколы</td><td style="text-align:right">8</td></tr><tr><td>Атаки и криптоанализ</td><td style="text-align:right">7</td></tr><tr><td>Теоретические основы</td><td style="text-align:right">7</td></tr><tr><td>Криптография с открытым ключом</td><td style="text-align:right">6</td></tr><tr><td>Реализация</td><td style="text-align:right">3</td></tr><tr><td>Приложения</td><td style="text-align:right">3</td></tr><tr><td>Симметричная криптография</td><td style="text-align:right">3</td></tr></tbody></table></div>
+<h2>Атаки и криптоанализ</h2>
+<h3>Provable Subexponential Algorithms for NIST Third-Round Lattice Families</h3>
+<p><a href="https://eprint.iacr.org/2026/2386">IACR ePrint 2026/2386</a> · 2026-10-08</p>
+<p>Доказуемые классические субэкспоненциальные алгоритмы восстановления секрета для растущих параметрических семейств, ассоциированных с решёточными кандидатами NIST третьего раунда: Kyber/ML-KEM, FrodoKEM, SABER, NTRU LPRime, Dilithium/ML-DSA, а также Falcon и NTRU-HPS/HRSS. В режиме полиномиальных модулей и полилогарифмических масштабов коэффициентов одного гауссовского списка (в духе Wagner-подхода Ducas–Engelberts–Loyer, CRYPTO 2025, и decision-LWE алгоритма Han–Gao–Hu 2026) достаточно, чтобы восстанавливать координаты секрета бинарным поиском без перебора остальных; для NTRU-отношений — аффинный slice-поиск. Критическая оговорка самих авторов: результат асимптотический для специального режима параметров и НЕ снижает конкретную стойкость ни одного из фактически стандартизированных наборов параметров. ГЛАВНАЯ ТЕМА (с оговоркой) — Атаки: доказуемые субэкспоненциальные алгоритмы для семейств всех семи решёточных кандидатов NIST. Важно читать точно: результат асимптотический, для режима полиномиальных модулей и полилог-коэффициентов; сами авторы подчёркивают, что конкретная стойкость стандартизированных параметров НЕ снижена. Это теоретическая веха, не практическая угроза.</p>
+<h3>Reverse-Bleichenbacher: Bleichenbacher Attacks are Practical Again</h3>
+<p><a href="https://eprint.iacr.org/2026/2414">IACR ePrint 2026/2414</a> · 2026-10-08</p>
+<p>Классическая padding-oracle атака Блайхенбахера (1998) на RSA PKCS#1 v1.5 сужает интервал открытого текста сверху вниз и требует столько запросов, что практический MITM в TLS нуждался в нескольких уязвимых серверах параллельно. Новый вариант восстанавливает младшие байты первыми и останавливается, как только восстановлен целевой секрет — для TLS PreMasterSecret, занимающего лишь часть открытого текста, число запросов резко падает. Вместе с улучшенными триммерами и оптимизированным покрытием атака снова становится практичной против серверов, сохраняющих RSA-обмен ключами ради обратной совместимости.</p>
+<blockquote>
+<p><strong>Выбор редакции.</strong> Атаки: Reverse-Bleichenbacher возвращает практичность 28-летней атаке на RSA PKCS#1 v1.5 в TLS — восстановление младших байтов первыми резко сокращает число запросов. Ещё один аргумент отключить RSA key exchange.</p>
+</blockquote>
+<h3>The Lattice Isomorphism Problem with Hints</h3>
+<p><a href="https://eprint.iacr.org/2026/2381">IACR ePrint 2026/2381</a> · 2026-10-06</p>
+<p>Стойкость LIP — задачи, лежащей в основе подписи HAWK (кандидат второго раунда NIST по подписям), — при частичной утечке информации о секрете. Аналог «LWE with hints» для LIP: оценивает, насколько side-channel или иная частичная информация снижает сложность.</p>
+<blockquote>
+<p><strong>Выбор редакции.</strong> Атаки: LIP с подсказками — оценка HAWK при частичной утечке.</p>
+</blockquote>
+<h3>Differential-Neural Cryptanalysis of ChaCha and Related ARX Stream Ciphers</h3>
+<p><a href="https://eprint.iacr.org/2026/2382">IACR ePrint 2026/2382</a> · 2026-10-06</p>
+<p>Нейросетевые дифференциальные различители (линия Gohr) для ChaCha и родственных ARX-поточных шифров — расширение методики с блочных шифров на самый распространённый поточный шифр интернета.</p>
+<h3>HOVER: Higher-Order Vanishing Endomorphism Recovery</h3>
+<p><a href="https://eprint.iacr.org/2026/1778">IACR ePrint 2026/1778</a> · 2026-10-08</p>
+<p>Восстановление эндоморфизмов высших порядков через исчезающие соотношения — новый инструмент для криптоанализа изогенийных конструкций.</p>
+<h3>KIFA: Kernel-based Integral Fault Analysis on GIFT-Family Ciphers</h3>
+<p><a href="https://eprint.iacr.org/2026/2410">IACR ePrint 2026/2410</a> · 2026-10-08</p>
+<p>Интегральный fault-анализ на основе ядра для шифров семейства GIFT (основа GIFT-COFB, финалиста NIST LWC).</p>
+<h3>Smoothing the degree of regularity for polynomial systems</h3>
+<p><a href="https://eprint.iacr.org/2026/408">IACR ePrint 2026/408</a> · 2026-10-07</p>
+<p>Уточнение оценок степени регулярности полиномиальных систем — фундаментальный параметр сложности алгебраических атак (XL/F4/F5) на многомерные и AO-примитивы.</p>
+<h2>Криптографические протоколы</h2>
+<h3>Natural Barriers to Quantum Extraction: On the Post-Quantum (In)security of (O)EKE and Masny-Rindal OT</h3>
+<p><a href="https://eprint.iacr.org/2026/2280">IACR ePrint 2026/2280</a> · 2026-10-09</p>
+<p>EKE (Bellovin–Merritt 1992) и Masny–Rindal OT (CCS 2019) — высокоэффективные компиляторы любого KEM в PAKE и OT с опорой только на идеализированные симметричные примитивы, с UC-доказательствами в классической модели и потому — естественные кандидаты в постквантовые PAKE/OT поверх ML-KEM. Доказано, что эта безопасность НЕ переносится на квантовых противников: общее семейство (O)EKE-протоколов и Masny–Rindal OT не UC-стойки против квантовых полиномиальных противников — «естественный барьер» для квантовой экстракции. Напрямую затрагивает OEKE-2F (2026/1331 из наших разборов).</p>
+<blockquote>
+<p><strong>Выбор редакции.</strong> Протоколы: (O)EKE и Masny–Rindal OT не UC-стойки против квантовых противников — удар по самому популярному пути к PQ-PAKE поверх ML-KEM; напрямую касается OEKE-2F (наш разбор 2026/1331).</p>
+</blockquote>
+<h3>Practical and Efficient MPC from FHE, without ZKPoKs</h3>
+<p><a href="https://eprint.iacr.org/2026/2403">IACR ePrint 2026/2403</a> · 2026-10-07</p>
+<p>Практичное MPC на основе FHE без доказательств знания — устраняет дорогой компонент (ZKPoK корректности шифрования), традиционно необходимый для злонамеренной стойкости FHE-based MPC.</p>
+<blockquote>
+<p><strong>Выбор редакции.</strong> Протоколы: практичное MPC из FHE без ZKPoK.</p>
+</blockquote>
+<h3>Perfectly Secure Network-Agnostic MPC Comes for Free</h3>
+<p><a href="https://eprint.iacr.org/2026/377">IACR ePrint 2026/377</a> · 2026-10-08</p>
+<p>Совершенно безопасное MPC, не зависящее от сетевой модели (синхронной/асинхронной), без дополнительной цены относительно MPC под фиксированную модель.</p>
+<h3>Round Optimal MPC With Provable Cheater Identification</h3>
+<p><a href="https://eprint.iacr.org/2026/2393">IACR ePrint 2026/2393</a> · 2026-10-07</p>
+<p>MPC с оптимальным числом раундов и доказуемой идентификацией нарушителя — вместе с 2026/2392 (helper-aided MPC с идентификацией) и 2026/406 (round-optimal IA-MPC) — кластер из трёх работ по identifiable abort за одну неделю.</p>
+<h3>An Analysis of the ITU-T Multiple Cryptographic Algorithms X.509 Extensions for PQC Migration</h3>
+<p><a href="https://eprint.iacr.org/2026/2297">IACR ePrint 2026/2297</a> · 2026-10-08</p>
+<p>Анализ расширений X.509 ITU-T для множественных алгоритмов (гибридные/композитные сертификаты) при PQ-миграции — практически важный разбор стандарта, на который опирается переход PKI.</p>
+<h3>Batched Oblivious Transfer with Square-Root Communication</h3>
+<p><a href="https://eprint.iacr.org/2026/1541">IACR ePrint 2026/1541</a> · 2026-10-12</p>
+<p>Батчевый OT с коммуникацией, пропорциональной квадратному корню из числа инстансов — асимптотическое улучшение базового примитива MPC.</p>
+<h3>Mercury: Fuzzy Private Set Intersection with Logarithmic Communication and Computation</h3>
+<p><a href="https://eprint.iacr.org/2026/2409">IACR ePrint 2026/2409</a> · 2026-10-08</p>
+<p>Нечёткое PSI (пересечение множеств по близости, не по точному равенству) с логарифмической коммуникацией и вычислением — актуально для биометрии и геоданных.</p>
+<h3>SkrrtPIR: Doubly-Stateless Batch PIR from Single-Key RLWE Unpacking</h3>
+<p><a href="https://eprint.iacr.org/2026/2385">IACR ePrint 2026/2385</a> · 2026-10-06</p>
+<p>Дважды бесстейтовый батчевый PIR из распаковки одноключевых RLWE-шифротекстов — продолжение активной PIR-серии.</p>
+<h2>Криптография с открытым ключом</h2>
+<h3>A Universal Forgery Attack on the Origami Signature Scheme from the Public Key Alone</h3>
+<p><a href="https://eprint.iacr.org/2026/2390">IACR ePrint 2026/2390</a> · 2026-10-07</p>
+<p>Origami — многомерная подпись, поданная на китайский конкурс NGCC. Показано, что билинейная конструкция — это Rainbow-подобная схема с открытым центральным отображением: верификационное отображение совпадает с послойным подписывающим в публичном порядке координат, так что публичный ключ даёт эквивалентный секретный, и подделка стоит примерно одно подписание. Продолжение волны криптоанализа NGCC (см. 2026/2232 в прошлом обзоре).</p>
+<blockquote>
+<p><strong>Выбор редакции.</strong> PK: универсальная подделка Origami (NGCC) по одному публичному ключу — продолжение волны взломов китайского конкурса.</p>
+</blockquote>
+<h3>Weighted Batch Threshold Encryption with Efficient DKG</h3>
+<p><a href="https://eprint.iacr.org/2026/2053">IACR ePrint 2026/2053</a> · 2026-10-09</p>
+<p>Взвешенное батчевое пороговое шифрование с эффективной DKG — для mempool-шифрования в PoS-блокчейнах со взвешенными валидаторами.</p>
+<h3>Revisiting Lattice-based Blind Signatures Again</h3>
+<p><a href="https://eprint.iacr.org/2026/2402">IACR ePrint 2026/2402</a> · 2026-10-07</p>
+<p>Очередной пересмотр решёточных слепых подписей — уточнение безопасности/эффективности класса схем, важных для анонимных credentials и e-cash в постквантовом мире.</p>
+<h3>Transient Quantum Resistance, with Application to Ethereum Consensus</h3>
+<p><a href="https://eprint.iacr.org/2026/1660">IACR ePrint 2026/1660</a> · 2026-10-06</p>
+<p>Понятие «временной квантовой стойкости»: конструкции, безопасные против квантового противника лишь в течение ограниченного окна, достаточного для консенсуса — прагматичный путь PQ-миграции Ethereum.</p>
+<h3>Beyond Mosca&#x27;s Heuristic: Supported Is Not Protected in Post-Quantum Migration</h3>
+<p><a href="https://eprint.iacr.org/2026/2318">IACR ePrint 2026/2318</a> · 2026-10-06</p>
+<p>PQ-миграцию обычно отслеживают «по активам» через неравенство Моски и долю «мигрировавших» систем. Авторы предлагают оценивать её по потокам чувствительных данных: каждая ли сессия, несущая данные, защищена квантово-стойким секретом, какие есть свидетельства и что может установить внешний аудитор. «Поддерживается» ≠ «защищено».</p>
+<blockquote>
+<p><strong>Выбор редакции.</strong> PK: «Supported Is Not Protected» — методология аудита PQ-миграции по потокам данных вместо неравенства Моски по активам.</p>
+</blockquote>
+<h3>Post-Quantum Cryptography from Quantum Stabilizer Decoding</h3>
+<p><a href="https://eprint.iacr.org/2026/548">IACR ePrint 2026/548</a> · 2026-10-06</p>
+<p>Новое постквантовое допущение — декодирование квантовых стабилизаторных кодов — как основа криптографических конструкций.</p>
+<h2>Теоретические основы</h2>
+<h3>UC PAKE and Concrete Security</h3>
+<p><a href="https://eprint.iacr.org/2026/2270">IACR ePrint 2026/2270</a> · 2026-10-08</p>
+<p>Конкретная (не асимптотическая) безопасность UC-PAKE — количественные оценки потерь в редукциях для парольных протоколов, в русле tight-доказательств (ср. 2026/1980 для X3DH).</p>
+<h3>Faster Provable Lattice Sieving with Spherical Codes</h3>
+<p><a href="https://eprint.iacr.org/2026/2388">IACR ePrint 2026/2388</a> · 2026-10-07</p>
+<p>Ускорение доказуемого решётчатого решета для γ-SVP при константных факторах аппроксимации через сферические коды — сокращает разрыв между эвристическими и доказуемыми алгоритмами SVP. Часть осенней серии по асимптотике SVP (ср. 2026/1587, 2026/1844).</p>
+<blockquote>
+<p><strong>Выбор редакции.</strong> Основания: быстрее доказуемое решето для γ-SVP — осенняя SVP-серия продолжается.</p>
+</blockquote>
+<h3>Average-Case Hardness of Lattice Problems in Special Genera of Fixed Rank</h3>
+<p><a href="https://eprint.iacr.org/2026/2411">IACR ePrint 2026/2411</a> · 2026-10-08</p>
+<p>Сложность в среднем для задач на решётках в специальных родах фиксированного ранга — развитие линии LIP/genus-based допущений.</p>
+<h3>Separating One-Way Functions from Verifiable Delay Functions</h3>
+<p><a href="https://eprint.iacr.org/2026/2408">IACR ePrint 2026/2408</a> · 2026-10-08</p>
+<p>Разделение односторонних функций и VDF: чёрноящичное построение VDF из OWF невозможно — фундаментальное ограничение для time-based криптографии.</p>
+<blockquote>
+<p><strong>Выбор редакции.</strong> Основания: VDF нельзя построить из OWF чёрным ящиком.</p>
+</blockquote>
+<h3>Barely Sublinear RAM-FHE from Plain LWE</h3>
+<p><a href="https://eprint.iacr.org/2026/2412">IACR ePrint 2026/2412</a> · 2026-10-08</p>
+<p>RAM-FHE (гомоморфные вычисления с произвольным доступом к памяти) с сублинейной сложностью из обычного LWE — без iO или других тяжёлых допущений.</p>
+<h3>Quantum Time-Lock Puzzles in the Quantum Random Oracle Model</h3>
+<p><a href="https://eprint.iacr.org/2026/2387">IACR ePrint 2026/2387</a> · 2026-10-06</p>
+<p>Квантовые time-lock puzzles в QROM — перенос классической конструкции на квантовую модель с квантовым противником.</p>
+<h3>Language Modeling is Monotone Compression</h3>
+<p><a href="https://eprint.iacr.org/2026/2407">IACR ePrint 2026/2407</a> · 2026-10-08</p>
+<p>Теоретическое наблюдение, связывающее языковое моделирование с монотонным сжатием — на стыке теории информации, ML и криптографии.</p>
+<h2>Реализация</h2>
+<h3>New Constructions of Quadratic and Cubic Permutations Admitting Optimal Threshold Implementations</h3>
+<p><a href="https://eprint.iacr.org/2026/2416">IACR ePrint 2026/2416</a> · 2026-10-08</p>
+<p>Квадратичные и кубические перестановки с оптимальными threshold-реализациями — строительные блоки для side-channel-стойких S-блоков с минимальным числом долей.</p>
+<h3>Can We Tolerate Small Side-Channel Leakages: The Role of Registers in Glitch-Stopping Circuits</h3>
+<p><a href="https://eprint.iacr.org/2026/1011">IACR ePrint 2026/1011</a> · 2026-10-08</p>
+<p>Роль регистров в glitch-stopping схемах и допустимость малых утечек — уточнение практики аппаратного маскирования.</p>
+<h3>A Security-Aware PQC Benchmarking Framework on Dual-Core Xtensa Silicon</h3>
+<p><a href="https://eprint.iacr.org/2026/2384">IACR ePrint 2026/2384</a> · 2026-10-06</p>
+<p>Бенчмаркинг PQC на двухъядерном Xtensa (ESP32-класс) с учётом side-channel безопасности — практический ориентир для IoT-развёртываний ML-KEM/ML-DSA.</p>
+<h2>Приложения</h2>
+<h3>CAROUSEL: GPU-Accelerated Private Vector Search via Homomorphic Sketching</h3>
+<p><a href="https://eprint.iacr.org/2026/2302">IACR ePrint 2026/2302</a> · 2026-10-08</p>
+<p>GPU-ускоренный приватный векторный поиск через гомоморфные скетчи — для конфиденциального RAG и рекомендательных систем.</p>
+<h3>The Post-Quantum Cost of Garbled-Circuit Bitcoin Bridges</h3>
+<p><a href="https://eprint.iacr.org/2026/2383">IACR ePrint 2026/2383</a> · 2026-10-06</p>
+<p>Оценка постквантовой стоимости Bitcoin-мостов на garbled circuits (BitVM-класс) — сколько будет стоить сделать их квантово-стойкими.</p>
+<h3>Post-Quantum Dropout-Resilient Verifiable Secure Aggregation for Federated Learning</h3>
+<p><a href="https://eprint.iacr.org/2026/2394">IACR ePrint 2026/2394</a> · 2026-10-07</p>
+<p>Постквантовая проверяемая безопасная агрегация для федеративного обучения с устойчивостью к выбыванию участников.</p>
+<h2>Симметричная криптография</h2>
+<h3>Revisiting Generic Transforms for Committing Authenticated Encryption</h3>
+<p><a href="https://eprint.iacr.org/2026/240">IACR ePrint 2026/240</a> · 2026-10-09</p>
+<p>Пересмотр общих преобразований для committing AE — свойства, ставшего обязательным после атак на partitioning oracle; уточняет, какие generic-обёртки действительно дают key-commitment.</p>
+<blockquote>
+<p><strong>Выбор редакции.</strong> Симметричная: ревизия generic-преобразований для committing AE.</p>
+</blockquote>
+<h3>Hash Function Constructions from Lightweight Block Ciphers for FHE</h3>
+<p><a href="https://eprint.iacr.org/2026/309">IACR ePrint 2026/309</a> · 2026-10-09</p>
+<p>Хеш-функции из лёгковесных блочных шифров, оптимизированные под вычисление внутри FHE — для транс-шифрования и FHE-дружественных протоколов.</p>
+<h3>New infinite families of APN functions from the switching construction in even dimension</h3>
+<p><a href="https://eprint.iacr.org/2026/2401">IACR ePrint 2026/2401</a> · 2026-10-07</p>
+<p>Новые бесконечные семейства APN-функций в чётной размерности через switching-конструкцию — вклад в давнюю задачу о S-блоках с оптимальной дифференциальной равномерностью.</p>
+<h2>Источники</h2>
+<p>IACR ePrint Archive · <a href="https://eprint.iacr.org/days/14">https://eprint.iacr.org/days/14</a> · Дата формирования: 12 октября 2026</p>

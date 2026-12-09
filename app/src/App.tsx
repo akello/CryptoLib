@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
+import remarkMath from 'remark-math'
+import rehypeKatex from 'rehype-katex'
 import {
   ArrowLeft, BookOpen, Check, ChevronRight, CloudOff, Download, ExternalLink,
   FileText, Library, LoaderCircle, Newspaper, RefreshCw, Search, SearchX, WifiOff,
@@ -23,7 +25,28 @@ const markdownComponents = {
   a: ({ href, children }: { href?: string; children?: React.ReactNode }) => (
     <a href={href} target={href?.startsWith('http') ? '_blank' : undefined} rel="noreferrer">{children}</a>
   ),
+  table: ({ children, ...props }: React.ComponentPropsWithoutRef<'table'> & { node?: unknown }) => {
+    delete props.node
+    return (
+      <div className="table-scroll" tabIndex={0}>
+        <table {...props}>{children}</table>
+      </div>
+    )
+  },
+  span: ({ children, ...props }: React.ComponentPropsWithoutRef<'span'> & { node?: unknown }) => {
+    delete props.node
+    return props.className?.split(' ').includes('katex-display') ? (
+      <span className="math-scroll" tabIndex={0}>
+        <span {...props}>{children}</span>
+      </span>
+    ) : <span {...props}>{children}</span>
+  },
 }
+
+const markdownRemarkPlugins = [remarkGfm, remarkMath]
+const markdownRehypePlugins: NonNullable<React.ComponentProps<typeof ReactMarkdown>['rehypePlugins']> = [
+  [rehypeKatex, { throwOnError: true, strict: 'warn', trust: false }],
+]
 
 function Navigation({ section, manifest, onChange, mobile = false }: {
   section: Section
@@ -219,14 +242,14 @@ function Reader({ selection, manifest, onBack, onRelated }: {
           )}
           <section className="source-notes">
             <h2>Источники</h2>
-            <ReactMarkdown remarkPlugins={[remarkGfm]} components={markdownComponents}>{review.source_notes}</ReactMarkdown>
+            <ReactMarkdown remarkPlugins={markdownRemarkPlugins} rehypePlugins={markdownRehypePlugins} components={markdownComponents}>{review.source_notes}</ReactMarkdown>
           </section>
         </div>
       )}
 
       {!loading && !error && markdown && (
         <div className="reader-content markdown-body">
-          <ReactMarkdown remarkPlugins={[remarkGfm]} components={markdownComponents}>{markdown}</ReactMarkdown>
+          <ReactMarkdown remarkPlugins={markdownRemarkPlugins} rehypePlugins={markdownRehypePlugins} components={markdownComponents}>{markdown}</ReactMarkdown>
         </div>
       )}
 

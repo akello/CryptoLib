@@ -63,25 +63,33 @@ class LibraryRepository(private val context: Context) {
     }
 
     suspend fun loadDocument(entry: LibraryEntry): DocumentContent = withContext(Dispatchers.IO) {
-        val artifact = entry.artifacts[if (entry.isStructuredReview) "json" else "md"]
+        val (format, artifact) = entry.preferredReadingArtifact()
             ?: throw IOException("У материала нет читаемого файла")
         val file = safeFile(libraryDir, artifact.path)
-        val cached = if (file.isFile) file.readBytes() else null
-        val bytes = if (cached != null && Hashing.matches(cached, artifact)) {
-            cached
-        } else {
-            fetchBytes(artifact.path).also { downloaded ->
-                if (!Hashing.matches(downloaded, artifact)) {
-                    throw IOException("Контрольная сумма не совпала: ${artifact.path}")
+        val cached = file.takeIf { it.isFile }?.readBytes()?.takeIf { Hashing.matches(it, artifact) }
+        if (cached == null && format == "html" && !isOnline()) {
+            entry.artifacts["md"]?.let { markdownArtifact ->
+                val markdownFile = safeFile(libraryDir, markdownArtifact.path)
+                val markdown = markdownFile.takeIf { it.isFile }?.readBytes()
+                    ?.takeIf { Hashing.matches(it, markdownArtifact) }
+                if (markdown != null) {
+                    return@withContext DocumentContent.Markdown(
+                        stripFrontmatter(markdown.toString(Charsets.UTF_8)),
+                    )
                 }
-                writeAtomic(file, downloaded)
             }
         }
+        val bytes = cached ?: fetchBytes(artifact.path).also { downloaded ->
+            if (!Hashing.matches(downloaded, artifact)) {
+                throw IOException("Контрольная сумма не совпала: ${artifact.path}")
+            }
+            writeAtomic(file, downloaded)
+        }
         val text = bytes.toString(Charsets.UTF_8)
-        if (entry.isStructuredReview) {
-            DocumentContent.FullReview(json.decodeFromString<Review>(text))
-        } else {
-            DocumentContent.Markdown(stripFrontmatter(text))
+        when (format) {
+            "json" -> DocumentContent.FullReview(json.decodeFromString<Review>(text))
+            "html" -> DocumentContent.Html(text)
+            else -> DocumentContent.Markdown(stripFrontmatter(text))
         }
     }
 
@@ -96,7 +104,7 @@ class LibraryRepository(private val context: Context) {
                 val entries = manifest.allEntries
                 onProgress(0, entries.size)
                 entries.forEachIndexed { index, entry ->
-                    val artifact = entry.artifacts[if (entry.isStructuredReview) "json" else "md"]
+                    val (_, artifact) = entry.preferredReadingArtifact()
                         ?: throw IOException("Повреждён манифест: ${entry.title}")
                     val bytes = fetchBytes(artifact.path)
                     if (!Hashing.matches(bytes, artifact)) {

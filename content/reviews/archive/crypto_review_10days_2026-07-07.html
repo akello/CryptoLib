@@ -1,0 +1,126 @@
+<h2>Охват обзора</h2>
+<p>Дата составления: 07.07.2026 | Всего статей: 113</p>
+<p>За 10 дней на eprint.iacr.org опубликовано и обновлено 113 работ. Неделя богата провокационными результатами: оживлённая дискуссия вокруг безопасности HAWK, критические уязвимости в широко применяемых MPC-протоколах (Trident, Fantastic Four, SWIFT), первая пороговая схема для стандартизованного FALCON, а также смелый тезис Жан-Филиппа Омассона о том, что AES, SHA-3 и ChaCha содержат избыточные раунды.</p>
+<div class="table-scroll" tabindex="0"><table><thead><tr><th>Тематика</th><th style="text-align:right">Количество</th></tr></thead><tbody><tr><td>Постквантовая криптография (подписи, KEM, атаки)</td><td style="text-align:right">22</td></tr><tr><td>Многосторонние вычисления (MPC)</td><td style="text-align:right">14</td></tr><tr><td>Блокчейн / атомарные свопы / консенсус</td><td style="text-align:right">12</td></tr><tr><td>Атаки по сторонним каналам и fault-атаки</td><td style="text-align:right">9</td></tr><tr><td>Полностью гомоморфное шифрование (FHE)</td><td style="text-align:right">9</td></tr><tr><td>Доказательства с нулевым разглашением / SNARKs</td><td style="text-align:right">8</td></tr><tr><td>Приватность: DP, федеративное обучение, PSI</td><td style="text-align:right">8</td></tr><tr><td>Симметричная криптография и хэш-функции</td><td style="text-align:right">6</td></tr><tr><td>Прочее (теория, протоколы, приложения)</td><td style="text-align:right">25</td></tr></tbody></table></div>
+<h2>Главные события недели</h2>
+<h3>HAWK Controversy: «Cryptanalysis of HAWK: a Guessing Game» + опровержение</h3>
+<p>Две статьи, вышедшие одновременно, вызвали горячую дискуссию. Nelson et al. заявили о классическом алгоритме восстановления ключа HAWK (постквантовая подпись на LIP) в вероятностное полиномиальное время. Однако уже через несколько дней Саринен показал: Эвристика 4 ошибочна — реальная сложность алгоритма супер-полиномиальная (экспоненциальный масштаб). Авторы атаки признали ошибку. HAWK остаётся безопасным в своей нынешней форме. Работа Сааринена примечательна: он демонстрирует роль ИИ-инструментов в современном криптоанализе — от идеи до реализации за несколько дней.</p>
+<p><strong>Ключевые слова:</strong> HAWK, LIP, постквантовые подписи, криптоанализ</p>
+<blockquote>
+<p><strong>Практический вывод.</strong> Итог: HAWK не взломан. Ошибка в эвристике 4 обнаружена экспериментально с помощью ИИ-инструментов.</p>
+</blockquote>
+<p>Методологически важная история: как быстро сообщество выявило и исправило ошибку.</p>
+<h3>When Trying to Catch Cheaters Breaks the MPC: Уязвимости в Trident, Fantastic Four, SWIFT, Quad</h3>
+<p>Брюггеман и Шнайдер обнаружили критические уязвимости в механизме отложенных пакетных проверок согласованности в нескольких широко используемых MPC-протоколах. Конкретные атаки реконструируют значения на промежуточных проводах, нарушая активную безопасность. Под угрозой: Trident (NDSS&#x27;20), Fantastic Four (USENIX Sec&#x27;21) — включая реализацию в популярном фреймворке MP-SPDZ, а также Quad (PoPETS&#x27;25) и SWIFT (USENIX Sec&#x27;21). Предложено исправление с малыми накладными расходами.</p>
+<p><strong>Ключевые слова:</strong> MPC, активная безопасность, MP-SPDZ, уязвимость</p>
+<blockquote>
+<p><strong>Практический вывод.</strong> Практически важно: MP-SPDZ используется во многих реальных системах. Требуется обновление. Предложенное исправление: единая совместная проверка согласованности вместо порозньных.</p>
+</blockquote>
+<h3>Too Much Crypto (Ж.-Ф. Омассон, обновлено)</h3>
+<p>Провокационный тезис: ChaCha, BLAKE2, SHA-3 и AES используют избыточное число раундов. Предложены варианты с числом раундов до 150% быстрее при сопоставимом практическом профиле безопасности. Автор призывает сделать выбор числа раундов доказательным инженерным решением, а не консервативной константой, унаследованной от дизайна 90-х.</p>
+<p><strong>Ключевые слова:</strong> AES, SHA-3, ChaCha, BLAKE2, дизайн шифров</p>
+<p>Дискуссионная статья от известного криптографа. Вызывает споры об отрасли.</p>
+<h3>Thresholdizing Standardized FALCON Signatures</h3>
+<p>Первый протокол пороговой подписи, совместимый с немодифицированным алгоритмом верификации FALCON (NIST-стандарт с наименьшим размером подписей и ключей среди PQ-алгоритмов). Три технических вклада: адаптация дискретной гауссовской выборки через MPC; анализ расходимости Рени для арифметики с фиксированной точкой; эффективный MPC-протокол для семплера Кляйна с псевдослучайным генератором корреляций. Реализовано для N-стороннего (all-but-one) и 3-стороннего (честное большинство) случаев.</p>
+<p><strong>Ключевые слова:</strong> FALCON, пороговые подписи, MPC, NIST PQC</p>
+<p>Долгожданный результат: FALCON принят NIST, но пороговых схем до сих пор не было.</p>
+<h2>Постквантовая криптография</h2>
+<h3>An Improved Quantum Algorithm for 3-Tuple Lattice Sieving</h3>
+<p>Улучшена квантовая сложность решетчатого просеивания из 3 кортежей. Используется двухуровневое усиление амплитуды с предобработкой центральных точек. Это быстрейший известный квантовый алгоритм для SVP при ограниченной памяти — важный ориентир для выбора размеров параметров постквантовых схем.</p>
+<p><strong>Ключевые слова:</strong> SVP, квантовые атаки, решётки, криптоанализ</p>
+<h3>SUF-CMA SQISign via Canonical Response Encoding</h3>
+<p>Идентифицирован конкретный вектор ковкости в SQIsign v2.0: матрица базисного преобразования может быть отрицательной по модулю, давая другую валидную подпись (аналог малеабельности ECDSA). Предложено минимальное исправление — каноническое кодирование матрицы — и доказано достижение SUF-CMA в квантовой ROM.</p>
+<p><strong>Ключевые слова:</strong> SQIsign, SUF-CMA, постквантовые подписи, малеабельность</p>
+<h3>Analysing the Post-Quantum Security of S/MIME</h3>
+<p>Наличие ML-KEM сертификата не гарантирует PQ-безопасность зашифрованного письма: если есть хотя бы один классический путь к ключу шифрования контента, письмо уязвимо. SMIME-PQCheck — фреймворк аудита, классифицирующий S/MIME объекты по уровню PQ-защиты.</p>
+<p><strong>Ключевые слова:</strong> S/MIME, ML-KEM, постквантовая миграция, email</p>
+<p>Важно для корпораций, мигрирующих почтовую инфраструктуру на PQ-алгоритмы.</p>
+<h3>Improved NTT and CRT-based RNR Blinding for Kyber</h3>
+<p>Улучшенная защита Kyber (ML-KEM) от атак по сторонним каналам и fault-атак: слепое NTT препятствует SASCA-атакам, расширенный CRT/RNR-маскинг ускоряет фазу верификации. Оба механизма совместимы и особенно подходят для IoT-устройств с ограниченными ресурсами.</p>
+<p><strong>Ключевые слова:</strong> Kyber, ML-KEM, NTT, боковые каналы, IoT</p>
+<h3>Low-Stack HAETAE for Memory-Constrained Microcontrollers</h3>
+<p>HAETAE — решетчатая схема подписи, кандидат корейского стандарта. Новая реализация снижает использование стека при подписании с 70-200 КБ до 6-12 КБ через потоковую обработку, раннее отклонение и обратный rANS. Верификация умещается в 12 КБ RAM. Протестировано на ARM Cortex-M4 и RISC-V.</p>
+<p><strong>Ключевые слова:</strong> HAETAE, микроконтроллеры, постквантовые подписи, встраиваемые системы</p>
+<h3>Public-Key Pseudorandom Codes from Distorted McEliece Assumptions</h3>
+<p>Первая конструкция публично-ключевых псевдослучайных кодов (PRC) для бинарного алфавита с устойчивостью к постоянной доле подстановок и псевдослучайностью против суб-экспоненциальных различителей. PRC лежат в основе водяных знаков для генеративных моделей (LLM), которые нельзя удалить даже при модификации части вывода.</p>
+<p><strong>Ключевые слова:</strong> водяные знаки, LLM, McEliece, PRC, постквантовые</p>
+<p>Актуально: надёжные водяные знаки для ИИ-контента — активная область стандартизации.</p>
+<h2>Атаки по сторонним каналам и физические атаки</h2>
+<h3>Key-Recovery Side-Channel Attack on Berlekamp-Massey Decoding in Classic McEliece KEM</h3>
+<p>Template Attack на незащищённую реализацию алгоритма Берлекэмпа-Мэсси в Classic McEliece. Полное восстановление секретного носителя Гоппы — менее чем за 50 секунд (1 трасса на коэффициент). Полином Гоппы восстанавливается алгоритмом Кирщановой-Мэя («Breaking Goppa with hints») менее чем за 1 минуту. Платформа: ARM Cortex-M4 + ChipWhisperer-Lite.</p>
+<p><strong>Ключевые слова:</strong> Classic McEliece, мощность, Template Attack, Cortex-M4</p>
+<blockquote>
+<p><strong>Практический вывод.</strong> Под угрозой незащищённые реализации Classic McEliece, который является финалистом NIST.</p>
+</blockquote>
+<h2>Многосторонние вычисления (MPC)</h2>
+<h3>MCU: Algebraic and Transcendental Function Evaluation in MPC without Preprocessing</h3>
+<p>MCU (Mask-Compute-Unmask) — первый MPC-фреймворк с точным вычислением экспонент и тригонометрических функций без предобработки в константное число раундов. Вспомогательная нечестная некооперирующая сторона вычисляет функцию на замаскированных данных. Умножение: 2 раунда; exp: 8 раундов; sin/cos: 2 раунда.</p>
+<p><strong>Ключевые слова:</strong> MPC, трансцендентные функции, без предобработки, машинное обучение</p>
+<p>Важно для приватного машинного обучения: экспоненты и тригонометрия нужны в нейросетях.</p>
+<h3>MPC with Weighted and Fluid Participation</h3>
+<p>Первые MPC-протоколы с активной безопасностью, поддерживающие одновременно взвешенное участие (разный вес голосов) и динамическое участие (стороны могут входить и выходить). Основа: верифицируемое и проактивное взвешенное секретное разделение (WRSS). Применимо в блокчейн-консенсусе и DAO-управлении.</p>
+<p><strong>Ключевые слова:</strong> MPC, взвешенное участие, динамическое MPC, блокчейн</p>
+<h3>Noisette: Certifying Differential Privacy Mechanisms Efficiently</h3>
+<p>Существующие DP-механизмы предполагают честный сервер при добавлении шума. Noisette — семейство протоколов сертификации выборки шума для дискретных и непрерывных распределений. Первый эффективный протокол для непрерывного DP с строгой гарантией <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi></mrow><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em"></span><span class="mord mathnormal">ε</span></span></span></span>-DP при стандартной арифметике с плавающей точкой. Превосходит SOTA на порядки по времени и коммуникации.</p>
+<p><strong>Ключевые слова:</strong> дифференциальная приватность, MPC, сертификация, FL</p>
+<p>Критически важно для федеративного обучения: нельзя доверять серверу добавлять честный шум.</p>
+<h2>Симметричная криптография и дизайн примитивов</h2>
+<h3>uKNIT: Breaking Round-Alignment for Cipher Design</h3>
+<p>Первый в истории фреймворк дизайна шифров, где каждый раунд может быть совершенно разным (автоматизированная генетическим алгоритмом оптимизация). Пример — uKNIT-BC: низколатентный блочный шифр, превосходящий PRINCEv2 по всем ключевым параметрам одновременно: latency -10%, площадь -17%, энергопотребление -44%, устойчивость к дифференциальному/линейному криптоанализу +10%.</p>
+<p><strong>Ключевые слова:</strong> дизайн шифров, автоматизация, низкая latency, блочный шифр</p>
+<p>Концептуальный прорыв: впервые отказ от парадигмы повторяющейся раундовой функции.</p>
+<h3>Too Much Crypto (Jean-Philippe Aumasson)</h3>
+<p>(см. также раздел 1) AES, ChaCha, BLAKE2, SHA-3 делают больше раундов, чем нужно. Предложены версии до 150% быстрее с сопоставимым практическим уровнем безопасности. Призыв сделать выбор числа раундов доказательным процессом, учитывающим реальный криптоанализ.</p>
+<p><strong>Ключевые слова:</strong> AES, SHA-3, ChaCha, производительность</p>
+<h2>Блокчейн и децентрализованные протоколы</h2>
+<h3>GumSwap: Griefing-Free Universal Multi-Party Atomic Swaps</h3>
+<p>Первый протокол мультистороннего атомарного свопа (кросс-чейн) без griefing-атак и без смарт-контрактов на базовом уровне. Выполнение менее 0.5 с на сторону, снижение gas-расходов в 10.3x по сравнению с контрактными решениями.</p>
+<p><strong>Ключевые слова:</strong> кросс-чейн, атомарные свопы, griefing, адаптор-подписи</p>
+<h3>HedgeSwap: Universal Hedged Atomic Swaps Against Griefing Attacks</h3>
+<p>Дополняет GumSwap двусторонним протоколом с компенсацией (premium) при блокировке активов. Round-based вариант для случаев, когда приемлемые диапазоны premium не пересекаются. Снижение gas в 2.69x vs контрактных решений.</p>
+<p><strong>Ключевые слова:</strong> атомарные свопы, griefing, кросс-чейн</p>
+<h3>Obscura: Privacy on Algorand via LSAG Ring Signatures</h3>
+<p>Протокол приватности для Algorand без zk-SNARKs и без доверенной настройки. Использует LSAG-подписи над BN254, верифицируемые полностью on-chain. Решает проблему бюджета opcode в AVM через pooled inner application calls.</p>
+<p><strong>Ключевые слова:</strong> Algorand, приватность, кольцевые подписи, блокчейн</p>
+<h3>(R)Icy-DVRF: Robust Distributed Verifiable Random Function</h3>
+<p>DVRF на базе FROST с надёжностью и живостью в асинхронной сети. Интеграция обёртки ROAST для обработки нечестных или зависающих участников при сохранении доказательства константного размера.</p>
+<p><strong>Ключевые слова:</strong> VRF, пороговые подписи, случайность, асинхронная сеть</p>
+<h2>Доказательства с нулевым разглашением и протоколы</h2>
+<h3>On Quantum Simulation-Soundness</h3>
+<p>Определена квантовая симуляционная корректность (SS-NIZK): противник может обращаться к симулятору в суперпозиции. Доказано разделение между постквантовой и квантовой безопасностью. Квантовый аналог парадигмы Naor-Yung для IND-CCA шифрования.</p>
+<p><strong>Ключевые слова:</strong> NIZK, квантовая безопасность, ZK, IND-CCA</p>
+<p>Важный теоретический результат для постквантовых ZK-доказательств.</p>
+<h3>Open Problems in List Decoding and Correlated Agreement (Ethereum Proximity Prize)</h3>
+<p>Обзор открытых проблем, актуальных для Proximity Prize Ethereum Foundation: границы list decoding, proximity gaps, correlated agreement для доказательных систем и кодов Рида-Соломона. Авторы: Арнон, Бонэ, Фенци.</p>
+<p><strong>Ключевые слова:</strong> SNARKs, Ethereum, list decoding, Reed-Solomon</p>
+<p>Ethereum Foundation объявил денежный приз за решение этих проблем.</p>
+<h3>Quick Draw Queries: Searchable Encryption via NIKE</h3>
+<p>Новая конструкция SPCHS (Searchable Public-Key Ciphertexts with Hidden Structure) на основе NIKE + симметричных примитивов. Поиск в 250x быстрее паросочетательных схем, шифротекст в 10x меньше. Первые постквантовые SPCHS (решётки, изогении, коды).</p>
+<p><strong>Ключевые слова:</strong> поиск по шифротексту, NIKE, постквантовые, производительность</p>
+<h3>The Most Efficient Protocol for PAKE: All 16 Variants of OEKE-2F</h3>
+<p>Исчерпывающий анализ всех 16 вариантов протокола OEKE-2F (KEM-to-PAKE компилятор, наиболее эффективный PAKE в UC-фреймворке). Доказана UC-безопасность каждого варианта, определены точные требования к KEM для каждого варианта.</p>
+<p><strong>Ключевые слова:</strong> PAKE, KEM, UC-безопасность, постквантовые</p>
+<p>Помогает сообществу выбрать &#x27;правильный&#x27; вариант OEKE-2F для стандартизации.</p>
+<h2>Ключевые статьи из предыдущего 7-дневного обзора</h2>
+<ul>
+<li><strong>Triple Ratchet (Signal, PQ3).</strong> Постквантовый протокол для мессенджеров. Katana сокращает <strong>Kyber ключ+шифротекст с 2272 до 1416 байт.</strong> Команда Signal рассматривает внедрение. [Signal | PQ3 | мессенджеры]</li>
+<li><strong>KyberSlash: тайминг-атаки на ML-KEM.</strong> Два вектора атаки на официальную реализацию <strong>ML-KEM.</strong> Ключ восстанавливается за минуты. Исправлено. [ML-KEM | тайминг | боковые каналы]</li>
+<li><strong>SQIsign2D-West.</strong> Самая быстрая верификация среди вариантов SQIsign: 4.5 мс (NIST уровень I). <strong>Ключевые слова:</strong> SQIsign, изогении</li>
+<li><strong>IND-CPA^C: уязвимость всех FHE-схем.</strong> Все практические FHE-схемы небезопасны при <strong>условном дешифровании.</strong> Предложена защита через SNARKs. [FHE | безопасность]</li>
+<li><strong>FOLEAGE: MPC для булевых схем.</strong> <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>⋅</mo><mi>m</mi><mo>+</mo><mi>O</mi><mo stretchy="false">(</mo><msup><mi>N</mi><mn>2</mn></msup><mi>log</mi><mo>⁡</mo><mi>m</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">N\cdot m+O(N^2\log m)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em"></span><span class="mord mathnormal" style="margin-right:0.10903em">N</span><span class="mspace" style="margin-right:0.2222em"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em"></span></span><span class="base"><span class="strut" style="height:0.6667em;vertical-align:-0.0833em"></span><span class="mord mathnormal">m</span><span class="mspace" style="margin-right:0.2222em"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em"></span></span><span class="base"><span class="strut" style="height:1.0641em;vertical-align:-0.25em"></span><span class="mord mathnormal" style="margin-right:0.02778em">O</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.10903em">N</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em"><span style="top:-3.063em;margin-right:0.05em"><span class="pstrut" style="height:2.7em"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em"></span><span class="mop">lo<span style="margin-right:0.01389em">g</span></span><span class="mspace" style="margin-right:0.1667em"></span><span class="mord mathnormal">m</span><span class="mclose">)</span></span></span></span> бит коммуникации вместо <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><msup><mi>N</mi><mn>2</mn></msup><mi>m</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(N^2m)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0641em;vertical-align:-0.25em"></span><span class="mord mathnormal" style="margin-right:0.02778em">O</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.10903em">N</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em"><span style="top:-3.063em;margin-right:0.05em"><span class="pstrut" style="height:2.7em"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mord mathnormal">m</span><span class="mclose">)</span></span></span></span>. &gt;12 <strong>млн троек/сек на одном ядре.</strong> [MPC | булевы схемы]</li>
+<li><strong>Foundations of Data Availability Sampling.</strong> Первые формальные определения безопасности <strong>для DAS (ключевая технология Ethereum).</strong> [DAS | Ethereum]</li>
+<li><strong>SRP: провабельная UC-безопасность.</strong> Первый формальный анализ SRP (Apple Homekit, <strong>1Password, Telegram).</strong> [SRP | UC | PAKE]</li>
+<li><strong>Time-Lock Puzzles from Lattices.</strong> Первые постквантовые time-lock пазлы. Решает давно <strong>открытую проблему.</strong> [TLP | решётки | LWE]</li>
+</ul>
+<h2>Итоги</h2>
+<p>Ключевые тренды 10-дневного окна:</p>
+<ul>
+<li>HAWK-дискуссия как модель быстрой науки: атака опубликована, опровергнута и <strong>подтверждена авторами — всё за несколько дней.</strong> ИИ-инструменты позволили Сааринену быстро реализовать и опровергнуть алгоритм.</li>
+<li>Критические уязвимости в MPC: Trident, Fantastic Four (MP-SPDZ), SWIFT, Quad — все <strong>содержат ошибки в отложенных проверках.</strong> Требуется немедленное обновление.</li>
+<li>FALCON threshold: последний из основных NIST-алгоритмов получил пороговую схему. Стек постквантовых пороговых подписей теперь практически полон.</li>
+<li>Симметричная крипто пересматривается: uKNIT ломает парадигму повторяющегося раунда; Омассон предлагает сократить раунды в AES/SHA-3/ChaCha — дискуссия продолжается.</li>
+<li>PQ-миграция требует аудита на уровне сообщений: наличие ML-KEM сертификата не <strong>защищает письмо, если есть классические получатели.</strong> S/MIME-аудит необходим.</li>
+<li>Кросс-чейн инфраструктура взрослеет: GumSwap и HedgeSwap решают давние проблемы griefing-атак в атомарных свопах без смарт-контрактов.</li>
+</ul>
+<h2>Источники</h2>
+<p><a href="https://eprint.iacr.org/days/10">IACR ePrint Archive</a> · Дата: 07.07.2026 · Всего статей: 113</p>

@@ -1,0 +1,128 @@
+<h2>Главное</h2>
+<p>Keyber — первая статистическая fault-атака на генерацию ключей ML-KEM, один сбой и далее пассивное наблюдение отказов (2026/2766). Опровергнуты фольклорные «починки» evasive LWE (2026/2792). Доказана оптимальность GGM-конструкции PRF (2026/2803). STIR/SHAKEN — обязательная в США защита телефонии — криптографически несостоятельна (2026/2772). Суперрешёточная серия продолжается (2026/2711, 2761, 2781).</p>
+<h2>Охват обзора</h2>
+<p>Всего свежих статей 2026 года с прошлого обзора (27 октября – 10 ноября): 86. В обзор включены 37 наиболее содержательных, из них 10 отмечены как ключевые. Включены только статьи, впервые опубликованные в 2026 году.</p>
+<div class="table-scroll" tabindex="0"><table><thead><tr><th>Категория</th><th style="text-align:right">Статей в обзоре</th></tr></thead><tbody><tr><td>Атаки и криптоанализ</td><td style="text-align:right">8</td></tr><tr><td>Криптографические протоколы</td><td style="text-align:right">8</td></tr><tr><td>Теоретические основы</td><td style="text-align:right">7</td></tr><tr><td>Реализация</td><td style="text-align:right">6</td></tr><tr><td>Криптография с открытым ключом</td><td style="text-align:right">4</td></tr><tr><td>Симметричная криптография</td><td style="text-align:right">3</td></tr><tr><td>Приложения</td><td style="text-align:right">1</td></tr></tbody></table></div>
+<h2>Атаки и криптоанализ</h2>
+<h3>Keyber: Recovering the Signal by Amplifying the Noise in ML-KEM</h3>
+<p><a href="https://eprint.iacr.org/2026/2766">IACR ePrint 2026/2766</a> · 2026-11-04</p>
+<p>Первая статистическая атака неэффективными сбоями (SIFA) на генерацию ключей ML-KEM (FIPS 203) — прежние fault-атаки целились только в декапсуляцию. Нужен единственный сбой в KeyGen: он добавляет известное значение к вектору ошибки, публичный ключ становится «сбойным», а seed публичной матрицы остаётся целым — каждая последующая декапсуляция несёт известную наведённую ошибку. Атакующий локально инкапсулирует и оставляет только шифртексты, у которых наведённая ошибка пикует ровно в одном коэффициенте; отказ декапсуляции тогда приписывается этому коэффициенту и даёт одно линейное неравенство на секретный ключ — больше сбоев не требуется. Пригодны 0.2–27% инкапсуляций в зависимости от набора параметров.</p>
+<blockquote>
+<p><strong>Главная тема.</strong> Атаки: Keyber — первая SIFA на генерацию ключей ML-KEM (FIPS 203): один сбой в KeyGen, далее только наблюдение отказов декапсуляции без новых сбоев; каждый отказ — линейное неравенство на ключ. Новая поверхность атаки на развёрнутый стандарт.</p>
+</blockquote>
+<h3>Independent Leakage Does Not Save Evasive LWE: Refuting Folklore Fixes in the Private-Coin Setting</h3>
+<p><a href="https://eprint.iacr.org/2026/2792">IACR ePrint 2026/2792</a> · 2026-11-09</p>
+<p>Evasive LWE за последние годы стал опорой множества продвинутых решёточных конструкций (witness encryption и др.), но недавние контрпримеры опровергли его общую private-coin форму. Сообщество пыталось «починить» допущение, ограничив утечку; фольклорная версия требует независимой генерации секретной и целевой матриц вместе с их утечками. Авторы показывают, что и это ограничение не спасает — опровергая фольклорные исправления и ставя под вопрос приложения, на них опирающиеся. Атаки/Основания: независимая утечка не спасает evasive LWE — опровергнуты фольклорные исправления допущения, на котором держится witness encryption из решёток.</p>
+<h3>Repeated Masks, Predictable Splices: Breaking AESpolyW and Its AEAD Applications</h3>
+<p><a href="https://eprint.iacr.org/2026/1424">IACR ePrint 2026/1424</a> · 2026-11-07</p>
+<p>Взлом AESpolyW и построенных на нём AEAD-режимов через повторяющиеся маски и предсказуемые сращивания.</p>
+<h3>Exploiting Matrix-Vector Multiplication in AIMer: Single-Trace Attacks on Key Generation</h3>
+<p><a href="https://eprint.iacr.org/2026/2795">IACR ePrint 2026/2795</a> · 2026-11-06</p>
+<p>Атаки по одной трассе на генерацию ключей AIMer (победитель корейского KpqC) через утечки умножения матрицы на вектор — вторая за осень атака на AIMer после полного алгебраического взлома v2.0 (2026/2235). Параллельно 2026/2779 даёт first-order маскирование AIMer на Cortex-M4. Атаки: single-trace на KeyGen AIMer — вторая атака на победителя KpqC за осень.</p>
+<h3>Filtered merges make deeper representation trees pay: Subset Sum and Meet-LWE</h3>
+<p><a href="https://eprint.iacr.org/2026/2802">IACR ePrint 2026/2802</a> · 2026-11-06</p>
+<p>Фильтрованные слияния делают глубокие деревья представлений выгодными — улучшение алгоритмов для Subset Sum и Meet-LWE (атаки на тернарные LWE/NTRU-секреты).</p>
+<h3>Fast Provable Algorithms for Approximate CVP and Exact SVP on Random q-ary Lattices</h3>
+<p><a href="https://eprint.iacr.org/2026/2711">IACR ePrint 2026/2711</a> · 2026-11-04</p>
+<p>Быстрые доказуемые алгоритмы для приближённого CVP и точного SVP на случайных q-арных решётках — именно тех, что возникают в LWE/SIS. Вместе с 2026/2761 (суперрешёточные методы для SVP/DGS произвольной ширины, worst-case) и 2026/2781 (точный ℓ∞-CVP через евклидову SVP в полиномиальном пространстве) — суперрешёточная серия продолжается третий месяц. Атаки: доказуемые алгоритмы для CVP/SVP на q-арных решётках — суперрешёточная серия (вместе с 2026/2761, 2026/2781) третий месяц подряд.</p>
+<h3>Breaking ... via Adaptive Neuron Clustering in Cryptanalytic Model Extraction</h3>
+<p><a href="https://eprint.iacr.org/2026/2778">IACR ePrint 2026/2778</a> · 2026-11-05</p>
+<p>Адаптивная кластеризация нейронов в криптоаналитическом извлечении моделей — очередное продвижение кластера «криптоанализ нейросетей».</p>
+<h3>Cryptanalysis of Pairing-Based Additive Masking with Prime-Field Secrets</h3>
+<p><a href="https://eprint.iacr.org/2026/2768">IACR ePrint 2026/2768</a> · 2026-11-04</p>
+<p>Криптоанализ аддитивного маскирования на спариваниях с секретами в простом поле.</p>
+<h2>Теоретические основы</h2>
+<h3>SNARKs from LWE via Non-black-box Reductions</h3>
+<p><a href="https://eprint.iacr.org/2026/2805">IACR ePrint 2026/2805</a> · 2026-11-06</p>
+<p>SNARK из LWE через не-чёрноящичные редукции — обход известных барьеров на построение сжатых аргументов из стандартных решёточных допущений. Основания: SNARK из LWE через не-чёрноящичные редукции.</p>
+<h3>The GGM PRF Construction is Optimal</h3>
+<p><a href="https://eprint.iacr.org/2026/2803">IACR ePrint 2026/2803</a> · 2026-11-06</p>
+<p>Полностью чёрноящичные конструкции PRF из PRG: доказано, что классическая GGM-конструкция (Goldreich–Goldwasser–Micali 1984) оптимальна по сложности — закрыт 40-летний вопрос. Основания: GGM-конструкция PRF из PRG оптимальна — закрыт вопрос 1984 года.</p>
+<h3>Separating Pseudorandom Codes from Quantum Random Oracles</h3>
+<p><a href="https://eprint.iacr.org/2026/2774">IACR ePrint 2026/2774</a> · 2026-11-04</p>
+<p>Разделение псевдослучайных кодов (PRC — основа водяных знаков LLM, ср. наш разбор 2026/1657) от квантовых random oracle — ещё одно свидетельство, что PRC не строятся из «классических» примитивов.</p>
+<h3>Complete Fairness in Secure Two-party Computation from Quantum One-Wayness</h3>
+<p><a href="https://eprint.iacr.org/2026/883">IACR ePrint 2026/883</a> · 2026-11-05</p>
+<p>Полная справедливость (fairness) в двусторонних вычислениях из квантовой односторонности — свойство, недостижимое классически для общих функций (Cleve 1986), становится возможным в квантовом мире. Основания: полная fairness в 2PC из квантовой односторонности — невозможное классически (Cleve&#x27;86).</p>
+<h3>Quantum Key Exchange from Public Quantum Money</h3>
+<p><a href="https://eprint.iacr.org/2026/2786">IACR ePrint 2026/2786</a> · 2026-11-05</p>
+<p>Квантовый обмен ключами из публичных квантовых денег — вместе с 2026/2780 (структурированная квантовая трудность из неструктурированных допущений) и 2026/2777 — активная неделя квантовой криптографии.</p>
+<h3>Weights Come Almost for Free in Ramp Threshold Cryptography</h3>
+<p><a href="https://eprint.iacr.org/2026/2793">IACR ePrint 2026/2793</a> · 2026-11-06</p>
+<p>Веса почти бесплатны в ramp-пороговой криптографии — вместе с обновлением 2026/273 (Weighted Cryptography with Weight-Independent Complexity) продвигает взвешенные пороговые схемы.</p>
+<h3>The Maximum Possible Nonlinearity for a Balanced Boolean Function in 10 Variables</h3>
+<p><a href="https://eprint.iacr.org/2026/2797">IACR ePrint 2026/2797</a> · 2026-11-06</p>
+<p>Установлена максимальная нелинейность сбалансированной булевой функции от 10 переменных — закрыт давний открытый вопрос теории булевых функций (с 2026/2799 и 2026/2800 — неделя APN/CCZ-результатов).</p>
+<h2>Криптографические протоколы</h2>
+<h3>Symbolic forward secrecy analysis of ML-KEM</h3>
+<p><a href="https://eprint.iacr.org/2026/2787">IACR ePrint 2026/2787</a> · 2026-11-05</p>
+<p>Символьный анализ forward secrecy ML-KEM (FIPS 203) с FO-преобразованием поверх Kyber.CPAPKE — что именно гарантируют стандарт NIST и сопутствующие публикации в части forward secrecy, проверенное формальными инструментами. Протоколы: формальный (символьный) анализ forward secrecy ML-KEM.</p>
+<h3>More Salt, Please: A Simple Compiler for Post-Quantum Strong aPAKE</h3>
+<p><a href="https://eprint.iacr.org/2026/2798">IACR ePrint 2026/2798</a> · 2026-11-06</p>
+<p>Простой компилятор для постквантового strong aPAKE — на фоне квантовой небезопасности (O)EKE (2026/2280) и свежего round-optimal aPAKE (2026/246) тема PQ-парольной аутентификации стала одной из самых живых.</p>
+<h3>BeaverDam: A Post-Quantum Threshold Key Recovery Protocol from a One-Time Threshold OPRF</h3>
+<p><a href="https://eprint.iacr.org/2026/2794">IACR ePrint 2026/2794</a> · 2026-11-06</p>
+<p>Постквантовое пороговое восстановление ключа из одноразового порогового OPRF — для backup/recovery в кастодиальных системах.</p>
+<h3>Stop Calling Them Provers: The Case for Calling ProVerif and Tamarin Symbolic Protocol Analyzers</h3>
+<p><a href="https://eprint.iacr.org/2026/2683">IACR ePrint 2026/2683</a> · 2026-11-06</p>
+<p>Позиционная заметка: ProVerif и Tamarin — не «доказыватели», а символьные анализаторы протоколов; терминология влияет на то, какие гарантии им приписывают (ср. наш разбор 2026/1979 о разрыве между моделью и реализацией Signal).</p>
+<h3>Archive Certificates for ML-DSA-87 Authorizations from an Exact Bounded Relation</h3>
+<p><a href="https://eprint.iacr.org/2026/2739">IACR ePrint 2026/2739</a> · 2026-11-08</p>
+<p>Архивные сертификаты для авторизаций ML-DSA-87 — долгосрочная доказуемость подписей стандарта NIST.</p>
+<h3>KORD: Breaking the Key-Generation Bottleneck in Dealerless Function Secret Sharing</h3>
+<p><a href="https://eprint.iacr.org/2026/1615">IACR ePrint 2026/1615</a> · 2026-11-10</p>
+<p>Снятие узкого места генерации ключей в FSS без дилера — ускорение распределённых point/comparison функций для MPC.</p>
+<h3>AirBB: Lightweight Threshold Anonymous Credentials without Random Oracles from BB Signatures</h3>
+<p><a href="https://eprint.iacr.org/2026/2762">IACR ePrint 2026/2762</a> · 2026-11-09</p>
+<p>Лёгкие пороговые анонимные учётные данные без random oracle из подписей Boneh–Boyen.</p>
+<h3>Atlantis: Lattice-based Anonymous Tokens with Private Metadata Bit</h3>
+<p><a href="https://eprint.iacr.org/2026/1248">IACR ePrint 2026/1248</a> · 2026-11-08</p>
+<p>Решёточные анонимные токены с приватным битом метаданных — PQ-аналог Privacy Pass с PMB.</p>
+<h2>Криптография с открытым ключом</h2>
+<h3>An improved algorithm to solve the isogeny problem in dimension 2 with precomputation</h3>
+<p><a href="https://eprint.iacr.org/2026/2808">IACR ePrint 2026/2808</a> · 2026-11-06</p>
+<p>Улучшенный алгоритм задачи изогений размерности 2 с предвычислением — уточняет стойкость SQIsign-подобных конструкций на абелевых поверхностях.</p>
+<h3>Hidden Curves and Short Duals: Cubic Jets, Dual Leaks, and the Limits of Masked-Code Cryptography</h3>
+<p><a href="https://eprint.iacr.org/2026/2710">IACR ePrint 2026/2710</a> · 2026-11-05</p>
+<p>Кубические джеты и утечки дуальных кодов — пределы маскированных кодовых криптосистем; продолжает McEliece-линию (вместе с 2026/2769 о hold-out ранге кодов Гоппы).</p>
+<h3>New Results in Adaptively-Secure Broadcast Encryption and Succinct Computational Secret Sharing</h3>
+<p><a href="https://eprint.iacr.org/2026/2791">IACR ePrint 2026/2791</a> · 2026-11-05</p>
+<p>Адаптивно-безопасное широковещательное шифрование и сжатое вычислительное разделение секрета.</p>
+<h3>Generalized Batched Decomposition Key-Switching for CKKS</h3>
+<p><a href="https://eprint.iacr.org/2026/1340">IACR ePrint 2026/1340</a> · 2026-11-08</p>
+<p>Обобщённое батчевое key-switching для CKKS — ускорение самой дорогой операции приближённого FHE.</p>
+<h2>Реализация</h2>
+<h3>Masked Solving of Linear Equations System and Application to UOV Signatures</h3>
+<p><a href="https://eprint.iacr.org/2026/048">IACR ePrint 2026/048</a> · 2026-11-09</p>
+<p>Маскированное решение СЛАУ для side-channel-стойкой подписи UOV.</p>
+<h3>Flying, Not Floating: Precise Fixed-Point Falcon on Embedded Processors</h3>
+<p><a href="https://eprint.iacr.org/2026/2431">IACR ePrint 2026/2431</a> · 2026-11-05</p>
+<p>Falcon в точной фиксированной арифметике на встраиваемых процессорах без FPU — снимает главное практическое препятствие к FN-DSA на микроконтроллерах. Реализация: Falcon без плавающей точки на встраиваемых процессорах.</p>
+<h3>Memory-Efficient HQC Implementations on Cortex-M3 and Cortex-M7</h3>
+<p><a href="https://eprint.iacr.org/2026/2782">IACR ePrint 2026/2782</a> · 2026-11-05</p>
+<p>Экономная по памяти HQC на Cortex-M3/M7 (с 2026/2767 HqcLethe — потоковая инкапсуляция для tiny stateless серверов).</p>
+<h3>Vectorized (2,2)-Isogenies in the Theta Model Using AVX-512</h3>
+<p><a href="https://eprint.iacr.org/2026/2773">IACR ePrint 2026/2773</a> · 2026-11-04</p>
+<p>AVX-512 векторизация (2,2)-изогений в тета-модели — ускорение SQIsign высокой размерности.</p>
+<h3>Adams Bridge (V2.0) Accelerator: Bridging the Post-Quantum Transition</h3>
+<p><a href="https://eprint.iacr.org/2026/256">IACR ePrint 2026/256</a> · 2026-11-04</p>
+<p>Аппаратный PQC-ускоритель Adams Bridge v2.0 (ML-DSA/ML-KEM) — открытый проект индустриального класса.</p>
+<h3>Practical SNARGs for Matrix Multiplications over Encrypted Data</h3>
+<p><a href="https://eprint.iacr.org/2026/027">IACR ePrint 2026/027</a> · 2026-11-09</p>
+<p>Практичные SNARG для матричного умножения над зашифрованными данными — проверяемое FHE-вычисление.</p>
+<h2>Приложения</h2>
+<h3>STIR/SHAKEN: A Cocktail of Cryptographic Clumsiness</h3>
+<p><a href="https://eprint.iacr.org/2026/2772">IACR ePrint 2026/2772</a> · 2026-11-04</p>
+<p>STIR/SHAKEN — набор протоколов, предписанный правительством США в 2019 году против подмены номера (call spoofing): провайдеры включают криптографически подписанное утверждение о личности звонящего. Авторы спрашивают, достигает ли он целей и какой ценой: год наблюдений за production-сертификатами выявляет серьёзные структурные слабости — реальная инфраструктура защиты телефонии оказалась криптографически неряшливой. Приложения: STIR/SHAKEN — обязательная в США защита от подмены номера — криптографически неряшлива по данным года production-наблюдений.</p>
+<h2>Симметричная криптография</h2>
+<h3>Parallelizable modes for duplex-based authenticated encryption</h3>
+<p><a href="https://eprint.iacr.org/2026/2801">IACR ePrint 2026/2801</a> · 2026-11-06</p>
+<p>Распараллеливаемые режимы duplex-AEAD (семейство Ascon/Keccak) — снимает последовательность, присущую duplex.</p>
+<h3>Beyond-Birthday-Bound Security with HCTR2: Cascaded Construction and Tweak-based Key Derivation</h3>
+<p><a href="https://eprint.iacr.org/2026/085">IACR ePrint 2026/085</a> · 2026-11-09</p>
+<p>BBB-стойкость для HCTR2 (wide-block режим, используемый в Android для шифрования имён файлов) через каскад и tweak-деривацию ключей.</p>
+<h3>Rotom: A Microcontroller-Oriented Tweakable Block Cipher Using Modular Multiplication</h3>
+<p><a href="https://eprint.iacr.org/2026/2693">IACR ePrint 2026/2693</a> · 2026-11-05</p>
+<p>Tweakable блочный шифр на модульном умножении для микроконтроллеров.</p>
+<h2>Источники</h2>
+<p>IACR ePrint Archive · <a href="https://eprint.iacr.org/days/16">https://eprint.iacr.org/days/16</a> · Дата формирования: 10 ноября 2026</p>

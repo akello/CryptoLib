@@ -55,4 +55,48 @@ class ModelsTest {
         assertTrue(fuzzyPsi.body.contains("δ = 16"))
         assertEquals(5, review.updates.sumOf { it.items.size })
     }
+
+    @Test
+    fun structuredReviewPrefersJsonOverHtmlAndMarkdown() {
+        val entry = entry("eprint-review", "json", "html", "md")
+        assertEquals("json", entry.preferredReadingArtifact()?.first)
+        assertEquals("content/example.json", entry.path)
+    }
+
+    @Test
+    fun markdownDocumentPrefersRenderedHtml() {
+        val entry = entry("topic", "html", "md")
+        assertEquals("html", entry.preferredReadingArtifact()?.first)
+        assertEquals("content/example.html", entry.path)
+    }
+
+    @Test
+    fun markdownDocumentFallsBackToMarkdownWhenHtmlIsUnavailable() {
+        val entry = entry("topic", "md")
+        assertEquals("md", entry.preferredReadingArtifact()?.first)
+        assertEquals("content/example.md", entry.path)
+    }
+
+    @Test
+    fun relationsResolveBothCanonicalMarkdownAndPreferredHtmlPaths() {
+        val entry = entry("topic", "html", "md")
+        val manifest = LibraryManifest(
+            schema_version = 1,
+            generated_at = "2026-12-09T00:00:00Z",
+            content_version = "test",
+            counts = ManifestCounts(0, 0, 1, 0),
+            topics = listOf(entry),
+        )
+        assertEquals(entry, manifest.findEntry("content/example.md"))
+        assertEquals(entry, manifest.findEntry("content/example.html"))
+    }
+
+    private fun entry(kind: String, vararg formats: String): LibraryEntry = LibraryEntry(
+        kind = kind,
+        title = "Пример",
+        status = "published",
+        artifacts = formats.associateWith { format ->
+            Artifact("content/example.$format", 10, "abc")
+        },
+    )
 }

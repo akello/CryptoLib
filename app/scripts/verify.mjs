@@ -22,34 +22,90 @@ page.on('response', (response) => { if (response.status() === 404) notFound.push
 
 const report = { checks: [], consoleErrors, notFound }
 const check = (name) => { report.checks.push(name); console.log(`OK: ${name}`) }
+const navigation = {
+  reviews: /^(Обзоры и разборы|Обзоры)\s+\d+$/,
+  topics: /^(Тематические конспекты|Темы)\s+\d+$/,
+  glossary: /^Глоссарий\s+\d+$/,
+}
+const openSection = async (section) => {
+  await page.getByRole('button', { name: navigation[section] }).click()
+}
+const assertNoOverflow = async (label) => {
+  const dimensions = await page.evaluate(() => ({
+    width: innerWidth,
+    scrollWidth: document.documentElement.scrollWidth,
+  }))
+  assert.ok(dimensions.scrollWidth <= dimensions.width, `${label}: ${JSON.stringify(dimensions)}`)
+}
+const assertRichDocument = async () => {
+  await page.locator('.markdown-body .katex').first().waitFor()
+  assert.ok(await page.locator('.markdown-body .katex').count() > 5)
+  await page.locator('.markdown-body h2').first().waitFor()
+  assert.equal(await page.locator('.katex-error').count(), 0)
+  assert.equal(await page.locator('.markdown-body [node]').count(), 0)
+  const displayMath = page.locator('.markdown-body .katex-display')
+  assert.equal(await displayMath.count(), await page.locator('.markdown-body .math-scroll > .katex-display').count())
+  const baseDisplay = await page.locator('.markdown-body .katex .base').first().evaluate((element) => getComputedStyle(element).display)
+  assert.equal(baseDisplay, 'inline-block', 'KaTeX CSS and renderer versions must match')
+}
 
 try {
   await page.goto(baseURL, { waitUntil: 'networkidle' })
   await page.getByRole('heading', { name: 'Скрытые параметры и явные границы', exact: true }).waitFor()
   check('Опубликованный обзор загружается из JSON')
-  const dimensions = await page.evaluate(() => ({ width: innerWidth, scrollWidth: document.documentElement.scrollWidth }))
-  assert.ok(dimensions.scrollWidth <= dimensions.width, `Desktop overflow: ${JSON.stringify(dimensions)}`)
+  await assertNoOverflow('Desktop overflow')
   await page.screenshot({ path: `${qaDir}desktop.png` })
   check('Desktop: нет горизонтального переполнения')
 
   await page.getByRole('button', { name: /On Extending Integral Distinguishers — расширенный обзор/ }).first().click()
   await page.getByRole('heading', { name: 'Короткое резюме', exact: true }).waitFor()
-  await page.getByRole('link', { name: 'PDF выпуска' }).waitFor()
+  const paperPdf = page.getByRole('link', { name: 'PDF выпуска' })
+  await paperPdf.waitFor()
+  assert.match(await paperPdf.getAttribute('href') || '', /\.pdf$/)
   check('Импортированный Markdown-разбор открывается с оригинальным PDF')
 
-  await page.getByRole('button', { name: /Тематические конспекты 4/ }).click()
+  await page.getByRole('button', { name: /Подпись Шнора vs подпись Эль-Гамаля/ }).click()
+  await page.getByRole('heading', { name: 'Подпись Шнора vs подпись Эль-Гамаля', exact: true }).waitFor()
+  await assertRichDocument()
+  await page.locator('.markdown-body .table-scroll table').first().waitFor()
+  await page.getByRole('heading', { name: '1. Математическая база', exact: true }).waitFor()
+  await page.locator('.markdown-body .table-scroll').first().scrollIntoViewIfNeeded()
+  await page.screenshot({ path: `${qaDir}desktop-schnorr.png` })
+  check('Schnorr/ElGamal: формулы KaTeX, разделы и таблицы отображаются')
+
+  await page.getByRole('button', { name: /Обзор IACR ePrint за 10 дней/ }).click()
+  await page.getByRole('heading', { name: 'Обзор IACR ePrint за 10 дней', exact: true }).waitFor()
+  await page.getByRole('heading', { name: /HAWK Controversy/ }).waitFor()
+  await page.locator('.markdown-body .table-scroll table').first().waitFor()
+  await page.locator('.markdown-body blockquote').first().waitFor()
+  assert.equal(await page.getByText(/Текст восстановлен из PDF/).count(), 0)
+  await page.locator('.markdown-body .table-scroll').first().scrollIntoViewIfNeeded()
+  await page.screenshot({ path: `${qaDir}desktop-archive.png` })
+  check('Архивный обзор: таблица, абзацы, заголовки и комментарии читаются единообразно')
+
+  await openSection('topics')
   await page.getByRole('button', { name: /Композиции шифрования и аутентификации/ }).click()
-  await page.getByText('IND-CPA + INT-CTXT ⇒ IND-CCA', { exact: true }).waitFor()
+  await assertRichDocument()
+  await page.locator('.markdown-body .table-scroll table').first().waitFor()
   await page.getByRole('button', { name: /Парадокс дней рождений/ }).click()
-  await page.getByText('n_50% ≈ √(2N ln 2) ≈ 1,1774√N', { exact: true }).waitFor()
-  check('Новые конспекты открываются с читаемыми формулами')
+  await assertRichDocument()
+  await page.locator('.markdown-body .katex-display').first().waitFor()
+  check('Конспекты по AE и парадоксу дней рождений содержат отрендеренные формулы')
+
+  await page.getByRole('button', { name: /Формальные модели стойкости/ }).click()
+  await page.getByRole('heading', { name: 'Формальные модели стойкости в криптографии: IND, INT, EUF и SUF', exact: true }).waitFor()
+  await assertRichDocument()
+  await page.locator('.markdown-body .katex-display').first().scrollIntoViewIfNeeded()
+  await page.screenshot({ path: `${qaDir}desktop-formal-models.png` })
+  check('Новый конспект по формальным моделям открывается с блоками KaTeX')
+
   await page.getByRole('button', { name: /Криптозащита дальномерных кодов GNSS/ }).click()
   await page.getByRole('heading', { name: 'Криптозащита дальномерных кодов GNSS (M-код, P(Y), SCE/SCA/NMA)', exact: true }).waitFor()
   check('Импортированная тематическая подборка открывается')
   await page.getByRole('button', { name: /Zero-knowledge: с чего начать/ }).click()
   await page.getByRole('heading', { name: 'Zero-knowledge: с чего начать', exact: true }).waitFor()
   check('Ручной Markdown-конспект открывается')
-  await page.getByRole('button', { name: /Глоссарий 1/ }).click()
+  await openSection('glossary')
   await page.getByRole('heading', { name: 'Soundness — стойкость к ложному доказательству', exact: true }).waitFor()
   await page.getByRole('button', { name: /Zero-knowledge: с чего начать/ }).click()
   await page.getByRole('heading', { name: 'Zero-knowledge: с чего начать', exact: true }).waitFor()
@@ -70,68 +126,86 @@ try {
   await page.getByRole('button', { name: 'Сохранить офлайн', exact: true }).click()
   await page.getByRole('button', { name: 'Всё офлайн', exact: true }).waitFor({ timeout: 15000 })
   await page.evaluate(() => navigator.serviceWorker.ready)
-  await page.waitForFunction(async () => (await (await caches.open('cryptolib-shell-v2')).keys()).length >= 18, undefined, { timeout: 10000 })
+  await page.waitForFunction(async () => (await (await caches.open('cryptolib-shell-v2')).keys()).length >= 70, undefined, { timeout: 10000 })
   const cached = await page.evaluate(async () => {
     const keys = await caches.keys()
     const cache = await caches.open('cryptolib-content-v1')
     const requests = await cache.keys()
     return { keys, urls: requests.map((request) => request.url) }
   })
-  assert.ok(cached.urls.some((url) => url.includes('zero-knowledge-basics.md')))
-  assert.ok(cached.urls.some((url) => url.includes('authenticated_encryption_modes.md')))
-  assert.ok(cached.urls.some((url) => url.includes('birthday_paradox_cryptography.md')))
-  assert.ok(cached.urls.some((url) => url.includes('2026-12-09.json')))
+  for (const path of [
+    'zero-knowledge-basics.md',
+    'authenticated_encryption_modes.md',
+    'birthday_paradox_cryptography.md',
+    'formal_cryptographic_security_models.md',
+    'schnorr_vs_elgamal.md',
+    'crypto_review_10days_2026-07-07.md',
+    '2026-12-09.json',
+  ]) {
+    assert.ok(cached.urls.some((url) => url.includes(path)), `Not cached: ${path}`)
+  }
   report.cache = cached
   report.serviceWorker = await page.evaluate(async () => ({
     controller: navigator.serviceWorker.controller?.scriptURL ?? null,
     registrations: (await navigator.serviceWorker.getRegistrations()).map((registration) => ({ scope: registration.scope, active: registration.active?.scriptURL })),
     shell: (await (await caches.open('cryptolib-shell-v2')).keys()).map((request) => request.url),
   }))
-  assert.ok(report.serviceWorker.shell.length >= 18, 'App shell was not fully precached')
-  check('Service worker и Cache Storage сохраняют JSON, Markdown и манифест')
+  assert.ok(report.serviceWorker.shell.length >= 70, 'App shell was not fully precached')
+  check('Service worker и Cache Storage сохраняют новые и архивные материалы')
 
   const cdp = await context.newCDPSession(page)
   await cdp.send('Network.clearBrowserCache')
   await context.setOffline(true)
   await page.reload({ waitUntil: 'domcontentloaded' })
   await page.getByRole('heading', { name: 'Скрытые параметры и явные границы', exact: true }).waitFor()
-  await page.getByRole('button', { name: /Тематические конспекты 4/ }).click()
-  await page.getByRole('button', { name: /Zero-knowledge: с чего начать/ }).click()
-  await page.getByRole('heading', { name: 'Zero-knowledge: с чего начать', exact: true }).waitFor()
-  await page.getByRole('button', { name: /Парадокс дней рождений/ }).click()
-  await page.getByText('n_50% ≈ √(2N ln 2) ≈ 1,1774√N', { exact: true }).waitFor()
-  check('После отключения сети приложение, старый и новый конспекты открываются повторно')
+  await openSection('topics')
+  await page.getByRole('button', { name: /Формальные модели стойкости/ }).click()
+  await assertRichDocument()
+  await openSection('reviews')
+  await page.getByRole('button', { name: /Обзор IACR ePrint за 10 дней/ }).click()
+  await page.getByRole('heading', { name: /HAWK Controversy/ }).waitFor()
   await search.fill('2026/2403')
   await page.getByRole('button', { name: /Practical and Efficient MPC from FHE/ }).first().click()
   await page.getByRole('heading', { name: 'Отправная точка: FHE-MPC по схеме Джентри', exact: true }).waitFor()
-  check('Импортированный разбор доступен офлайн')
+  check('После очистки HTTP-кэша новые конспекты, архив и разборы открываются офлайн')
   await context.setOffline(false)
 
   await page.setViewportSize({ width: 375, height: 812 })
   await page.reload({ waitUntil: 'networkidle' })
   await page.getByRole('heading', { name: 'Обзоры и разборы', exact: true }).waitFor()
-  const mobileDimensions = await page.evaluate(() => ({ width: innerWidth, scrollWidth: document.documentElement.scrollWidth }))
-  assert.ok(mobileDimensions.scrollWidth <= mobileDimensions.width, `Mobile overflow: ${JSON.stringify(mobileDimensions)}`)
+  await assertNoOverflow('Mobile catalog overflow')
   await page.screenshot({ path: `${qaDir}mobile-catalog.png` })
   check('375 px: каталог читается без горизонтального скролла')
 
   await page.getByRole('button', { name: /Скрытые параметры и явные границы/ }).first().click()
-  await page.getByRole('heading', { name: 'Скрытые параметры и явные границы', exact: true }).waitFor()
   await page.getByRole('heading', { name: /Hotwire\. Как связать/ }).waitFor()
   await page.screenshot({ path: `${qaDir}mobile-reader.png` })
-  const readerDimensions = await page.evaluate(() => ({ width: innerWidth, scrollWidth: document.documentElement.scrollWidth }))
-  assert.ok(readerDimensions.scrollWidth <= readerDimensions.width, `Mobile reader overflow: ${JSON.stringify(readerDimensions)}`)
+  await assertNoOverflow('Mobile reader overflow')
   await page.getByRole('button', { name: 'К каталогу' }).click()
   await page.getByRole('heading', { name: 'Обзоры и разборы', exact: true }).waitFor()
   check('375 px: чтение и возврат к каталогу работают')
 
-  await page.getByRole('button', { name: /Темы 4/ }).click()
+  await openSection('topics')
+  await page.getByRole('button', { name: /Формальные модели стойкости/ }).click()
+  await assertRichDocument()
+  await page.locator('.markdown-body .katex-display').first().scrollIntoViewIfNeeded()
+  await page.screenshot({ path: `${qaDir}mobile-formal-models.png` })
+  await assertNoOverflow('Mobile formal models overflow')
+  check('375 px: формулы нового конспекта не расширяют страницу')
+
+  await openSection('topics')
   await page.getByRole('button', { name: /Композиции шифрования и аутентификации/ }).click()
-  await page.getByText('IND-CPA + INT-CTXT ⇒ IND-CCA', { exact: true }).waitFor()
-  await page.screenshot({ path: `${qaDir}mobile-authenticated-encryption.png`, fullPage: true })
-  const topicDimensions = await page.evaluate(() => ({ width: innerWidth, scrollWidth: document.documentElement.scrollWidth }))
-  assert.ok(topicDimensions.scrollWidth <= topicDimensions.width, `Mobile topic overflow: ${JSON.stringify(topicDimensions)}`)
-  check('375 px: новый конспект и формулы не вызывают горизонтальный скролл')
+  await assertRichDocument()
+  await page.locator('.markdown-body .katex-display').first().scrollIntoViewIfNeeded()
+  await page.screenshot({ path: `${qaDir}mobile-authenticated-encryption.png` })
+  await assertNoOverflow('Mobile AE overflow')
+
+  await openSection('reviews')
+  await page.getByRole('button', { name: /Обзор IACR ePrint за 10 дней/ }).click()
+  await page.getByRole('heading', { name: /HAWK Controversy/ }).scrollIntoViewIfNeeded()
+  await page.screenshot({ path: `${qaDir}mobile-archive.png` })
+  await assertNoOverflow('Mobile archive overflow')
+  check('375 px: конспекты, таблицы и архивный обзор остаются читаемыми')
 
   assert.deepEqual(notFound, [], `404 responses: ${notFound.join(', ')}`)
   assert.deepEqual(consoleErrors, [], `Console errors: ${consoleErrors.join(' | ')}`)
