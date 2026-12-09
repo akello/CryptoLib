@@ -146,7 +146,18 @@ cd android
 ./gradlew :app:testDebugUnitTest
 ```
 
-APK появится в `android/app/build/outputs/apk/debug/`. В [GitHub Releases](https://github.com/akello/CryptoLib/releases) публикуется тестовый APK с debug-подписью: его можно установить напрямую и обновлять поверх предыдущих тестовых сборок. Он не является production-пакетом для магазина. Для production-публикации необходимо отдельно настроить постоянную подпись пользователя и не менять её между выпусками.
+Debug APK появится в `android/app/build/outputs/apk/debug/` и предназначен для разработки. В [GitHub Releases](https://github.com/akello/CryptoLib/releases) начиная с версии `0.1.1` публикуется release APK, подписанный постоянным ключом пользователя и предназначенный для прямой установки. Это не публикация в Google Play.
+
+Release и debug имеют разные подписи, поэтому Android не обновляет один вариант поверх другого: перед переходом необходимо удалить старую версию, а её локальные скачанные материалы будут удалены. Последующие release-сборки должны подписываться тем же ключом.
+
+Для локальной release-сборки задайте `CRYPTOLIB_RELEASE_STORE_FILE`, `CRYPTOLIB_RELEASE_STORE_PASSWORD`, `CRYPTOLIB_RELEASE_KEY_ALIAS` и `CRYPTOLIB_RELEASE_KEY_PASSWORD` через переменные окружения, не записывая секреты в проект, затем выполните:
+
+```bash
+cd android
+./gradlew :app:assembleRelease :app:testReleaseUnitTest
+```
+
+APK появится в `android/app/build/outputs/apk/release/`. Перед публикацией необходимо проверить его подпись через `apksigner verify`. Каталог `android/.signing/` предназначен только для временных локальных файлов и исключён из Git.
 
 ## Проверки
 

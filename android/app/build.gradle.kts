@@ -14,14 +14,31 @@ android {
         applicationId = "org.cryptolib.reader"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "0.1.1"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("String", "DEFAULT_LIBRARY_URL", "\"${project.findProperty("libraryBaseUrl")}\"")
     }
 
+    signingConfigs {
+        val releaseStoreFile = System.getenv("CRYPTOLIB_RELEASE_STORE_FILE")
+        val releaseStorePassword = System.getenv("CRYPTOLIB_RELEASE_STORE_PASSWORD")
+        val releaseKeyAlias = System.getenv("CRYPTOLIB_RELEASE_KEY_ALIAS")
+        val releaseKeyPassword = System.getenv("CRYPTOLIB_RELEASE_KEY_PASSWORD")
+        if (releaseStoreFile != null && releaseStorePassword != null && releaseKeyAlias != null && releaseKeyPassword != null) {
+            create("release") {
+                storeFile = file(releaseStoreFile)
+                storePassword = releaseStorePassword
+                keyAlias = releaseKeyAlias
+                keyPassword = releaseKeyPassword
+            }
+        }
+    }
     buildTypes {
         release {
+            if (signingConfigs.findByName("release") != null) {
+                signingConfig = signingConfigs.getByName("release")
+            }
             isMinifyEnabled = false
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }

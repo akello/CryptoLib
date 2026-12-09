@@ -21,6 +21,7 @@ android/.android-build/
 android/.kotlin/
 android/.idea/
 android/local.properties
+android/.signing/
 android/**/build/
 android-verification/
 
