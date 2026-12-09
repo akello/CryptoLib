@@ -1,0 +1,76 @@
+name: Weekly ePrint metadata
+
+on:
+  schedule:
+    # Mondays at 06:15 UTC; the collector covers seven calendar dates.
+    - cron: "15 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: weekly-eprint-metadata
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Collect ePrint metadata and prepare draft
+        run: python scripts/collect_eprint.py
+
+      - name: Build offline content manifest
+        run: python scripts/build_manifest.py
+
+      - name: Open a pull request with changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if git diff --quiet && git diff --cached --quiet && [ -z "$(git ls-files --others --exclude-standard)" ]; then
+            echo "No metadata or manifest changes; no pull request needed."
+            exit 0
+          fi
+
+          run_date="$(date -u +%Y-%m-%d)"
+          branch="automation/eprint-${run_date}-${GITHUB_RUN_ID}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add -- data/eprint/inbox content/eprint/drafts data/manifest.json
+          if git diff --cached --quiet; then
+            echo "No relevant changes; no pull request needed."
+            exit 0
+          fi
+          git commit -m "chore: collect ePrint metadata for ${run_date}"
+          git push --set-upstream origin "$branch"
+
+          base_branch="$(gh repo view --json defaultBranchRef --jq .defaultBranchRef.name)"
+          gh pr create \
+            --base "$base_branch" \
+            --head "$branch" \
+            --title "ePrint: новые метаданные за ${run_date}" \
+            --body "$(cat <<'EOF'
+          Еженедельный автоматический сбор открытых метаданных IACR ePrint.
+
+          - `data/eprint/inbox/` — структурированные записи новых и обновлённых работ;
+          - `content/eprint/drafts/` — черновик с аннотациями, ссылками на PDF и чек-листом;
+          - `data/manifest.json` — обновлённый манифест опубликованного контента.
+
+          Это не готовый научный обзор. Перед публикацией нужно скачать и прочитать полные тексты, проверить результаты и ограничения, создать канонический JSON выпуска и сгенерировать Markdown, HTML и PDF.
+          EOF
+          )"

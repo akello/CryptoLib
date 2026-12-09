@@ -1,0 +1,25 @@
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+pdf-qa/
+data/eprint/raw/
+
+# Локальные примеры и материалы, не входящие в публичную библиотеку
+crypt/
+
+# Сгенерированная веб-версия и зависимости
+app/node_modules/
+app/dist/
+app/public/content/
+app/public/data/
+
+# Android build outputs and local machine settings
+android/.gradle/
+android/.android-build/
+android/.kotlin/
+android/.idea/
+android/local.properties
+android/**/build/
+android-verification/
+

@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-09T11:04:02Z",
+  "content_version": "162f69dbfe466d525e211ad8f2cda9fc683b875497303df01bc8412f9ad21e61",
+  "counts": {
+    "reviews": 1,
+    "papers": 4,
+    "topics": 1,
+    "glossary": 1
+  },
+  "reviews": [
+    {
+      "kind": "eprint-review",
+      "title": "Скрытые параметры и явные границы",
+      "status": "published",
+      "date": "2026-12-09",
+      "period": {
+        "start": "2026-12-06T00:00:00Z",
+        "end": "2026-12-09T07:43:48Z"
+      },
+      "tags": [
+        "eprint",
+        "zkvm",
+        "zero-knowledge",
+        "psi",
+        "zkml",
+        "md5",
+        "cryptanalysis"
+      ],
+      "paper_ids": [
+        "2026/3226",
+        "2026/3227",
+        "2026/3228",
+        "2026/3229"
+      ],
+      "artifacts": {
+        "json": {
+          "path": "content/eprint/2026/2026-12-09.json",
+          "size_bytes": 9022,
+          "sha256": "b9e19f281e5c44beb7100a076324203cb67af3e001af87535fc6b65992337fa6"
+        },
+        "md": {
+          "path": "content/eprint/2026/2026-12-09.md",
+          "size_bytes": 7197,
+          "sha256": "bfb9d390e6f573149895071de406f91a473420911dec119e2396795e99f2c472"
+        },
+        "html": {
+          "path": "content/eprint/2026/2026-12-09.html",
+          "size_bytes": 7692,
+          "sha256": "4c027e48439a281cb763c82a131f28938c9d67fa0b9a8b06c70843ca381449f3"
+        },
+        "pdf": {
+          "path": "content/eprint/2026/2026-12-09.pdf",
+          "size_bytes": 30153,
+          "sha256": "513475c2f9b2290342d65f87592ad1eea1791b87b3ba206bbecfe83e4d88fd6d"
+        }
+      }
+    }
+  ],
+  "topics": [
+    {
+      "kind": "topic",
+      "title": "Zero-knowledge: с чего начать",
+      "status": "published",
+      "date": "2026-12-09",
+      "summary": "Три базовых свойства доказательства и вопросы, которые помогают не потерять модель безопасности.",
+      "tags": [
+        "zero-knowledge",
+        "proofs",
+        "basics"
+      ],
+      "related": [
+        "content/eprint/2026/2026-12-09.json"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/topics/zero-knowledge-basics.md",
+          "size_bytes": 5541,
+          "sha256": "901a1621324eef89921dc32ef09eeb964fe1d7f51ac0f076646d5f3da62032b3"
+        }
+      }
+    }
+  ],
+  "glossary": [
+    {
+      "kind": "glossary",
+      "title": "Soundness — стойкость к ложному доказательству",
+      "status": "published",
+      "date": "2026-12-09",
+      "summary": "Вероятность того, что проверяющий примет недопустимое утверждение, и почему ошибки раундов нельзя рассматривать изолированно.",
+      "tags": [
+        "proofs",
+        "security-definitions"
+      ],
+      "related": [
+        "content/topics/zero-knowledge-basics.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/glossary/soundness.md",
+          "size_bytes": 2168,
+          "sha256": "f26e4666449c8b31a0f318edd3f89d708635dab96b1a06e137c4dbe3046a955a"
+        }
+      }
+    }
+  ]
+}

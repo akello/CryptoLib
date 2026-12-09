@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "kind": "eprint-review",
+  "status": "published",
+  "title": "Скрытые параметры и явные границы",
+  "date": "2026-12-09",
+  "period_label": "6–9 декабря 2026",
+  "coverage_start": "2026-12-06T00:00:00Z",
+  "coverage_end": "2026-12-09T07:43:48Z",
+  "review_basis": "Полные тексты статей и официальные метаданные IACR ePrint",
+  "intro": "Четыре новые работы, размещённые 6 декабря. Результаты и ограничения проверены по полным текстам; численные измерения принадлежат авторам и здесь не воспроизводились.",
+  "tags": ["eprint", "zkvm", "zero-knowledge", "psi", "zkml", "md5", "cryptanalysis"],
+  "papers": [
+    {
+      "eprint_id": "2026/3226",
+      "title": "Hotwire. Как связать таблицы zkVM без fingerprint?",
+      "paper_title": "Hotwire: Linking zkVM Tables without Fingerprints",
+      "url": "https://eprint.iacr.org/2026/3226",
+      "pdf_url": "https://eprint.iacr.org/2026/3226.pdf",
+      "local_pdf": "papers/2026-3226.pdf",
+      "meta": "получено 6 декабря, редакция от 9 декабря",
+      "published_at": "2026-12-06T02:00:16Z",
+      "updated_at": "2026-12-09",
+      "authors": ["Quang Dao", "Justin Thaler", "Emile Wambsgans"],
+      "review_basis": "full_text",
+      "body": "Quang Dao и соавторы заменяют fingerprint-bus в мультитабличных zkVM one-hot указателями и sum-check протоколами. Ошибка связи растёт логарифмически с размером трассы, а не линейно с числом кортежей. В leanVM на агрегировании 1 400 подписей leanXMSS доказатель за 813 мс против 1 055 мс у bus на Apple M4 Max с восемью потоками; фиксируемых элементов на 30% меньше, пиковая память — 3,49 вместо 4,50 ГиБ, зато доказательство выросло с 203,6 до 211,8 КиБ. Заявленные 128 бит относятся к round-by-round стойкости отдельных сообщений верификатора, а не к суммарной ошибке всего доказательства. Полная поддержка read-write памяти оставлена на будущее."
+    },
+    {
+      "eprint_id": "2026/3227",
+      "title": "Нечёткий PSI. Где заканчивается универсальность ускорения?",
+      "paper_title": "Efficient Fuzzy Private Set Intersection from Secret-shared OPRF",
+      "url": "https://eprint.iacr.org/2026/3227",
+      "pdf_url": "https://eprint.iacr.org/2026/3227.pdf",
+      "local_pdf": "papers/2026-3227.pdf",
+      "meta": "получено 6 декабря",
+      "published_at": "2026-12-06T04:04:07Z",
+      "updated_at": "2026-12-06",
+      "authors": ["Xinpeng Yang", "Meng Hao", "Chenkai Weng", "Robert H. Deng", "Yonggang Wen", "Tianwei Zhang"],
+      "review_basis": "full_text",
+      "body": "Xinpeng Yang и соавторы строят fuzzy PSI на so-OPPRF и преимущественно симметричных операциях, заменяя дорогое аддитивно-гомоморфное шифрование. При m = n = 2¹⁶ и d = 8 их протокол при δ = 32 оказался в 50 раз быстрее Dang et al. и в 145 раз быстрее Gao et al.; при δ = 16 коммуникация сократилась соответственно в 13 и 7 раз. Префиксный вариант снижает зависимость от порога до log δ. Но это результат для получестных участников и структурированных входов: требуется disjoint projection assumption, подбор её параметров для реальных данных авторы сами называют сложной задачей. Эффективная защита от активно злонамеренной стороны остаётся открытой."
+    },
+    {
+      "eprint_id": "2026/3228",
+      "title": "Квантование в ZKML. Что выдаёт сетку модели?",
+      "paper_title": "On the (In)Security of Zero-Knowledge Quantized Inference",
+      "url": "https://eprint.iacr.org/2026/3228",
+      "pdf_url": "https://eprint.iacr.org/2026/3228.pdf",
+      "local_pdf": "papers/2026-3228.pdf",
+      "meta": "получено 6 декабря",
+      "published_at": "2026-12-06T05:04:45Z",
+      "updated_at": "2026-12-06",
+      "authors": ["Jiayi Xu", "Chongyang Gao", "Xinpeng Yang", "Anish Subash", "Tong Zhou", "Meng Hao", "Xiaolin Xu", "Chenkai Weng"],
+      "review_basis": "full_text",
+      "body": "Jiayi Xu и соавторы показывают, что публичные scales и zero points раскрывают не веса напрямую, а признаки обучающего pipeline: аугментацию данных, fine-tuning набор и калибровочный корпус. Подбор surrogate-модели повысил успешность переносимых adversarial examples на CIFAR-10 с 48,5% до 70,2%, а jailbreak-атак на Qwen в сценарии с известными fine-tuning документами — с 11,5% до 44,6%. Авторы скрывают параметры квантования в committed witnesses; цена — рост времени доказателя на 18,9% для ResNet-50 и 13,0% для GPT-2. При этом доказательство для GPT-2 со 128 токенами заняло 216,53 с, 320,14 ГиБ RAM и около 1,9 МиБ: скрытие параметров устраняет показанную утечку, но не делает такие доказательства лёгкими."
+    },
+    {
+      "eprint_id": "2026/3229",
+      "title": "31 шаг MD5. Практический прообраз — но не для полного хеша",
+      "paper_title": "A Practical Preimage Attack on the 31-Step MD5 Compression Function",
+      "url": "https://eprint.iacr.org/2026/3229",
+      "pdf_url": "https://eprint.iacr.org/2026/3229.pdf",
+      "local_pdf": "papers/2026-3229.pdf",
+      "meta": "получено 6 декабря",
+      "published_at": "2026-12-06T06:48:35Z",
+      "updated_at": "2026-12-06",
+      "authors": ["Tim Cotten"],
+      "review_basis": "full_text",
+      "body": "Tim Cotten сводит поиск прообраза 31-шаговой функции сжатия MD5 к одному 32-битному условию: остальные шаги выполняются в выбранном подпространстве тождественно. Ожидаемая стоимость — 2³² итераций, примерно 0,65 · 2³² сжатий, при константной памяти. Четыре проверенных примера заняли от 2,46 до 20,28 с на восьми потоках Intel Xeon. Оценка опирается на псевдослучайность остатка; существование решения для каждой пары chaining value и целевого дайджеста не доказано. Полученные блоки не имеют корректного Merkle–Damgård padding, конструкция не переносится на 32 шага и не затрагивает стойкость полного 64-шагового MD5 к прообразам."
+    }
+  ],
+  "updates": [
+    {
+      "date": "9 декабря",
+      "items": [
+        {"eprint_id": "2026/3215", "title": "SRD-HIBE", "url": "https://eprint.iacr.org/2026/3215"},
+        {"eprint_id": "2026/3213", "title": "Briber's Paradise", "url": "https://eprint.iacr.org/2026/3213"},
+        {"eprint_id": "2026/3163", "title": "Order-MLWE", "url": "https://eprint.iacr.org/2026/3163"}
+      ]
+    },
+    {
+      "date": "7 декабря",
+      "items": [
+        {"eprint_id": "2026/3174", "title": "Improved Dixon Resultants", "url": "https://eprint.iacr.org/2026/3174"},
+        {"eprint_id": "2026/3164", "title": "Decoding Pseudorandom Code Obliviously", "url": "https://eprint.iacr.org/2026/3164"}
+      ]
+    }
+  ],
+  "source_notes": "Полные тексты: `papers/2026-3226.pdf` … `papers/2026-3229.pdf`. Первичные даты получены из официальной [RSS-ленты IACR ePrint](https://eprint.iacr.org/rss/rss.xml), снимок от 9 декабря 2026, 07:43:48 UTC; обновления сверены с [общим списком за 2026 год](https://eprint.iacr.org/2026/)."
+}

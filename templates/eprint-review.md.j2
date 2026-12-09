@@ -1,0 +1,43 @@
+---
+title: "{{ title }}"
+date: {{ date }}
+coverage_start: {{ coverage_start }}
+coverage_end: {{ coverage_end }}
+source: "https://eprint.iacr.org/rss/rss.xml"
+status: {{ status }}
+new_papers: {{ papers|length }}
+updated_earlier_papers: {{ update_count }}
+review_basis: "{{ review_basis }}"
+tags:
+{% for tag in tags %}
+  - {{ tag }}
+{% endfor %}
+---
+
+# {{ title }}
+
+**IACR ePRINT / {{ period_label }}**
+
+{{ intro }}
+
+{% for paper in papers %}
+## {{ paper.title }}
+
+[IACR ePrint {{ paper.eprint_id }}]({{ paper.url }}) · {{ paper.meta }}
+
+{{ paper.body }}
+
+{% endfor %}
+{% if updates %}
+## Обновления ранее размещённых работ
+
+Эти статьи не входят в число новых публикаций. Сам факт обновления не позволяет отличить новый результат от редакционных исправлений.
+
+{% for group in updates %}
+- {{ group.date }}: {% for item in group['items'] %}[{{ item.eprint_id }} — {{ item.title }}]({{ item.url }}){% if not loop.last %}, {% endif %}{% endfor %}.
+{% endfor %}
+
+{% endif %}
+## Источники
+
+{{ source_notes }}

@@ -1,0 +1,14 @@
+{
+  "name": "CryptoLib — библиотека по криптографии",
+  "short_name": "CryptoLib",
+  "description": "Обзоры IACR ePrint, ручные конспекты и глоссарий с офлайн-доступом.",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f7f6",
+  "theme_color": "#165f5b",
+  "icons": [
+    {"src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CryptoLib ePrint review",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "kind",
+    "status",
+    "title",
+    "date",
+    "period_label",
+    "coverage_start",
+    "coverage_end",
+    "review_basis",
+    "intro",
+    "tags",
+    "papers",
+    "updates",
+    "source_notes"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "kind": {"const": "eprint-review"},
+    "status": {"enum": ["draft", "published"]},
+    "title": {"type": "string", "minLength": 1},
+    "date": {"type": "string", "format": "date"},
+    "period_label": {"type": "string", "minLength": 1},
+    "coverage_start": {"type": "string", "format": "date-time"},
+    "coverage_end": {"type": "string", "format": "date-time"},
+    "review_basis": {"type": "string", "minLength": 1},
+    "intro": {"type": "string", "minLength": 1},
+    "tags": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "papers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "eprint_id",
+          "title",
+          "paper_title",
+          "url",
+          "pdf_url",
+          "meta",
+          "published_at",
+          "updated_at",
+          "authors",
+          "review_basis",
+          "body"
+        ],
+        "properties": {
+          "eprint_id": {"type": "string", "pattern": "^[0-9]{4}/[0-9]+$"},
+          "title": {"type": "string", "minLength": 1},
+          "paper_title": {"type": "string", "minLength": 1},
+          "url": {"type": "string", "format": "uri"},
+          "pdf_url": {"type": "string", "format": "uri"},
+          "local_pdf": {"type": "string"},
+          "meta": {"type": "string"},
+          "published_at": {"type": "string", "format": "date-time"},
+          "updated_at": {"type": "string", "format": "date"},
+          "authors": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+          "review_basis": {"enum": ["metadata_and_abstracts_only", "full_text"]},
+          "body": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "updates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["date", "items"],
+        "properties": {
+          "date": {"type": "string"},
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["eprint_id", "title", "url"],
+              "properties": {
+                "eprint_id": {"type": "string", "pattern": "^[0-9]{4}/[0-9]+$"},
+                "title": {"type": "string"},
+                "url": {"type": "string", "format": "uri"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "source_notes": {"type": "string", "minLength": 1}
+  }
+}

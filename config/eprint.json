@@ -1,0 +1,17 @@
+{
+  "lookback_days": 7,
+  "include_updates": true,
+  "preferred_keywords": [
+    "zero-knowledge",
+    "zkVM",
+    "SNARK",
+    "post-quantum",
+    "lattice",
+    "private set intersection",
+    "cryptanalysis",
+    "side-channel",
+    "TLS",
+    "Signal"
+  ],
+  "user_agent": "CryptoLib-Eprint-Monitor/0.1"
+}
