@@ -28,7 +28,8 @@ export function formatDate(value: string | null) {
 }
 
 export function isReviewEntry(entry: BaseEntry): entry is ReviewEntry {
-  return entry.kind === 'eprint-review' && Array.isArray((entry as ReviewEntry).paper_ids)
+  return (entry.kind === 'eprint-review' || entry.kind === 'review-document')
+    && Array.isArray((entry as ReviewEntry).paper_ids)
 }
 
 export function plural(value: number, one: string, few: string, many: string) {

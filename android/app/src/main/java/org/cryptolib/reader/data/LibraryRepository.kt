@@ -63,7 +63,7 @@ class LibraryRepository(private val context: Context) {
     }
 
     suspend fun loadDocument(entry: LibraryEntry): DocumentContent = withContext(Dispatchers.IO) {
-        val artifact = entry.artifacts[if (entry.isReview) "json" else "md"]
+        val artifact = entry.artifacts[if (entry.isStructuredReview) "json" else "md"]
             ?: throw IOException("У материала нет читаемого файла")
         val file = safeFile(libraryDir, artifact.path)
         val cached = if (file.isFile) file.readBytes() else null
@@ -78,7 +78,7 @@ class LibraryRepository(private val context: Context) {
             }
         }
         val text = bytes.toString(Charsets.UTF_8)
-        if (entry.isReview) {
+        if (entry.isStructuredReview) {
             DocumentContent.FullReview(json.decodeFromString<Review>(text))
         } else {
             DocumentContent.Markdown(stripFrontmatter(text))
@@ -96,7 +96,7 @@ class LibraryRepository(private val context: Context) {
                 val entries = manifest.allEntries
                 onProgress(0, entries.size)
                 entries.forEachIndexed { index, entry ->
-                    val artifact = entry.artifacts[if (entry.isReview) "json" else "md"]
+                    val artifact = entry.artifacts[if (entry.isStructuredReview) "json" else "md"]
                         ?: throw IOException("Повреждён манифест: ${entry.title}")
                     val bytes = fetchBytes(artifact.path)
                     if (!Hashing.matches(bytes, artifact)) {

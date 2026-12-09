@@ -22,6 +22,29 @@ class ModelsTest {
     }
 
     @Test
+    fun parsesImportedMarkdownReview() {
+        val source = """
+            {
+              "kind": "review-document",
+              "title": "Разбор статьи",
+              "status": "published",
+              "date": "2026-10-12",
+              "summary": "",
+              "tags": ["eprint"],
+              "paper_ids": ["2026/2403"],
+              "artifacts": {
+                "md": {"path": "content/reviews/example.md", "size_bytes": 10, "sha256": "abc"}
+              }
+            }
+        """.trimIndent()
+        val entry = json.decodeFromString<LibraryEntry>(source)
+        assertTrue(entry.isReview)
+        assertTrue(!entry.isStructuredReview)
+        assertEquals("content/reviews/example.md", entry.path)
+        assertEquals("2026/2403", entry.paper_ids.single())
+    }
+
+    @Test
     fun parsesFullReviewWithoutLosingMeasurements() {
         val source = requireNotNull(javaClass.getResource("/review.json")).readText()
         val review = json.decodeFromString<Review>(source)

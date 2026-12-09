@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-09T11:04:02Z",
-  "content_version": "162f69dbfe466d525e211ad8f2cda9fc683b875497303df01bc8412f9ad21e61",
+  "generated_at": "2026-12-09T15:28:38Z",
+  "content_version": "a4c21e66468bedca279e6bdb79c56b408c9f94371c22f5f79ee07f48831073bf",
   "counts": {
-    "reviews": 1,
+    "reviews": 30,
     "papers": 4,
-    "topics": 1,
+    "topics": 2,
     "glossary": 1
   },
   "reviews": [
@@ -55,9 +55,1170 @@
           "sha256": "513475c2f9b2290342d65f87592ad1eea1791b87b3ba206bbecfe83e4d88fd6d"
         }
       }
+    },
+    {
+      "kind": "review-document",
+      "title": "Шифры, кривые и вычисления",
+      "status": "published",
+      "date": "2026-12-03",
+      "summary": "Архивный выпуск за 11 ноября — 3 декабря 2026 года.",
+      "tags": [
+        "eprint",
+        "archive"
+      ],
+      "related": [],
+      "artifacts": {
+        "md": {
+          "path": "content/reviews/archive/crypto_review_2026-11-11_12-03.md",
+          "size_bytes": 8345,
+          "sha256": "a8670b1c17cafb9192d88acb51822958e29dd54a938b3ba3743ce9608a42097b"
+        },
+        "pdf": {
+          "path": "content/reviews/archive/crypto_review_2026-11-11_12-03.pdf",
+          "size_bytes": 85833,
+          "sha256": "ef07109f4e7951cdeda995a65ed417b244e7d3858d8d52cdeeaffc318291e969"
+        }
+      },
+      "paper_ids": [
+        "2026/1997",
+        "2026/2330",
+        "2026/2831",
+        "2026/2850",
+        "2026/3117",
+        "2026/3119",
+        "2026/3120",
+        "2026/3121"
+      ]
+    },
+    {
+      "kind": "review-document",
+      "title": "Обзор IACR ePrint · 27 октября – 10 ноября 2026 г.",
+      "status": "published",
+      "date": "2026-11-10",
+      "summary": "Архивный выпуск: 27 октября – 10 ноября 2026 г.",
+      "tags": [
+        "eprint",
+        "archive"
+      ],
+      "related": [],
+      "artifacts": {
+        "md": {
+          "path": "content/reviews/archive/crypto_review_2026-10-27_11-10.md",
+          "size_bytes": 21110,
+          "sha256": "ae06341b2f27c65ef86d99945159dc3205650270be464fccfa34d17c87e48775"
+        },
+        "pdf": {
+          "path": "content/reviews/archive/crypto_review_2026-10-27_11-10.pdf",
+          "size_bytes": 87450,
+          "sha256": "f782d080a029c6863735830a916057da62c4385434db111e410d1042a2e32885"
+        }
+      },
+      "paper_ids": [
+        "2026/027",
+        "2026/048",
+        "2026/085",
+        "2026/1248",
+        "2026/1340",
+        "2026/1424",
+        "2026/1615",
+        "2026/1657",
+        "2026/1979",
+        "2026/2235",
+        "2026/2280",
+        "2026/2431",
+        "2026/246",
+        "2026/256",
+        "2026/2683",
+        "2026/2693",
+        "2026/2710",
+        "2026/2711",
+        "2026/273",
+        "2026/2739",
+        "2026/2761",
+        "2026/2762",
+        "2026/2766",
+        "2026/2767",
+        "2026/2768",
+        "2026/2769",
+        "2026/2772",
+        "2026/2773",
+        "2026/2774",
+        "2026/2777",
+        "2026/2778",
+        "2026/2779",
+        "2026/2780",
+        "2026/2781",
+        "2026/2782",
+        "2026/2786",
+        "2026/2787",
+        "2026/2791",
+        "2026/2792",
+        "2026/2793",
+        "2026/2794",
+        "2026/2795",
+        "2026/2797",
+        "2026/2798",
+        "2026/2799",
+        "2026/2800",
+        "2026/2801",
+        "2026/2802",
+        "2026/2803",
+        "2026/2805",
+        "2026/2808",
+        "2026/883"
+      ]
+    },
+    {
+      "kind": "review-document",
+      "title": "Обзор IACR ePrint · 13–26 октября 2026 г.",
+      "status": "published",
+      "date": "2026-10-26",
+      "summary": "Архивный выпуск: 13–26 октября 2026 г.",
+      "tags": [
+        "eprint",
+        "archive"
+      ],
+      "related": [],
+      "artifacts": {
+        "md": {
+          "path": "content/reviews/archive/crypto_review_2026-10-13_26.md",
+          "size_bytes": 23203,
+          "sha256": "64f8f8e712a403fdb88fc497dd3a3e23501b2c8c12ca4e52a5f78ebf2d694d09"
+        },
+        "pdf": {
+          "path": "content/reviews/archive/crypto_review_2026-10-13_26.pdf",
+          "size_bytes": 87160,
+          "sha256": "3069e7eff1579424f69127b85857426bdf0890ac7474c3edd3899ffb7adf889c"
+        }
+      },
+      "paper_ids": [
+        "2026/1484",
+        "2026/1904",
+        "2026/2269",
+        "2026/2280",
+        "2026/229",
+        "2026/2304",
+        "2026/2383",
+        "2026/2386",
+        "2026/246",
+        "2026/2505",
+        "2026/2523",
+        "2026/2557",
+        "2026/2578",
+        "2026/2593",
+        "2026/2595",
+        "2026/2596",
+        "2026/2597",
+        "2026/2600",
+        "2026/2601",
+        "2026/2603",
+        "2026/2604",
+        "2026/2607",
+        "2026/2608",
+        "2026/2613",
+        "2026/2614",
+        "2026/2615",
+        "2026/2616",
+        "2026/2618",
+        "2026/2620",
+        "2026/2622",
+        "2026/2624",
+        "2026/2626",
+        "2026/2627",
+        "2026/2628",
+        "2026/2629",
+        "2026/2630",
+        "2026/2631",
+        "2026/2632",
+        "2026/2634",
+        "2026/2635",
+        "2026/2636",
+        "2026/2638",
+        "2026/2640",
+        "2026/2643",
+        "2026/312",
+        "2026/320",
+        "2026/933",
+        "2026/935"
+      ]
+    },
+    {
+      "kind": "review-document",
+      "title": "Обзор IACR ePrint · 29 сентября – 12 октября 2026 г.",
+      "status": "published",
+      "date": "2026-10-12",
+      "summary": "Архивный выпуск: 29 сентября – 12 октября 2026 г.",
+      "tags": [
+        "eprint",
+        "archive"
+      ],
+      "related": [],
+      "artifacts": {
+        "md": {
+          "path": "content/reviews/archive/crypto_review_2026-09-29_10-12.md",
+          "size_bytes": 24038,
+          "sha256": "4975deab2e6a6a041d65fd72546c775f0faa83ae1d8c4f42e4947db7d6ffa75e"
+        },
+        "pdf": {
+          "path": "content/reviews/archive/crypto_review_2026-09-29_10-12.pdf",
+          "size_bytes": 87704,
+          "sha256": "e6d301234065d64c5bf3c1689a7958f031447e20d4c2f68a5778d0ff094bb678"
+        }
+      },
+      "paper_ids": [
+        "2026/1011",
+        "2026/1331",
+        "2026/1541",
+        "2026/1587",
+        "2026/1591",
+        "2026/1660",
+        "2026/1693",
+        "2026/1778",
+        "2026/1844",
+        "2026/1980",
+        "2026/2053",
+        "2026/2232",
+        "2026/2270",
+        "2026/2280",
+        "2026/2297",
+        "2026/2302",
+        "2026/2318",
+        "2026/2381",
+        "2026/2382",
+        "2026/2383",
+        "2026/2384",
+        "2026/2385",
+        "2026/2386",
+        "2026/2387",
+        "2026/2388",
+        "2026/2390",
+        "2026/2392",
+        "2026/2393",
+        "2026/2394",
+        "2026/240",
+        "2026/2401",
+        "2026/2402",
+        "2026/2403",
+        "2026/2407",
+        "2026/2408",
+        "2026/2409",
+        "2026/2410",
+        "2026/2411",
+        "2026/2412",
+        "2026/2414",
+        "2026/2416",
+        "2026/309",
+        "2026/377",
+        "2026/406",
+        "2026/408",
+        "2026/548"
+      ]
+    },
+    {
+      "kind": "review-document",
+      "title": "Practical and Efficient MPC from FHE, without ZKPoKs",
+      "status": "published",
+      "date": "2026-10-12",
+      "summary": "",
+      "tags": [
+        "eprint",
+        "paper-analysis"
+      ],
+      "related": [],
+      "artifacts": {
+        "md": {
+          "path": "content/reviews/paper-analyses/2026-2403_MPC_from_FHE_without_ZKPoKs.md",
+          "size_bytes": 9902,
+          "sha256": "25fa863b0ba8db0341294048ffc5cfbd23366d8a29c310751de52ef58ea2ba9b"
+        }
+      },
+      "paper_ids": [
+        "2026/2403"
+      ]
+    },
+    {
+      "kind": "review-document",
+      "title": "Доказуемые границы на трейлы в Ascon: от финалиста к стандарту",
+      "status": "published",
+      "date": "2026-10-06",
+      "summary": "",
+      "tags": [
+        "eprint",
+        "paper-analysis"
+      ],
+      "related": [
+        "content/reviews/paper-analyses/2022-1377_Ascon_Trail_Bounds.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/reviews/paper-analyses/ESSAY_Ascon_trail_bounds_state_of_the_art.md",
+          "size_bytes": 28294,
+          "sha256": "b189b2b5a566e734cbcab074b20faeb6d1498743a7476717812ed171eb97df67"
+        }
+      },
+      "paper_ids": [
+        "2015/030",
+        "2022/1335",
+        "2022/1377",
+        "2024/298",
+        "2024/6624991",
+        "2025/1632",
+        "2026/1672",
+        "2026/2013",
+        "2026/358"
+      ]
+    },
+    {
+      "kind": "review-document",
+      "title": "Improved Differential and Linear Trail Bounds for ASCON",
+      "status": "published",
+      "date": "2026-10-06",
+      "summary": "",
+      "tags": [
+        "eprint",
+        "paper-analysis"
+      ],
+      "related": [],
+      "artifacts": {
+        "md": {
+          "path": "content/reviews/paper-analyses/2022-1377_Ascon_Trail_Bounds.md",
+          "size_bytes": 10021,
+          "sha256": "082966dd240587ef7e3b21a2359e24c40d6a5006d2b571917817d4663fc10631"
+        }
+      },
+      "paper_ids": [
+        "2022/1377",
+        "2026/1672"
+      ]
+    },
+    {
+      "kind": "review-document",
+      "title": "Обзор IACR ePrint · 22–28 сентября 2026 г.",
+      "status": "published",
+      "date": "2026-09-28",
+      "summary": "Архивный выпуск: 22–28 сентября 2026 г.",
+      "tags": [
+        "eprint",
+        "archive"
+      ],
+      "related": [],
+      "artifacts": {
+        "md": {
+          "path": "content/reviews/archive/crypto_review_2026-09-22_28.md",
+          "size_bytes": 23973,
+          "sha256": "b2aa79a5f001ec14dba7fea2c8238352449b3dd932dd683f30f9a020779004d9"
+        },
+        "pdf": {
+          "path": "content/reviews/archive/crypto_review_2026-09-22_28.pdf",
+          "size_bytes": 85763,
+          "sha256": "58e12fae38f32c96e58b776fc30455094d543752ec5aaee50d72d112951a1cbd"
+        }
+      },
+      "paper_ids": [
+        "2026/107",
+        "2026/1099",
+        "2026/1326",
+        "2026/1439",
+        "2026/1775",
+        "2026/1980",
+        "2026/2092",
+        "2026/2152",
+        "2026/2189",
+        "2026/2194",
+        "2026/2195",
+        "2026/2196",
+        "2026/2197",
+        "2026/2198",
+        "2026/2199",
+        "2026/2201",
+        "2026/2205",
+        "2026/2207",
+        "2026/2209",
+        "2026/2211",
+        "2026/2213",
+        "2026/2214",
+        "2026/2216",
+        "2026/2218",
+        "2026/2219",
+        "2026/2220",
+        "2026/2221",
+        "2026/2222",
+        "2026/2223",
+        "2026/2224",
+        "2026/2225",
+        "2026/2226",
+        "2026/2227",
+        "2026/2228",
+        "2026/2230",
+        "2026/2232",
+        "2026/2233",
+        "2026/2234",
+        "2026/2235",
+        "2026/2237"
+      ]
+    },
+    {
+      "kind": "review-document",
+      "title": "Breaking the Gómez-Torrecillas–Lobillo–Navarro Cryptosystem: LLL Recovers the Secret Key Within Seconds",
+      "status": "published",
+      "date": "2026-09-28",
+      "summary": "",
+      "tags": [
+        "eprint",
+        "paper-analysis"
+      ],
+      "related": [],
+      "artifacts": {
+        "md": {
+          "path": "content/reviews/paper-analyses/2026-2225_Breaking_GTLN_Knapsack_LLL.md",
+          "size_bytes": 10247,
+          "sha256": "e60005fc14a8a0e580292e91f187b1ea008989827ca4edac79cb3f1afd174f95"
+        }
+      },
+      "paper_ids": [
+        "2026/2225"
+      ]
+    },
+    {
+      "kind": "review-document",
+      "title": "Обзор IACR ePrint · 15–21 сентября 2026 г.",
+      "status": "published",
+      "date": "2026-09-21",
+      "summary": "Архивный выпуск: 15–21 сентября 2026 г.",
+      "tags": [
+        "eprint",
+        "archive"
+      ],
+      "related": [],
+      "artifacts": {
+        "md": {
+          "path": "content/reviews/archive/crypto_review_2026-09-15_21.md",
+          "size_bytes": 22778,
+          "sha256": "978b5386ae8b19ca7ccc7af66df357c389b925723f6bb92331c435665c9ba436"
+        },
+        "pdf": {
+          "path": "content/reviews/archive/crypto_review_2026-09-15_21.pdf",
+          "size_bytes": 83482,
+          "sha256": "17919774b681434e415f362f6d2fb90b0cc64cc650c16492d0d6722535660d66"
+        }
+      },
+      "paper_ids": [
+        "2026/071",
+        "2026/1064",
+        "2026/1121",
+        "2026/1164",
+        "2026/1229",
+        "2026/1232",
+        "2026/1254",
+        "2026/1309",
+        "2026/1317",
+        "2026/1374",
+        "2026/1579",
+        "2026/1667",
+        "2026/168",
+        "2026/1718",
+        "2026/1793",
+        "2026/1907",
+        "2026/1919",
+        "2026/1983",
+        "2026/2003",
+        "2026/2011",
+        "2026/2031",
+        "2026/2045",
+        "2026/2058",
+        "2026/2060",
+        "2026/2061",
+        "2026/2063",
+        "2026/2064",
+        "2026/2066",
+        "2026/2067",
+        "2026/2069",
+        "2026/2070",
+        "2026/2071",
+        "2026/2074",
+        "2026/2077",
+        "2026/2078",
+        "2026/316",
+        "2026/544",
+        "2026/793",
+        "2026/848",
+        "2026/867",
+        "2026/973",
+        "2026/974",
+        "2026/980"
+      ]
+    },
+    {
+      "kind": "review-document",
+      "title": "Обзор IACR ePrint · 2–14 сентября 2026 г.",
+      "status": "published",
+      "date": "2026-09-14",
+      "summary": "Архивный выпуск: 2–14 сентября 2026 г.",
+      "tags": [
+        "eprint",
+        "archive"
+      ],
+      "related": [],
+      "artifacts": {
+        "md": {
+          "path": "content/reviews/archive/crypto_review_2026-09-02_14.md",
+          "size_bytes": 20530,
+          "sha256": "1a3cc184e1e6e8e4cb3fa40dc2d664487e90bf0243469de6b0672908d5b56ccc"
+        },
+        "pdf": {
+          "path": "content/reviews/archive/crypto_review_2026-09-02_14.pdf",
+          "size_bytes": 79028,
+          "sha256": "b55d83c47e7905c4669ecbacc3e395619f8fa62385c497044bf6a5a72bc8d4c3"
+        }
+      },
+      "paper_ids": [
+        "2026/1587",
+        "2026/1657",
+        "2026/1779",
+        "2026/1808",
+        "2026/1844",
+        "2026/1895",
+        "2026/1904",
+        "2026/1969",
+        "2026/1979",
+        "2026/1980",
+        "2026/1981",
+        "2026/1982",
+        "2026/1984",
+        "2026/1986",
+        "2026/1987",
+        "2026/1989",
+        "2026/199",
+        "2026/1990",
+        "2026/1991",
+        "2026/1992",
+        "2026/1994",
+        "2026/2002",
+        "2026/2003",
+        "2026/2005",
+        "2026/2014",
+        "2026/2018",
+        "2026/459",
+        "2026/484",
+        "2026/638",
+        "2026/833",
+        "2026/938",
+        "2026/972"
+      ]
+    },
+    {
+      "kind": "review-document",
+      "title": "From Specs to Apps: Verifying and Monitoring Models of Signal and WhatsApp",
+      "status": "published",
+      "date": "2026-09-14",
+      "summary": "",
+      "tags": [
+        "eprint",
+        "paper-analysis"
+      ],
+      "related": [],
+      "artifacts": {
+        "md": {
+          "path": "content/reviews/paper-analyses/2026-1979_From_Specs_to_Apps_Signal_WhatsApp.md",
+          "size_bytes": 13377,
+          "sha256": "530bc9554acceccc8e9c7ad85ab66b2c18717f1db54b0fd1159e47656c88ab35"
+        }
+      },
+      "paper_ids": [
+        "2026/1979"
+      ]
+    },
+    {
+      "kind": "review-document",
+      "title": "Better Security Proofs for X3DH and XHMQV",
+      "status": "published",
+      "date": "2026-09-14",
+      "summary": "",
+      "tags": [
+        "eprint",
+        "paper-analysis"
+      ],
+      "related": [],
+      "artifacts": {
+        "md": {
+          "path": "content/reviews/paper-analyses/2026-1980_Better_Security_Proofs_X3DH_XHMQV.md",
+          "size_bytes": 10943,
+          "sha256": "7f2c0bf57c340f47e054d22447ae839102c5fede740275c95024ca9a5fd1641f"
+        }
+      },
+      "paper_ids": [
+        "2026/1980"
+      ]
+    },
+    {
+      "kind": "review-document",
+      "title": "Обзор IACR ePrint · 18 августа – 1 сентября 2026 г. (2 недели)",
+      "status": "published",
+      "date": "2026-09-01",
+      "summary": "Архивный выпуск: 18 августа – 1 сентября 2026 г. (2 недели)",
+      "tags": [
+        "eprint",
+        "archive"
+      ],
+      "related": [],
+      "artifacts": {
+        "md": {
+          "path": "content/reviews/archive/crypto_review_14days_2026-09-01.md",
+          "size_bytes": 21679,
+          "sha256": "bbc58e90c4e1bd7510e0584391ff40ab7e56b62f461ac013e1d2574d915a87d3"
+        },
+        "pdf": {
+          "path": "content/reviews/archive/crypto_review_14days_2026-09-01.pdf",
+          "size_bytes": 79392,
+          "sha256": "7060f5c587c35b5a593df4f8426112025e4614dbfb3d5675c6c93d991a101040"
+        }
+      },
+      "paper_ids": [
+        "2026/100",
+        "2026/1052",
+        "2026/1542",
+        "2026/1587",
+        "2026/1630",
+        "2026/1650",
+        "2026/1654",
+        "2026/1747",
+        "2026/1767",
+        "2026/1786",
+        "2026/1800",
+        "2026/1808",
+        "2026/1810",
+        "2026/1813",
+        "2026/1817",
+        "2026/1820",
+        "2026/1822",
+        "2026/1827",
+        "2026/1828",
+        "2026/1830",
+        "2026/1831",
+        "2026/1832",
+        "2026/1833",
+        "2026/366",
+        "2026/393",
+        "2026/463"
+      ]
+    },
+    {
+      "kind": "review-document",
+      "title": "\\\"BREAKMEIFYOUCAN!\\\": Exploiting Keyspace Reduction and Relay Attacks in 3DES and AES-protected NFC Technologies",
+      "status": "published",
+      "date": "2026-09-01",
+      "summary": "",
+      "tags": [
+        "eprint",
+        "paper-analysis"
+      ],
+      "related": [],
+      "artifacts": {
+        "md": {
+          "path": "content/reviews/paper-analyses/2026-100_BREAKMEIFYOUCAN_NFC.md",
+          "size_bytes": 23590,
+          "sha256": "75aba0a6aaf5db1d43be355c2893cba7abe38ae3a9c7251e21681bcdda826bc5"
+        }
+      },
+      "paper_ids": [
+        "2026/100"
+      ]
+    },
+    {
+      "kind": "review-document",
+      "title": "Обзор IACR ePrint · 13–19 августа 2026 г.",
+      "status": "published",
+      "date": "2026-08-19",
+      "summary": "Архивный выпуск: 13–19 августа 2026 г.",
+      "tags": [
+        "eprint",
+        "archive"
+      ],
+      "related": [],
+      "artifacts": {
+        "md": {
+          "path": "content/reviews/archive/crypto_review_7days_2026-08-19.md",
+          "size_bytes": 22341,
+          "sha256": "ee4ead784c1963486b48d390b26915e092c15647cc7b2462a6cad00b368ab178"
+        },
+        "pdf": {
+          "path": "content/reviews/archive/crypto_review_7days_2026-08-19.pdf",
+          "size_bytes": 82328,
+          "sha256": "850d20acf4b35971368fbd4bc637733f17c4c4e0bc0cf54653e483a34a0d30f0"
+        }
+      },
+      "paper_ids": [
+        "2026/097",
+        "2026/1331",
+        "2026/1546",
+        "2026/1591",
+        "2026/1638",
+        "2026/1650",
+        "2026/1656",
+        "2026/1657",
+        "2026/1672",
+        "2026/1677",
+        "2026/1678",
+        "2026/1681",
+        "2026/1682",
+        "2026/1691",
+        "2026/1692",
+        "2026/1693",
+        "2026/1698",
+        "2026/1699",
+        "2026/1701",
+        "2026/1703",
+        "2026/1705",
+        "2026/1707",
+        "2026/1710",
+        "2026/1713",
+        "2026/1714",
+        "2026/1715",
+        "2026/1716",
+        "2026/1717",
+        "2026/1718",
+        "2026/313",
+        "2026/816"
+      ]
+    },
+    {
+      "kind": "review-document",
+      "title": "Message Injection Attacks Against Signal",
+      "status": "published",
+      "date": "2026-08-19",
+      "summary": "",
+      "tags": [
+        "eprint",
+        "paper-analysis"
+      ],
+      "related": [],
+      "artifacts": {
+        "md": {
+          "path": "content/reviews/paper-analyses/2026-484_Signal_Message_Injection.md",
+          "size_bytes": 13029,
+          "sha256": "a321ab5da321a5ea311f666215116308b265ed9ed4110eb73b5587da35cf4ac3"
+        }
+      },
+      "paper_ids": [
+        "2026/484"
+      ]
+    },
+    {
+      "kind": "review-document",
+      "title": "Ideal Pseudorandom Code, Revisited",
+      "status": "published",
+      "date": "2026-08-19",
+      "summary": "",
+      "tags": [
+        "eprint",
+        "paper-analysis"
+      ],
+      "related": [],
+      "artifacts": {
+        "md": {
+          "path": "content/reviews/paper-analyses/2026-1657_Ideal_Pseudorandom_Code_Revisited.md",
+          "size_bytes": 12317,
+          "sha256": "23a0cb229f1113acd6632b05e274b0d1638d23bffbec06adaa5cb0ddad1ff9f3"
+        }
+      },
+      "paper_ids": [
+        "2026/1657"
+      ]
+    },
+    {
+      "kind": "review-document",
+      "title": "AFS: A Family of ARX-Based Large-State S-boxes with Exceptional Properties",
+      "status": "published",
+      "date": "2026-08-19",
+      "summary": "",
+      "tags": [
+        "eprint",
+        "paper-analysis"
+      ],
+      "related": [],
+      "artifacts": {
+        "md": {
+          "path": "content/reviews/paper-analyses/2026-1672_AFS_ARX_Large_State_S-boxes.md",
+          "size_bytes": 13800,
+          "sha256": "ebaf088bde5339b2f798127fa80263c135e48aec609c97e5b6773b312368ee1a"
+        }
+      },
+      "paper_ids": [
+        "2026/1672"
+      ]
+    },
+    {
+      "kind": "review-document",
+      "title": "Обзор IACR ePrint · 6–12 августа 2026 г.",
+      "status": "published",
+      "date": "2026-08-12",
+      "summary": "Архивный выпуск: 6–12 августа 2026 г.",
+      "tags": [
+        "eprint",
+        "archive"
+      ],
+      "related": [],
+      "artifacts": {
+        "md": {
+          "path": "content/reviews/archive/crypto_review_7days_2026-08-12.md",
+          "size_bytes": 22622,
+          "sha256": "2a65e0153b88a2ff8bfadf0240fbf874ac60ad0821353000502684133a58eaba"
+        },
+        "pdf": {
+          "path": "content/reviews/archive/crypto_review_7days_2026-08-12.pdf",
+          "size_bytes": 82385,
+          "sha256": "4a8d8629069cfbea58782924f3359d27b84515240653e7cfb95b1a6af47ddbf4"
+        }
+      },
+      "paper_ids": [
+        "2026/016",
+        "2026/1031",
+        "2026/1372",
+        "2026/1460",
+        "2026/1489",
+        "2026/1556",
+        "2026/1572",
+        "2026/1591",
+        "2026/1619",
+        "2026/1620",
+        "2026/1622",
+        "2026/1623",
+        "2026/1624",
+        "2026/1627",
+        "2026/1628",
+        "2026/1630",
+        "2026/1632",
+        "2026/1633",
+        "2026/1634",
+        "2026/1636",
+        "2026/1638",
+        "2026/1639",
+        "2026/1640",
+        "2026/314",
+        "2026/389",
+        "2026/484",
+        "2026/646",
+        "2026/656",
+        "2026/674",
+        "2026/679"
+      ]
+    },
+    {
+      "kind": "review-document",
+      "title": "Обзор IACR ePrint · 27 июля – 3 августа 2026 г.",
+      "status": "published",
+      "date": "2026-08-03",
+      "summary": "Архивный выпуск: 27 июля – 3 августа 2026 г.",
+      "tags": [
+        "eprint",
+        "archive"
+      ],
+      "related": [],
+      "artifacts": {
+        "md": {
+          "path": "content/reviews/archive/crypto_review_7days_2026-08-03.md",
+          "size_bytes": 18306,
+          "sha256": "bed0b600c7360bed1c0544cf4230a2d489f8643ffe9b14e19916b6108f09efc8"
+        },
+        "pdf": {
+          "path": "content/reviews/archive/crypto_review_7days_2026-08-03.pdf",
+          "size_bytes": 77728,
+          "sha256": "e7473a92c809c3d43298a93240688257c57c542a4fff62859ea5621c50024848"
+        }
+      },
+      "paper_ids": [
+        "2026/1098",
+        "2026/1183",
+        "2026/1244",
+        "2026/143",
+        "2026/1442",
+        "2026/1449",
+        "2026/1471",
+        "2026/1526",
+        "2026/1538",
+        "2026/1539",
+        "2026/171",
+        "2026/198",
+        "2026/218",
+        "2026/322",
+        "2026/362",
+        "2026/363",
+        "2026/443",
+        "2026/465",
+        "2026/693",
+        "2026/810",
+        "2026/906",
+        "2026/916",
+        "2026/957",
+        "2026/985"
+      ]
+    },
+    {
+      "kind": "review-document",
+      "title": "Обзор IACR ePrint · 9–15 июля 2026 г.",
+      "status": "published",
+      "date": "2026-07-15",
+      "summary": "Архивный выпуск: 9–15 июля 2026 г.",
+      "tags": [
+        "eprint",
+        "archive"
+      ],
+      "related": [],
+      "artifacts": {
+        "md": {
+          "path": "content/reviews/archive/crypto_review_7days_2026-07-15.md",
+          "size_bytes": 25646,
+          "sha256": "370c203ff5a42c0835e0c0a786a2254a5bab4c6356f9c13c1aa1e7a9bcc0cfc5"
+        },
+        "pdf": {
+          "path": "content/reviews/archive/crypto_review_7days_2026-07-15.pdf",
+          "size_bytes": 86621,
+          "sha256": "3e33fcbcbc8f4b8ee4eea8bf2675f4ffc7859bba549bea8a5d9b63ad2bec89f6"
+        }
+      },
+      "paper_ids": [
+        "2026/1003",
+        "2026/1201",
+        "2026/1209",
+        "2026/1244",
+        "2026/1249",
+        "2026/1273",
+        "2026/1300",
+        "2026/1331",
+        "2026/1351",
+        "2026/1360",
+        "2026/1382",
+        "2026/1383",
+        "2026/1390",
+        "2026/1397",
+        "2026/1398",
+        "2026/1399",
+        "2026/1400",
+        "2026/1401",
+        "2026/1402",
+        "2026/1403",
+        "2026/1404",
+        "2026/149",
+        "2026/273",
+        "2026/301",
+        "2026/341",
+        "2026/392",
+        "2026/394",
+        "2026/436",
+        "2026/635",
+        "2026/701",
+        "2026/749",
+        "2026/752",
+        "2026/776",
+        "2026/843",
+        "2026/872",
+        "2026/990"
+      ]
+    },
+    {
+      "kind": "review-document",
+      "title": "On Extending Integral Distinguishers — расширенный обзор",
+      "status": "published",
+      "date": "2026-07-13",
+      "summary": "Разбор метода Split-and-Cancel и новых интегральных распознавателей для лёгких шифров.",
+      "tags": [
+        "eprint",
+        "cryptanalysis",
+        "integral-distinguishers"
+      ],
+      "related": [],
+      "artifacts": {
+        "md": {
+          "path": "content/reviews/on-extending-integral-distinguishers.md",
+          "size_bytes": 18788,
+          "sha256": "2303cbc1b9031f3d1299976e965c02b66b20a21921b9688bbfa26c47d14f6a07"
+        },
+        "pdf": {
+          "path": "content/reviews/on-extending-integral-distinguishers.pdf",
+          "size_bytes": 96652,
+          "sha256": "e4679ad405c362fea5d6115e1bd60d1ba231a87864f4f8cd41fce3d6b4521f67"
+        }
+      },
+      "paper_ids": [
+        "2025/852",
+        "2026/1402",
+        "2026/340"
+      ]
+    },
+    {
+      "kind": "review-document",
+      "title": "Обзор IACR ePrint за 10 дней",
+      "status": "published",
+      "date": "2026-07-07",
+      "summary": "Архивный обзор публикаций IACR ePrint за 10 дней.",
+      "tags": [
+        "eprint",
+        "archive"
+      ],
+      "related": [],
+      "artifacts": {
+        "md": {
+          "path": "content/reviews/archive/crypto_review_10days_2026-07-07.md",
+          "size_bytes": 25202,
+          "sha256": "6ace214ab983c870c086a3ec296b94a6c4105eb2d093fff852908d62ff93b489"
+        },
+        "pdf": {
+          "path": "content/reviews/archive/crypto_review_10days_2026-07-07.pdf",
+          "size_bytes": 99363,
+          "sha256": "d188e56ff4a8e7753398fc2af463e0e969a717fa1bcd31e5f0eec8c7497ba0e4"
+        }
+      },
+      "paper_ids": []
+    },
+    {
+      "kind": "review-document",
+      "title": "Еженедельный обзор IACR ePrint",
+      "status": "published",
+      "date": "2026-06-30",
+      "summary": "Архивный еженедельный обзор публикаций IACR ePrint.",
+      "tags": [
+        "eprint",
+        "archive"
+      ],
+      "related": [],
+      "artifacts": {
+        "md": {
+          "path": "content/reviews/archive/crypto_review_week_2026-06-30.md",
+          "size_bytes": 18490,
+          "sha256": "4a61b791ce567aa02712b1a96df87540f575781f00d7f883a2c8d95d204577c0"
+        },
+        "pdf": {
+          "path": "content/reviews/archive/crypto_review_week_2026-06-30.pdf",
+          "size_bytes": 93243,
+          "sha256": "de0087754afe2b421c5ef0472fa7cf7449b1ed1d9d66646b90cfc652b1c84c6e"
+        }
+      },
+      "paper_ids": []
+    },
+    {
+      "kind": "review-document",
+      "title": "Generative AI for Secure Physical Layer Communications: A Survey",
+      "status": "published",
+      "date": "2024-02-21",
+      "summary": "Разбор обзора Generative AI for Secure Physical Layer Communications.",
+      "tags": [
+        "physical-layer",
+        "generative-ai",
+        "survey"
+      ],
+      "related": [],
+      "artifacts": {
+        "md": {
+          "path": "content/reviews/gai-physical-layer-security.md",
+          "size_bytes": 28602,
+          "sha256": "fb096e8d59ac782fc19b87ac157d2335d28bc7e44f58a9be4fe941da2199ff9a"
+        }
+      },
+      "paper_ids": []
+    },
+    {
+      "kind": "review-document",
+      "title": "Подпись Шнора vs подпись Эль-Гамаля",
+      "status": "published",
+      "date": null,
+      "summary": "Сравнение криптографических свойств, доказательств стойкости и практических характеристик двух схем подписи.",
+      "tags": [
+        "digital-signatures",
+        "schnorr",
+        "elgamal"
+      ],
+      "related": [],
+      "artifacts": {
+        "md": {
+          "path": "content/reviews/schnorr_vs_elgamal.md",
+          "size_bytes": 19947,
+          "sha256": "053cf6c7662694ec7f6145580342ba569fef65bad0dcb813dff1e3d021cec346"
+        },
+        "pdf": {
+          "path": "content/reviews/schnorr_vs_elgamal.pdf",
+          "size_bytes": 185554,
+          "sha256": "476e742612e6d6d2f47b8c0b1c3f0b5856869979cd2e4e903a26d451332dd921"
+        }
+      },
+      "paper_ids": []
+    },
+    {
+      "kind": "review-document",
+      "title": "Schnorr vs ElGamal Signatures",
+      "status": "published",
+      "date": null,
+      "summary": "English edition: cryptographic properties, security proofs, signature sizes and practical characteristics.",
+      "tags": [
+        "digital-signatures",
+        "schnorr",
+        "elgamal",
+        "english"
+      ],
+      "related": [],
+      "artifacts": {
+        "md": {
+          "path": "content/reviews/schnorr_vs_elgamal_EN.md",
+          "size_bytes": 18133,
+          "sha256": "506de701224b366ec6c7853bc089e718763eb064a47f4a472bf149cfae145e97"
+        },
+        "pdf": {
+          "path": "content/reviews/schnorr_vs_elgamal_EN.pdf",
+          "size_bytes": 166478,
+          "sha256": "7f934d58b7401da9df2b7e4d2e0e69ef9e78c137e71abd5b15d4ed954f259399"
+        }
+      },
+      "paper_ids": []
+    },
+    {
+      "kind": "review-document",
+      "title": "Mooseli, Saroufim, Kassas — «Acquisition, Tracking, and Differential Positioning with Starlink Direct-to-Cell Signals: First Study»",
+      "status": "published",
+      "date": null,
+      "summary": "Разбор работы о захвате, слежении и дифференциальном позиционировании по сигналам Starlink Direct-to-Cell.",
+      "tags": [
+        "starlink",
+        "gnss",
+        "pnt"
+      ],
+      "related": [],
+      "artifacts": {
+        "md": {
+          "path": "content/reviews/starlink-dtc-kassas-2026.md",
+          "size_bytes": 117427,
+          "sha256": "c8263fe4ea67adecf022a8b5c2b100052067227161ddf92ef8769fbff59bb054"
+        },
+        "pdf": {
+          "path": "content/reviews/starlink-dtc-kassas-2026.pdf",
+          "size_bytes": 183976,
+          "sha256": "751cc430b9c90d3698a77ad963e0047d55df7db4cb71ee5859b33d420241bd08"
+        }
+      },
+      "paper_ids": []
     }
   ],
   "topics": [
+    {
+      "kind": "topic",
+      "title": "Криптозащита дальномерных кодов GNSS (M-код, P(Y), SCE/SCA/NMA)",
+      "status": "published",
+      "date": "2026-08-05",
+      "summary": "Аннотированная подборка источников по M-коду, P(Y), SCE, SCA и NMA.",
+      "tags": [
+        "gnss",
+        "authentication",
+        "nma",
+        "sca",
+        "sce"
+      ],
+      "related": [],
+      "artifacts": {
+        "md": {
+          "path": "content/topics/gnss-code-crypto-sources.md",
+          "size_bytes": 94033,
+          "sha256": "c76e44a8e17c76c0c3e838d4d3355ef8a4a0954a81147e0a4265f0bb7d039c8b"
+        }
+      }
+    },
     {
       "kind": "topic",
       "title": "Zero-knowledge: с чего начать",

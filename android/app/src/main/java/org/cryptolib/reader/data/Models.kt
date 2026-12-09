@@ -23,8 +23,10 @@ data class LibraryEntry(
 ) {
     val path: String
         get() = artifacts["json"]?.path ?: artifacts["md"]?.path.orEmpty()
-    val isReview: Boolean
+    val isStructuredReview: Boolean
         get() = kind == "eprint-review"
+    val isReview: Boolean
+        get() = isStructuredReview || kind == "review-document"
 }
 
 @Serializable

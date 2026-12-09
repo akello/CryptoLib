@@ -14,7 +14,7 @@ import {
 import type { BaseEntry, Manifest, Review, Section } from '@/types/library'
 
 const sections: { id: Section; label: string; shortLabel: string; icon: typeof Newspaper }[] = [
-  { id: 'reviews', label: 'Обзоры ePrint', shortLabel: 'Обзоры', icon: Newspaper },
+  { id: 'reviews', label: 'Обзоры и разборы', shortLabel: 'Обзоры', icon: Newspaper },
   { id: 'topics', label: 'Тематические конспекты', shortLabel: 'Темы', icon: FileText },
   { id: 'glossary', label: 'Глоссарий', shortLabel: 'Глоссарий', icon: BookOpen },
 ]
@@ -157,8 +157,8 @@ function Reader({ selection, manifest, onBack, onRelated }: {
         <button type="button" className="back-button lg:hidden" onClick={onBack}>
           <ArrowLeft size={18} /> К каталогу
         </button>
-        <span className="reader-kind">{isReview ? 'Обзор ePrint' : selection.kind === 'topic' ? 'Конспект' : 'Глоссарий'}</span>
-        {isReview && selection.artifacts.pdf && (
+        <span className="reader-kind">{isReview ? 'Обзор ePrint' : selection.kind === 'review-document' ? 'Обзор / разбор' : selection.kind === 'topic' ? 'Конспект' : 'Глоссарий'}</span>
+        {selection.artifacts.pdf && (
           <a className="pdf-link" href={assetUrl(selection.artifacts.pdf.path)} target="_blank" rel="noreferrer">
             PDF выпуска <ExternalLink size={14} />
           </a>

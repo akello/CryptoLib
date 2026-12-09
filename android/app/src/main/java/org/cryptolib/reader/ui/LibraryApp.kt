@@ -271,7 +271,7 @@ private fun EntryRow(entry: LibraryEntry, selected: Boolean, onClick: () -> Unit
         Column(Modifier.fillMaxWidth().padding(horizontal = 22.dp, vertical = 17.dp)) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                 Text(
-                    if (entry.isReview) formatDate(entry.date) else if (entry.kind == "topic") "КОНСПЕКТ" else "ГЛОССАРИЙ",
+                    if (entry.isReview) formatDate(entry.date).ifBlank { "ОБЗОР" } else if (entry.kind == "topic") "КОНСПЕКТ" else "ГЛОССАРИЙ",
                     color = MaterialTheme.colorScheme.primary,
                     style = MaterialTheme.typography.labelSmall,
                     fontWeight = FontWeight.Bold,

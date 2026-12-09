@@ -18,9 +18,9 @@ export interface BaseEntry {
 }
 
 export interface ReviewEntry extends BaseEntry {
-  kind: 'eprint-review'
-  date: string
-  period: { start: string; end: string }
+  kind: 'eprint-review' | 'review-document'
+  date: string | null
+  period?: { start: string; end: string }
   paper_ids: string[]
 }
 

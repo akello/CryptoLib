@@ -11,6 +11,7 @@ crypt/
 # Сгенерированная веб-версия и зависимости
 app/node_modules/
 app/dist/
+app/qa/
 app/public/content/
 app/public/data/
 

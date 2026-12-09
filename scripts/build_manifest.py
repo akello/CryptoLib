@@ -86,6 +86,15 @@ def review_entry(path: Path) -> dict[str, Any]:
     }
 
 
+def imported_review_entry(path: Path) -> dict[str, Any]:
+    entry = document_entry(path, "review-document")
+    entry["paper_ids"] = sorted(set(re.findall(r"\b20\d{2}/\d+\b", path.read_text(encoding="utf-8"))))
+    pdf = path.with_suffix(".pdf")
+    if pdf.is_file():
+        entry["artifacts"]["pdf"] = file_record(pdf)
+    return entry
+
+
 def normalized_time(value: str | None) -> str:
     if value:
         parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
@@ -115,7 +124,10 @@ def main() -> None:
         review = json.loads(path.read_text(encoding="utf-8"))
         if review.get("kind") == "eprint-review" and review.get("status") == "published":
             reviews.append(review_entry(path))
-    reviews.sort(key=lambda entry: (entry["date"], entry["title"]), reverse=True)
+    for path in sorted((ROOT / "content" / "reviews").glob("**/*.md")):
+        if path.name != "index.md" and markdown_metadata(path)["status"] == "published":
+            reviews.append(imported_review_entry(path))
+    reviews.sort(key=lambda entry: (entry["date"] or "", entry["title"]), reverse=True)
 
     topics = [
         document_entry(path, "topic")
@@ -134,7 +146,7 @@ def main() -> None:
         "content_version": content_version(entries),
         "counts": {
             "reviews": len(reviews),
-            "papers": sum(len(entry["paper_ids"]) for entry in reviews),
+            "papers": sum(len(entry["paper_ids"]) for entry in reviews if entry["kind"] == "eprint-review"),
             "topics": len(topics),
             "glossary": len(glossary),
         },
