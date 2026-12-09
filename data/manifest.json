@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-09T15:28:38Z",
-  "content_version": "a4c21e66468bedca279e6bdb79c56b408c9f94371c22f5f79ee07f48831073bf",
+  "generated_at": "2026-12-09T18:25:57Z",
+  "content_version": "15a4c9b3468403dba5a5239a9675e35aed042311f6e068f4c04862502f146ec4",
   "counts": {
     "reviews": 30,
     "papers": 4,
-    "topics": 2,
+    "topics": 4,
     "glossary": 1
   },
   "reviews": [
@@ -1197,6 +1197,52 @@
     }
   ],
   "topics": [
+    {
+      "kind": "topic",
+      "title": "Композиции шифрования и аутентификации: EtM, E&M, MtE",
+      "status": "published",
+      "date": "2026-12-09",
+      "summary": "Сравнение EtM, E&M и MtE: гарантии стойкости, контрпримеры, практические ограничения и переход к AEAD.",
+      "tags": [
+        "authenticated-encryption",
+        "AEAD",
+        "EtM",
+        "E&M",
+        "MtE",
+        "MAC",
+        "TLS"
+      ],
+      "related": [],
+      "artifacts": {
+        "md": {
+          "path": "content/topics/authenticated_encryption_modes.md",
+          "size_bytes": 17436,
+          "sha256": "48412382c1fa0d9799890a0dffcfa540fdd90de6b2178478be455ba8e9344f23"
+        }
+      }
+    },
+    {
+      "kind": "topic",
+      "title": "Парадокс дней рождений и его применение в криптографии",
+      "status": "published",
+      "date": "2026-12-09",
+      "summary": "Вывод вероятности совпадений, оценка порядка √N и связь атаки дней рождений со стойкостью хеш-функций к коллизиям и прообразам.",
+      "tags": [
+        "birthday-paradox",
+        "hash-functions",
+        "collisions",
+        "probability",
+        "SHA-256"
+      ],
+      "related": [],
+      "artifacts": {
+        "md": {
+          "path": "content/topics/birthday_paradox_cryptography.md",
+          "size_bytes": 10445,
+          "sha256": "dc039208c9b7f9cb12864b435ab5f18faea11d46e665b8fa0e953d398169e589"
+        }
+      }
+    },
     {
       "kind": "topic",
       "title": "Криптозащита дальномерных кодов GNSS (M-код, P(Y), SCE/SCA/NMA)",

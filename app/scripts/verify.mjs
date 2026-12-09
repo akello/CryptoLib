@@ -37,7 +37,13 @@ try {
   await page.getByRole('link', { name: 'PDF выпуска' }).waitFor()
   check('Импортированный Markdown-разбор открывается с оригинальным PDF')
 
-  await page.getByRole('button', { name: /Тематические конспекты 2/ }).click()
+  await page.getByRole('button', { name: /Тематические конспекты 4/ }).click()
+  await page.getByRole('button', { name: /Композиции шифрования и аутентификации/ }).click()
+  await page.getByText('IND-CPA + INT-CTXT ⇒ IND-CCA', { exact: true }).waitFor()
+  await page.getByRole('button', { name: /Парадокс дней рождений/ }).click()
+  await page.getByText('n_50% ≈ √(2N ln 2) ≈ 1,1774√N', { exact: true }).waitFor()
+  check('Новые конспекты открываются с читаемыми формулами')
+  await page.getByRole('button', { name: /Криптозащита дальномерных кодов GNSS/ }).click()
   await page.getByRole('heading', { name: 'Криптозащита дальномерных кодов GNSS (M-код, P(Y), SCE/SCA/NMA)', exact: true }).waitFor()
   check('Импортированная тематическая подборка открывается')
   await page.getByRole('button', { name: /Zero-knowledge: с чего начать/ }).click()
@@ -72,6 +78,8 @@ try {
     return { keys, urls: requests.map((request) => request.url) }
   })
   assert.ok(cached.urls.some((url) => url.includes('zero-knowledge-basics.md')))
+  assert.ok(cached.urls.some((url) => url.includes('authenticated_encryption_modes.md')))
+  assert.ok(cached.urls.some((url) => url.includes('birthday_paradox_cryptography.md')))
   assert.ok(cached.urls.some((url) => url.includes('2026-12-09.json')))
   report.cache = cached
   report.serviceWorker = await page.evaluate(async () => ({
@@ -87,10 +95,12 @@ try {
   await context.setOffline(true)
   await page.reload({ waitUntil: 'domcontentloaded' })
   await page.getByRole('heading', { name: 'Скрытые параметры и явные границы', exact: true }).waitFor()
-  await page.getByRole('button', { name: /Тематические конспекты 2/ }).click()
+  await page.getByRole('button', { name: /Тематические конспекты 4/ }).click()
   await page.getByRole('button', { name: /Zero-knowledge: с чего начать/ }).click()
   await page.getByRole('heading', { name: 'Zero-knowledge: с чего начать', exact: true }).waitFor()
-  check('После отключения сети приложение и ручной конспект открываются повторно')
+  await page.getByRole('button', { name: /Парадокс дней рождений/ }).click()
+  await page.getByText('n_50% ≈ √(2N ln 2) ≈ 1,1774√N', { exact: true }).waitFor()
+  check('После отключения сети приложение, старый и новый конспекты открываются повторно')
   await search.fill('2026/2403')
   await page.getByRole('button', { name: /Practical and Efficient MPC from FHE/ }).first().click()
   await page.getByRole('heading', { name: 'Отправная точка: FHE-MPC по схеме Джентри', exact: true }).waitFor()
@@ -114,6 +124,14 @@ try {
   await page.getByRole('button', { name: 'К каталогу' }).click()
   await page.getByRole('heading', { name: 'Обзоры и разборы', exact: true }).waitFor()
   check('375 px: чтение и возврат к каталогу работают')
+
+  await page.getByRole('button', { name: /Темы 4/ }).click()
+  await page.getByRole('button', { name: /Композиции шифрования и аутентификации/ }).click()
+  await page.getByText('IND-CPA + INT-CTXT ⇒ IND-CCA', { exact: true }).waitFor()
+  await page.screenshot({ path: `${qaDir}mobile-authenticated-encryption.png`, fullPage: true })
+  const topicDimensions = await page.evaluate(() => ({ width: innerWidth, scrollWidth: document.documentElement.scrollWidth }))
+  assert.ok(topicDimensions.scrollWidth <= topicDimensions.width, `Mobile topic overflow: ${JSON.stringify(topicDimensions)}`)
+  check('375 px: новый конспект и формулы не вызывают горизонтальный скролл')
 
   assert.deepEqual(notFound, [], `404 responses: ${notFound.join(', ')}`)
   assert.deepEqual(consoleErrors, [], `Console errors: ${consoleErrors.join(' | ')}`)
