@@ -14,8 +14,8 @@ android {
         applicationId = "org.cryptolib.reader"
         minSdk = 26
         targetSdk = 35
-        versionCode = 3
-        versionName = "0.2.0"
+        versionCode = 4
+        versionName = "0.2.1"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("String", "DEFAULT_LIBRARY_URL", "\"${project.findProperty("libraryBaseUrl")}\"")
     }
