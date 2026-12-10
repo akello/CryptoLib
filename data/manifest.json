@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-09T20:22:32Z",
-  "content_version": "f94332999e22954eefbcc003bf71fd9096052901fda48548497698b365a0be0e",
+  "generated_at": "2026-12-10T13:35:55Z",
+  "content_version": "49723616e8ae9b8637428de38a983e3475512a87ce2ca813b6f91b0c1da7b83b",
   "counts": {
     "reviews": 30,
     "papers": 4,
-    "topics": 5,
+    "topics": 6,
     "glossary": 1
   },
   "reviews": [
@@ -1395,6 +1395,35 @@
           "path": "content/topics/birthday_paradox_cryptography.html",
           "size_bytes": 110831,
           "sha256": "94c95b4d6172780e4aa8d0ad0b97bf81b2d9423a498e2aada202237e2be78a3d"
+        }
+      }
+    },
+    {
+      "kind": "topic",
+      "title": "Булевы функции в криптографии: свойства, бент-функции и современные результаты",
+      "status": "published",
+      "date": "2026-12-10",
+      "summary": "Представления и спектральные свойства булевых функций, нелинейность, иммунность, бент-функции, S-блоки и современные результаты.",
+      "tags": [
+        "boolean-functions",
+        "bent-functions",
+        "nonlinearity",
+        "Walsh-transform",
+        "algebraic-immunity",
+        "S-boxes",
+        "APN"
+      ],
+      "related": [],
+      "artifacts": {
+        "md": {
+          "path": "content/topics/boolean_functions_in_cryptography.md",
+          "size_bytes": 31200,
+          "sha256": "0056cdd34cecc2f766b8a0f96270515a3c9562b0e844d9bf5ffda37ccb4a3882"
+        },
+        "html": {
+          "path": "content/topics/boolean_functions_in_cryptography.html",
+          "size_bytes": 330211,
+          "sha256": "34714f242c1a3c3a39fea483b7dd7140f1fa6dff45beb5d35dae897fb28af95f"
         }
       }
     },
