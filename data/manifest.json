@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-11T07:33:00Z",
-  "content_version": "2451f1469f4777f7e3d092ebb226f2f636c25c4f6287593ac73fea06cde08a9b",
+  "generated_at": "2026-12-11T08:32:45Z",
+  "content_version": "77a96ff505a06b4f6f84339aac4c4a58436d301f4ccdc411442d569aa3c3098c",
   "counts": {
     "reviews": 30,
     "papers": 4,
     "topics": 7,
-    "glossary": 1
+    "glossary": 38
   },
   "reviews": [
     {
@@ -1549,27 +1549,1146 @@
   "glossary": [
     {
       "kind": "glossary",
+      "title": "AEAD — аутентифицированное шифрование с дополнительными данными",
+      "status": "published",
+      "date": "2026-12-11",
+      "summary": "Шифрование, которое одновременно защищает конфиденциальность сообщения и целостность шифртекста и открытых дополнительных данных.",
+      "tags": [
+        "AEAD",
+        "encryption",
+        "authentication",
+        "AAD"
+      ],
+      "related": [
+        "content/topics/authenticated_encryption_modes.md",
+        "content/topics/formal_cryptographic_security_models.md",
+        "content/glossary/nonce.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/glossary/aead.md",
+          "size_bytes": 2324,
+          "sha256": "09d2710badc5fc6b4fc5c8a441ade9164dc7abaa8d76343efda5fa247182ae10"
+        },
+        "html": {
+          "path": "content/glossary/aead.html",
+          "size_bytes": 8312,
+          "sha256": "d7f600bb545cb6a54f6f1d9f972b3bfbc0a94217fabc0b268f4ca4f52f059dcc"
+        }
+      }
+    },
+    {
+      "kind": "glossary",
+      "title": "AI — алгебраическая иммунность",
+      "status": "published",
+      "date": "2026-12-11",
+      "summary": "Минимальная степень ненулевого аннулятора функции или её дополнения.",
+      "tags": [
+        "algebraic-immunity",
+        "boolean-functions",
+        "algebraic-attacks"
+      ],
+      "related": [
+        "content/topics/boolean_functions_in_cryptography.md",
+        "content/glossary/algebraic-normal-form.md",
+        "content/glossary/boolean-function.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/glossary/algebraic-immunity.md",
+          "size_bytes": 1929,
+          "sha256": "3766806afb794ce41cb3aa98b884be8e7db0d0dbb77e56622173506418c92cc3"
+        },
+        "html": {
+          "path": "content/glossary/algebraic-immunity.html",
+          "size_bytes": 12747,
+          "sha256": "6e1afb608036b0875cb7c507bfa99c787209329391028df8525f79d3dfadeed5"
+        }
+      }
+    },
+    {
+      "kind": "glossary",
+      "title": "ANF — алгебраическая нормальная форма",
+      "status": "published",
+      "date": "2026-12-11",
+      "summary": "Единственное представление булевой функции полиномом Жегалкина над полем F₂.",
+      "tags": [
+        "ANF",
+        "boolean-functions",
+        "algebraic-degree"
+      ],
+      "related": [
+        "content/topics/boolean_functions_in_cryptography.md",
+        "content/glossary/boolean-function.md",
+        "content/glossary/algebraic-immunity.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/glossary/algebraic-normal-form.md",
+          "size_bytes": 1908,
+          "sha256": "ccb3e9385f5770c6471fad91725c7d49de2510d27b7b88ee95f6c1017eaa5b3a"
+        },
+        "html": {
+          "path": "content/glossary/algebraic-normal-form.html",
+          "size_bytes": 15216,
+          "sha256": "42171fb63f751e313208c0626ad3c9076ebadeae284117e22a08c576272895c8"
+        }
+      }
+    },
+    {
+      "kind": "glossary",
+      "title": "APN — почти совершенная нелинейность",
+      "status": "published",
+      "date": "2026-12-11",
+      "summary": "Свойство векторной функции с минимально возможной дифференциальной равномерностью δ = 2.",
+      "tags": [
+        "APN",
+        "S-box",
+        "differential-uniformity"
+      ],
+      "related": [
+        "content/topics/boolean_functions_in_cryptography.md",
+        "content/glossary/s-box.md",
+        "content/glossary/nonlinearity.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/glossary/apn.md",
+          "size_bytes": 1834,
+          "sha256": "296d92fbc5e06c5e7122610d3eeb0691f3917579aa344ff166674905a86d4b12"
+        },
+        "html": {
+          "path": "content/glossary/apn.html",
+          "size_bytes": 15850,
+          "sha256": "b591cc39c1719f45fbe7e66dd9d034e88900a9478c3d5b8fb1d9bd6ca07c4bf7"
+        }
+      }
+    },
+    {
+      "kind": "glossary",
+      "title": "Бент-функция — функция с равномерным по модулю спектром Уолша",
+      "status": "published",
+      "date": "2026-12-11",
+      "summary": "Булева функция чётного числа переменных, достигающая максимальной нелинейности.",
+      "tags": [
+        "bent-functions",
+        "boolean-functions",
+        "nonlinearity"
+      ],
+      "related": [
+        "content/topics/boolean_functions_in_cryptography.md",
+        "content/glossary/walsh-transform.md",
+        "content/glossary/nonlinearity.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/glossary/bent-function.md",
+          "size_bytes": 1952,
+          "sha256": "0012fcbd78c30f8658b47d8e4d09fb776199d98e5753793144f0b711ee947015"
+        },
+        "html": {
+          "path": "content/glossary/bent-function.html",
+          "size_bytes": 17053,
+          "sha256": "30096645e0a708d2ab79291f4ee50186447a91c2b450fddccae38cf920a52825"
+        }
+      }
+    },
+    {
+      "kind": "glossary",
+      "title": "Birthday bound — граница дней рождений",
+      "status": "published",
+      "date": "2026-12-11",
+      "summary": "Появление совпадений после порядка квадратного корня от размера пространства случайных значений.",
+      "tags": [
+        "birthday-bound",
+        "hash",
+        "collisions",
+        "probability"
+      ],
+      "related": [
+        "content/topics/birthday_paradox_cryptography.md",
+        "content/glossary/collision-resistance.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/glossary/birthday-bound.md",
+          "size_bytes": 1999,
+          "sha256": "e4a83ca25218e894a486f97747e3af29224193cb60984875a2e5944a8fb8a48e"
+        },
+        "html": {
+          "path": "content/glossary/birthday-bound.html",
+          "size_bytes": 15151,
+          "sha256": "40a600e1c92fa78d546238032ee84776215fc7df5b8ae0a1991dcdee6f474597"
+        }
+      }
+    },
+    {
+      "kind": "glossary",
+      "title": "Булева функция — отображение битового вектора в один бит",
+      "status": "published",
+      "date": "2026-12-11",
+      "summary": "Функция из пространства двоичных векторов в поле из двух элементов, используемая в шифрах, генераторах и S-блоках.",
+      "tags": [
+        "boolean-functions",
+        "symmetric-cryptography",
+        "F2"
+      ],
+      "related": [
+        "content/topics/boolean_functions_in_cryptography.md",
+        "content/glossary/algebraic-normal-form.md",
+        "content/glossary/walsh-transform.md",
+        "content/glossary/s-box.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/glossary/boolean-function.md",
+          "size_bytes": 2393,
+          "sha256": "a4344d18346af162b12b85b5c488f625a26e5b06f00e7d6da108b1229f966d02"
+        },
+        "html": {
+          "path": "content/glossary/boolean-function.html",
+          "size_bytes": 7646,
+          "sha256": "c438066e7c904bee0b384920bc453c5256612609a1a5e16c0c1fbc77ef6fb66c"
+        }
+      }
+    },
+    {
+      "kind": "glossary",
+      "title": "Collision resistance — стойкость к коллизиям",
+      "status": "published",
+      "date": "2026-12-11",
+      "summary": "Вычислительная невозможность найти два разных сообщения с одинаковым значением хеш-функции.",
+      "tags": [
+        "hash",
+        "collisions",
+        "birthday-bound"
+      ],
+      "related": [
+        "content/topics/birthday_paradox_cryptography.md",
+        "content/glossary/birthday-bound.md",
+        "content/glossary/sis.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/glossary/collision-resistance.md",
+          "size_bytes": 2334,
+          "sha256": "b817efd7e26cfbfb560bcc0c5719c77b89212e86b3fa3e2fcdc400c4539846e5"
+        },
+        "html": {
+          "path": "content/glossary/collision-resistance.html",
+          "size_bytes": 9039,
+          "sha256": "505212f618760b53028a7839d77376e93201e6707ce5001430ecf3dc115453e8"
+        }
+      }
+    },
+    {
+      "kind": "glossary",
+      "title": "Completeness — полнота доказательства",
+      "status": "published",
+      "date": "2026-12-11",
+      "summary": "Гарантия того, что честное доказательство истинного утверждения будет принято проверяющим.",
+      "tags": [
+        "proofs",
+        "completeness",
+        "zero-knowledge"
+      ],
+      "related": [
+        "content/topics/zero-knowledge-basics.md",
+        "content/glossary/zero-knowledge.md",
+        "content/glossary/soundness.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/glossary/completeness.md",
+          "size_bytes": 2245,
+          "sha256": "9aebcb7f82943b4cdc9f7920ae01e7533acfa1a2cafd886d7cbee99bf09216ff"
+        },
+        "html": {
+          "path": "content/glossary/completeness.html",
+          "size_bytes": 5351,
+          "sha256": "6c421e52d1012043072c3e7690ad42ca030f8ac8b94eafb4b9798e871dda39f1"
+        }
+      }
+    },
+    {
+      "kind": "glossary",
+      "title": "Подпись Эль-Гамаля — подпись на задаче дискретного логарифма",
+      "status": "published",
+      "date": "2026-12-11",
+      "summary": "Классическая рандомизированная подпись с одноразовым секретным показателем и уравнением проверки по модулю p.",
+      "tags": [
+        "ElGamal",
+        "signatures",
+        "discrete-log",
+        "nonce"
+      ],
+      "related": [
+        "content/reviews/schnorr_vs_elgamal.md",
+        "content/glossary/schnorr-signature.md",
+        "content/glossary/nonce.md",
+        "content/glossary/euf-cma.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/glossary/elgamal-signature.md",
+          "size_bytes": 2212,
+          "sha256": "85404331f415fa270cf25d31bc5b030e6049defbdbf407deceb7882c8f9a5cd9"
+        },
+        "html": {
+          "path": "content/glossary/elgamal-signature.html",
+          "size_bytes": 15384,
+          "sha256": "65c2e5de7790174a4acee51525d4db147e339ecb72791ab7b37a9b2e4c82fbe0"
+        }
+      }
+    },
+    {
+      "kind": "glossary",
+      "title": "EUF-CMA — экзистенциальная неподделываемость при выбранных сообщениях",
+      "status": "published",
+      "date": "2026-12-11",
+      "summary": "Противник не должен создать действительную подпись или тег хотя бы для одного нового сообщения.",
+      "tags": [
+        "EUF-CMA",
+        "signatures",
+        "MAC",
+        "security-definitions"
+      ],
+      "related": [
+        "content/topics/formal_cryptographic_security_models.md",
+        "content/reviews/schnorr_vs_elgamal.md",
+        "content/glossary/suf-cma.md",
+        "content/glossary/message-authentication-code.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/glossary/euf-cma.md",
+          "size_bytes": 2243,
+          "sha256": "09c12202ece75a5104b7018441a09ba2a380f8dab25cafb06643ea92bcedcb40"
+        },
+        "html": {
+          "path": "content/glossary/euf-cma.html",
+          "size_bytes": 10417,
+          "sha256": "8e727df3d1c67f62967beda11f7e98c9a9dbb424e7c0bf94c474fc6f6d2a7dc9"
+        }
+      }
+    },
+    {
+      "kind": "glossary",
+      "title": "Falcon / FN-DSA — подпись на NTRU-решётках",
+      "status": "published",
+      "date": "2026-12-11",
+      "summary": "Компактная подпись на NTRU-решётках с секретным коротким базисом и гауссовской выборкой.",
+      "tags": [
+        "Falcon",
+        "FN-DSA",
+        "NTRU",
+        "signatures"
+      ],
+      "related": [
+        "content/topics/lattice_based_cryptography.md",
+        "content/glossary/lattice.md",
+        "content/glossary/sis.md",
+        "content/glossary/ml-dsa.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/glossary/falcon.md",
+          "size_bytes": 2200,
+          "sha256": "180b18390c963dea741335b112db1a2a5b46737339b426e20f3f260f7840350b"
+        },
+        "html": {
+          "path": "content/glossary/falcon.html",
+          "size_bytes": 5877,
+          "sha256": "1fa09642620e4e4e0ccefd79de92842f443a509765ed591a15faffeaaa81bc9c"
+        }
+      }
+    },
+    {
+      "kind": "glossary",
+      "title": "Fiat–Shamir — преобразование интерактивного доказательства в неинтерактивное",
+      "status": "published",
+      "date": "2026-12-11",
+      "summary": "Замена случайного вызова проверяющего значением хеш-функции от транскрипта протокола.",
+      "tags": [
+        "Fiat-Shamir",
+        "random-oracle",
+        "Sigma-protocol",
+        "signatures"
+      ],
+      "related": [
+        "content/topics/zero-knowledge-basics.md",
+        "content/reviews/schnorr_vs_elgamal.md",
+        "content/glossary/schnorr-signature.md",
+        "content/glossary/soundness.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/glossary/fiat-shamir.md",
+          "size_bytes": 2420,
+          "sha256": "b50d041a263c5d57e6cb359f735a87dd0ff6b2b36ff90e40d118c45f0d744929"
+        },
+        "html": {
+          "path": "content/glossary/fiat-shamir.html",
+          "size_bytes": 6132,
+          "sha256": "107a1a9883c87402c6d96499418a4887a334f22deb1af2462de6b0783357751d"
+        }
+      }
+    },
+    {
+      "kind": "glossary",
+      "title": "FHE — полностью гомоморфное шифрование",
+      "status": "published",
+      "date": "2026-12-11",
+      "summary": "Шифрование, позволяющее вычислять функции над шифртекстами и получать зашифрованный результат без раскрытия входов.",
+      "tags": [
+        "FHE",
+        "homomorphic-encryption",
+        "MPC",
+        "lattices"
+      ],
+      "related": [
+        "content/reviews/paper-analyses/2026-2403_MPC_from_FHE_without_ZKPoKs.md",
+        "content/topics/lattice_based_cryptography.md",
+        "content/glossary/multiparty-computation.md",
+        "content/glossary/lwe.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/glossary/fully-homomorphic-encryption.md",
+          "size_bytes": 2670,
+          "sha256": "306852285befb9f02e2503ed969d0d82c7020294942d70cc3ed62729e39d5b4e"
+        },
+        "html": {
+          "path": "content/glossary/fully-homomorphic-encryption.html",
+          "size_bytes": 6572,
+          "sha256": "176f0312953324be27366828112e0129cd042aecc3f42ece801edf18654bd442"
+        }
+      }
+    },
+    {
+      "kind": "glossary",
+      "title": "IND-CCA — неразличимость при атаке с выбранным шифртекстом",
+      "status": "published",
+      "date": "2026-12-11",
+      "summary": "Усиление IND-CPA, при котором противник дополнительно получает доступ к оракулу расшифрования.",
+      "tags": [
+        "IND-CCA",
+        "security-definitions",
+        "encryption"
+      ],
+      "related": [
+        "content/topics/formal_cryptographic_security_models.md",
+        "content/glossary/ind-cpa.md",
+        "content/glossary/int-ctxt.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/glossary/ind-cca.md",
+          "size_bytes": 2087,
+          "sha256": "de65b54dd1395b8fa8c8bd9cb9bd446078b64e3df6315f47aafea1550bee504a"
+        },
+        "html": {
+          "path": "content/glossary/ind-cca.html",
+          "size_bytes": 6967,
+          "sha256": "4b313eef95efdf1e3f9345ec509729d61d4f4a668d7114575ea285708a9d45bd"
+        }
+      }
+    },
+    {
+      "kind": "glossary",
+      "title": "IND-CPA — неразличимость при атаке с выбранным открытым текстом",
+      "status": "published",
+      "date": "2026-12-11",
+      "summary": "Модель конфиденциальности, в которой противник получает оракул шифрования и пытается различить шифртексты двух выбранных сообщений.",
+      "tags": [
+        "IND-CPA",
+        "security-definitions",
+        "encryption"
+      ],
+      "related": [
+        "content/topics/formal_cryptographic_security_models.md",
+        "content/glossary/ind-cca.md",
+        "content/glossary/aead.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/glossary/ind-cpa.md",
+          "size_bytes": 2217,
+          "sha256": "688d8a24ae8a2776e7be94a3d3dbfd9ae7479658174eb66e9a6ce87329edba46"
+        },
+        "html": {
+          "path": "content/glossary/ind-cpa.html",
+          "size_bytes": 9783,
+          "sha256": "e855d9d6117f1ee92ea4021f73a2cb25a524a4441f78170dc42ef80119a69596"
+        }
+      }
+    },
+    {
+      "kind": "glossary",
+      "title": "INT-CTXT — целостность шифртекста",
+      "status": "published",
+      "date": "2026-12-11",
+      "summary": "Невозможность создать новый допустимый шифртекст, даже если он расшифровывается в ранее использованное сообщение.",
+      "tags": [
+        "INT-CTXT",
+        "integrity",
+        "security-definitions"
+      ],
+      "related": [
+        "content/topics/formal_cryptographic_security_models.md",
+        "content/topics/authenticated_encryption_modes.md",
+        "content/glossary/ind-cca.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/glossary/int-ctxt.md",
+          "size_bytes": 2116,
+          "sha256": "62363718cc160a87e0732f895aeb10f1babbe6846debf143edfb80320a108d53"
+        },
+        "html": {
+          "path": "content/glossary/int-ctxt.html",
+          "size_bytes": 10761,
+          "sha256": "2b7673e581723c80685d7b27735e80d646d6fff5c3f5e7a6bddd628f90260d70"
+        }
+      }
+    },
+    {
+      "kind": "glossary",
+      "title": "KEM — механизм инкапсуляции ключей",
+      "status": "published",
+      "date": "2026-12-11",
+      "summary": "Протокольный примитив для создания общего секретного ключа и его инкапсулированного представления.",
+      "tags": [
+        "KEM",
+        "key-establishment",
+        "public-key"
+      ],
+      "related": [
+        "content/topics/lattice_based_cryptography.md",
+        "content/glossary/ml-kem.md",
+        "content/glossary/aead.md",
+        "content/glossary/ind-cca.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/glossary/kem.md",
+          "size_bytes": 2135,
+          "sha256": "61359dd022caf288fce0dbdf2823b1900907fe551bf4ce5f7b5fcb06943a4d11"
+        },
+        "html": {
+          "path": "content/glossary/kem.html",
+          "size_bytes": 8084,
+          "sha256": "cd74b555a97a61c34ec560c3b4f08293bc8d61beef8def78797863a12229e363"
+        }
+      }
+    },
+    {
+      "kind": "glossary",
+      "title": "Решётка — дискретная аддитивная подгруппа евклидова пространства",
+      "status": "published",
+      "date": "2026-12-11",
+      "summary": "Множество целочисленных линейных комбинаций независимых векторов, геометрия которого лежит в основе решёточной криптографии.",
+      "tags": [
+        "lattices",
+        "post-quantum",
+        "SVP"
+      ],
+      "related": [
+        "content/topics/lattice_based_cryptography.md",
+        "content/glossary/svp-cvp.md",
+        "content/glossary/lwe.md",
+        "content/glossary/sis.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/glossary/lattice.md",
+          "size_bytes": 2155,
+          "sha256": "4969bb13df61219dc62d309d459e82157b8cc81f6458be5fdacb4a7a81dc8726"
+        },
+        "html": {
+          "path": "content/glossary/lattice.html",
+          "size_bytes": 16090,
+          "sha256": "660633ebef06386db4a299a10825742f236b20f850bcd614dbab22dd437e99b8"
+        }
+      }
+    },
+    {
+      "kind": "glossary",
+      "title": "LWE — обучение с ошибками",
+      "status": "published",
+      "date": "2026-12-11",
+      "summary": "Задача восстановления секрета или различения шумных линейных уравнений по модулю q.",
+      "tags": [
+        "LWE",
+        "lattices",
+        "post-quantum",
+        "encryption"
+      ],
+      "related": [
+        "content/topics/lattice_based_cryptography.md",
+        "content/glossary/module-lwe.md",
+        "content/glossary/ml-kem.md",
+        "content/glossary/lattice.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/glossary/lwe.md",
+          "size_bytes": 1868,
+          "sha256": "138f205b0a762490da954bca3a76eb64193140ddd74e5c88f0b64f952182386f"
+        },
+        "html": {
+          "path": "content/glossary/lwe.html",
+          "size_bytes": 14560,
+          "sha256": "c4df5775969a35f1b8b9c8cde1792d3fa69c90c15ad7b9d482a6a2c738096844"
+        }
+      }
+    },
+    {
+      "kind": "glossary",
+      "title": "MAC — код аутентификации сообщения",
+      "status": "published",
+      "date": "2026-12-11",
+      "summary": "Симметричный механизм проверки подлинности и целостности сообщения с помощью общего секретного ключа.",
+      "tags": [
+        "MAC",
+        "authentication",
+        "integrity",
+        "symmetric-key"
+      ],
+      "related": [
+        "content/topics/formal_cryptographic_security_models.md",
+        "content/topics/authenticated_encryption_modes.md",
+        "content/glossary/euf-cma.md",
+        "content/glossary/suf-cma.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/glossary/message-authentication-code.md",
+          "size_bytes": 2275,
+          "sha256": "7b45a28ebe90fcda778b8d6f021bbd1afce55a1f497701fe30c01f986a06cef8"
+        },
+        "html": {
+          "path": "content/glossary/message-authentication-code.html",
+          "size_bytes": 6055,
+          "sha256": "d4d30e734d0cd52665b3ee15b134f5b637641c8e62b6d40dadd805b50d9bb07a"
+        }
+      }
+    },
+    {
+      "kind": "glossary",
+      "title": "ML-DSA — постквантовая цифровая подпись",
+      "status": "published",
+      "date": "2026-12-11",
+      "summary": "Стандартизованная NIST подпись на модульных решётках, построенная по принципу Fiat–Shamir with aborts.",
+      "tags": [
+        "ML-DSA",
+        "Dilithium",
+        "FIPS-204",
+        "signatures"
+      ],
+      "related": [
+        "content/topics/lattice_based_cryptography.md",
+        "content/glossary/module-lwe.md",
+        "content/glossary/sis.md",
+        "content/glossary/euf-cma.md",
+        "content/glossary/fiat-shamir.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/glossary/ml-dsa.md",
+          "size_bytes": 2145,
+          "sha256": "24de888be3ca7ff8df6e88a07d14a11a07d389630c4c1f0165edd9d55ccbe691"
+        },
+        "html": {
+          "path": "content/glossary/ml-dsa.html",
+          "size_bytes": 11030,
+          "sha256": "acc7fea8f89d4051b5c48e942e84364a4fc3c0c0b825760567556ee3f47b2d44"
+        }
+      }
+    },
+    {
+      "kind": "glossary",
+      "title": "ML-KEM — постквантовый механизм инкапсуляции ключей",
+      "status": "published",
+      "date": "2026-12-11",
+      "summary": "Стандартизованный NIST KEM на основе Module-LWE, известный также как CRYSTALS-Kyber.",
+      "tags": [
+        "ML-KEM",
+        "Kyber",
+        "FIPS-203",
+        "Module-LWE"
+      ],
+      "related": [
+        "content/topics/lattice_based_cryptography.md",
+        "content/glossary/kem.md",
+        "content/glossary/module-lwe.md",
+        "content/glossary/aead.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/glossary/ml-kem.md",
+          "size_bytes": 2197,
+          "sha256": "567b7d5183f040931dee2d1d4e51ff2c776d74c7df6305fdd902555a01b74e90"
+        },
+        "html": {
+          "path": "content/glossary/ml-kem.html",
+          "size_bytes": 5015,
+          "sha256": "55a1efa5713d1cf77b02b903f111e6191766c64145d94deef00e583d0adec2d7"
+        }
+      }
+    },
+    {
+      "kind": "glossary",
+      "title": "Module-LWE — модульный вариант LWE",
+      "status": "published",
+      "date": "2026-12-11",
+      "summary": "LWE над матрицами и векторами полиномов, сочетающий эффективную структуру с параметризуемым рангом модуля.",
+      "tags": [
+        "Module-LWE",
+        "MLWE",
+        "lattices",
+        "post-quantum"
+      ],
+      "related": [
+        "content/topics/lattice_based_cryptography.md",
+        "content/glossary/lwe.md",
+        "content/glossary/ml-kem.md",
+        "content/glossary/ml-dsa.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/glossary/module-lwe.md",
+          "size_bytes": 1988,
+          "sha256": "ea37a3626e177d9cef492060fcadf5bb3441d91ee137dcbfec5e210c64ccae12"
+        },
+        "html": {
+          "path": "content/glossary/module-lwe.html",
+          "size_bytes": 12740,
+          "sha256": "d83832f7c34cfd8e290dca83dd74ad98c20cc0ac580adbdcd794937e178befa5"
+        }
+      }
+    },
+    {
+      "kind": "glossary",
+      "title": "MPC — многосторонние конфиденциальные вычисления",
+      "status": "published",
+      "date": "2026-12-11",
+      "summary": "Совместное вычисление функции несколькими сторонами без раскрытия их входов сверх разрешённого моделью результата.",
+      "tags": [
+        "MPC",
+        "protocols",
+        "FHE",
+        "security-models"
+      ],
+      "related": [
+        "content/reviews/paper-analyses/2026-2403_MPC_from_FHE_without_ZKPoKs.md",
+        "content/glossary/fully-homomorphic-encryption.md",
+        "content/glossary/zero-knowledge.md",
+        "content/glossary/ind-cpa.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/glossary/multiparty-computation.md",
+          "size_bytes": 2484,
+          "sha256": "4ae13d1d42b2a1905f4a2f816c780e892e1ca4857e7abc3a99a590ec8a991930"
+        },
+        "html": {
+          "path": "content/glossary/multiparty-computation.html",
+          "size_bytes": 6309,
+          "sha256": "93e6ecadcd5d10c813b7fe40a62b3e140ec55706e4955757e8f46c3bf8566c50"
+        }
+      }
+    },
+    {
+      "kind": "glossary",
+      "title": "NMA — аутентификация навигационного сообщения GNSS",
+      "status": "published",
+      "date": "2026-12-11",
+      "summary": "Проверка происхождения и целостности навигационных данных, отличная от секретного шифрования дальномерного кода.",
+      "tags": [
+        "NMA",
+        "GNSS",
+        "OSNMA",
+        "authentication"
+      ],
+      "related": [
+        "content/topics/gnss-code-crypto-sources.md",
+        "content/glossary/tesla.md",
+        "content/glossary/scer.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/glossary/navigation-message-authentication.md",
+          "size_bytes": 2392,
+          "sha256": "244f4bd85c8ffcd873e79168ffdee3404fdc3912bc83c822b6aa1ff351a07351"
+        },
+        "html": {
+          "path": "content/glossary/navigation-message-authentication.html",
+          "size_bytes": 1969,
+          "sha256": "20f9beb4bb33361950fec0e2a36ba0cb834ce9060883f64e0ed0dad53dc1cb4f"
+        }
+      }
+    },
+    {
+      "kind": "glossary",
+      "title": "Nonce — значение, которое нельзя повторять в заданной области",
+      "status": "published",
+      "date": "2026-12-11",
+      "summary": "Параметр шифрования или подписи, повторное использование которого может нарушить конфиденциальность или раскрыть секретный ключ.",
+      "tags": [
+        "nonce",
+        "IV",
+        "AEAD",
+        "signatures"
+      ],
+      "related": [
+        "content/topics/authenticated_encryption_modes.md",
+        "content/reviews/schnorr_vs_elgamal.md",
+        "content/glossary/aead.md",
+        "content/glossary/schnorr-signature.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/glossary/nonce.md",
+          "size_bytes": 2599,
+          "sha256": "4ad51423f0ec612d7eebf3df05fba920fc323509db6d11a0b2c3320bc749fbed"
+        },
+        "html": {
+          "path": "content/glossary/nonce.html",
+          "size_bytes": 2863,
+          "sha256": "b924c69e2020fd1ed2da26be627d4c4eaf764d15870627f4491790804bcb80b5"
+        }
+      }
+    },
+    {
+      "kind": "glossary",
+      "title": "Нелинейность — расстояние до ближайшей аффинной функции",
+      "status": "published",
+      "date": "2026-12-11",
+      "summary": "Мера того, насколько плохо булева функция приближается любой аффинной функцией.",
+      "tags": [
+        "nonlinearity",
+        "boolean-functions",
+        "linear-cryptanalysis"
+      ],
+      "related": [
+        "content/topics/boolean_functions_in_cryptography.md",
+        "content/glossary/walsh-transform.md",
+        "content/glossary/bent-function.md",
+        "content/glossary/s-box.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/glossary/nonlinearity.md",
+          "size_bytes": 1902,
+          "sha256": "6ee24781b988cd23618fdfa337280f2f091e43d6588d3b4137845048a6dc2196"
+        },
+        "html": {
+          "path": "content/glossary/nonlinearity.html",
+          "size_bytes": 13608,
+          "sha256": "010252ead2bf88a56f27c8c4bd3cc9762b1635db92d6af7381f4cacf91e36311"
+        }
+      }
+    },
+    {
+      "kind": "glossary",
+      "title": "S-box — векторная булева функция подстановки",
+      "status": "published",
+      "date": "2026-12-11",
+      "summary": "Нелинейное отображение блока входных битов в блок выходных битов, используемое в итеративных шифрах.",
+      "tags": [
+        "S-box",
+        "boolean-functions",
+        "differential-cryptanalysis"
+      ],
+      "related": [
+        "content/topics/boolean_functions_in_cryptography.md",
+        "content/reviews/paper-analyses/2026-1672_AFS_ARX_Large_State_S-boxes.md",
+        "content/glossary/apn.md",
+        "content/glossary/nonlinearity.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/glossary/s-box.md",
+          "size_bytes": 2168,
+          "sha256": "628ae8d5a3587d17bd995ba197cdcb2cbcd5b0c3d6b59ab9a490dc23f6b8430d"
+        },
+        "html": {
+          "path": "content/glossary/s-box.html",
+          "size_bytes": 6411,
+          "sha256": "37523e84685640aecabcbaf26f1b7f08b32dc7133deed9c87728eecbe1a2bb45"
+        }
+      }
+    },
+    {
+      "kind": "glossary",
+      "title": "SCER — оценка защитного кода и повторное излучение",
+      "status": "published",
+      "date": "2026-12-11",
+      "summary": "Атака на GNSS, в которой противник оценивает неизвестные чипы по принятому сигналу и переизлучает их с задержкой.",
+      "tags": [
+        "SCER",
+        "GNSS",
+        "spoofing",
+        "replay"
+      ],
+      "related": [
+        "content/topics/gnss-code-crypto-sources.md",
+        "content/glossary/navigation-message-authentication.md",
+        "content/glossary/tesla.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/glossary/scer.md",
+          "size_bytes": 2361,
+          "sha256": "5bb80dec19fd14557e66a402c67ac686c2c9fd919eb5f3842dbf08e26466acaa"
+        },
+        "html": {
+          "path": "content/glossary/scer.html",
+          "size_bytes": 11009,
+          "sha256": "157ca3e6985d0afbd83a243769a2d3ee56ed7239e6660bfaa2d0caedc1112c7e"
+        }
+      }
+    },
+    {
+      "kind": "glossary",
+      "title": "Подпись Шнора — подпись на основе Σ-протокола",
+      "status": "published",
+      "date": "2026-12-11",
+      "summary": "Схема подписи, полученная из доказательства знания дискретного логарифма с преобразованием Fiat–Shamir.",
+      "tags": [
+        "Schnorr",
+        "signatures",
+        "discrete-log",
+        "Fiat-Shamir"
+      ],
+      "related": [
+        "content/reviews/schnorr_vs_elgamal.md",
+        "content/glossary/fiat-shamir.md",
+        "content/glossary/euf-cma.md",
+        "content/glossary/nonce.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/glossary/schnorr-signature.md",
+          "size_bytes": 2117,
+          "sha256": "0ce156d27a9a062cd255ec63e636c73674baf4ea242b0bf5572856085926719b"
+        },
+        "html": {
+          "path": "content/glossary/schnorr-signature.html",
+          "size_bytes": 14550,
+          "sha256": "df98a6efd522cc626b5ed0715f3fee2c618cb95016e941b6d2000fef7cd73f20"
+        }
+      }
+    },
+    {
+      "kind": "glossary",
+      "title": "SIS — поиск короткого целочисленного решения",
+      "status": "published",
+      "date": "2026-12-11",
+      "summary": "Задача найти ненулевой короткий вектор z с Az = 0 по модулю q.",
+      "tags": [
+        "SIS",
+        "lattices",
+        "post-quantum",
+        "hash"
+      ],
+      "related": [
+        "content/topics/lattice_based_cryptography.md",
+        "content/glossary/lattice.md",
+        "content/glossary/collision-resistance.md",
+        "content/glossary/ml-dsa.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/glossary/sis.md",
+          "size_bytes": 1800,
+          "sha256": "29998c0a96f79cb47832501430f3b27051ca83d4e876a21cfd711637bfbbeac0"
+        },
+        "html": {
+          "path": "content/glossary/sis.html",
+          "size_bytes": 22438,
+          "sha256": "fe34d04236b979822c0a8d6271eb721462ed9c1752cb7003bce851f25d03080b"
+        }
+      }
+    },
+    {
+      "kind": "glossary",
       "title": "Soundness — стойкость к ложному доказательству",
       "status": "published",
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "summary": "Вероятность того, что проверяющий примет недопустимое утверждение, и почему ошибки раундов нельзя рассматривать изолированно.",
       "tags": [
         "proofs",
         "security-definitions"
       ],
       "related": [
-        "content/topics/zero-knowledge-basics.md"
+        "content/topics/zero-knowledge-basics.md",
+        "content/eprint/2026/2026-12-09.json",
+        "content/glossary/completeness.md",
+        "content/glossary/fiat-shamir.md"
       ],
       "artifacts": {
         "md": {
           "path": "content/glossary/soundness.md",
-          "size_bytes": 2168,
-          "sha256": "f26e4666449c8b31a0f318edd3f89d708635dab96b1a06e137c4dbe3046a955a"
+          "size_bytes": 2272,
+          "sha256": "bfa75a52d81cd222c5238bc745804749fdf64831ac700183b4591a0acee9a295"
         },
         "html": {
           "path": "content/glossary/soundness.html",
           "size_bytes": 1780,
           "sha256": "7c99903777903c81fb04c7723e706831db7fe7c62a03a97201a50f6b5ff54d2e"
+        }
+      }
+    },
+    {
+      "kind": "glossary",
+      "title": "SUF-CMA — сильная неподделываемость при выбранных сообщениях",
+      "status": "published",
+      "date": "2026-12-11",
+      "summary": "Невозможность создать новую допустимую пару «сообщение — подпись или тег», даже для ранее подписанного сообщения.",
+      "tags": [
+        "SUF-CMA",
+        "signatures",
+        "MAC",
+        "security-definitions"
+      ],
+      "related": [
+        "content/topics/formal_cryptographic_security_models.md",
+        "content/reviews/schnorr_vs_elgamal.md",
+        "content/glossary/euf-cma.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/glossary/suf-cma.md",
+          "size_bytes": 2165,
+          "sha256": "514b1fd02c9b4d5c5c4e50a37cf79998bd440d70c07f853daef2ab1959df8a6f"
+        },
+        "html": {
+          "path": "content/glossary/suf-cma.html",
+          "size_bytes": 11554,
+          "sha256": "7a432125fe8f10c1ac18b559f085a7a3f7e67aab85e7d92002494c5b04deeca8"
+        }
+      }
+    },
+    {
+      "kind": "glossary",
+      "title": "SVP и CVP — задачи о коротком и ближайшем векторах",
+      "status": "published",
+      "date": "2026-12-11",
+      "summary": "Базовые геометрические задачи: найти кратчайший ненулевой вектор решётки или ближайший к заданной цели.",
+      "tags": [
+        "SVP",
+        "CVP",
+        "lattices",
+        "complexity"
+      ],
+      "related": [
+        "content/topics/lattice_based_cryptography.md",
+        "content/glossary/lattice.md",
+        "content/glossary/sis.md",
+        "content/glossary/lwe.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/glossary/svp-cvp.md",
+          "size_bytes": 2026,
+          "sha256": "da014b3450e3e4d6386546ae3e20548f3ff6ec3931da55aa4e1631088d40983c"
+        },
+        "html": {
+          "path": "content/glossary/svp-cvp.html",
+          "size_bytes": 9611,
+          "sha256": "158bddd538e951479d3c92acf163ff5ced9e52664f11160a8ba0a4be279b4a32"
+        }
+      }
+    },
+    {
+      "kind": "glossary",
+      "title": "TESLA — аутентификация с отложенным раскрытием ключа",
+      "status": "published",
+      "date": "2026-12-11",
+      "summary": "Широковещательная аутентификация, в которой ключ проверки раскрывается только после приёма защищённого сообщения.",
+      "tags": [
+        "TESLA",
+        "GNSS",
+        "broadcast-authentication",
+        "MAC"
+      ],
+      "related": [
+        "content/topics/gnss-code-crypto-sources.md",
+        "content/glossary/navigation-message-authentication.md",
+        "content/glossary/message-authentication-code.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/glossary/tesla.md",
+          "size_bytes": 2587,
+          "sha256": "c2b4ab85fc6e30ad8b6b663e6feaef760000d25f1d00e989ad7ee89920f3a17e"
+        },
+        "html": {
+          "path": "content/glossary/tesla.html",
+          "size_bytes": 2049,
+          "sha256": "fc5c20892659f8e4d46edc8582eace4ae6f739cac682e2c999ec3d3f217df058"
+        }
+      }
+    },
+    {
+      "kind": "glossary",
+      "title": "Преобразование Уолша — спектр корреляций булевой функции",
+      "status": "published",
+      "date": "2026-12-11",
+      "summary": "Спектральное представление, измеряющее сходство булевой функции со всеми линейными формами.",
+      "tags": [
+        "Walsh-transform",
+        "boolean-functions",
+        "linear-cryptanalysis"
+      ],
+      "related": [
+        "content/topics/boolean_functions_in_cryptography.md",
+        "content/glossary/nonlinearity.md",
+        "content/glossary/bent-function.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/glossary/walsh-transform.md",
+          "size_bytes": 1837,
+          "sha256": "43655ede647c80d4886b28988bb8fb700f7b0a894bb33b1bd7f931e05154d4f3"
+        },
+        "html": {
+          "path": "content/glossary/walsh-transform.html",
+          "size_bytes": 18823,
+          "sha256": "b53aefa992e24eb1c8f10a278ccb2bf128162491c9346c9c4538450a237b1eb7"
+        }
+      }
+    },
+    {
+      "kind": "glossary",
+      "title": "Zero-knowledge — нулевое разглашение",
+      "status": "published",
+      "date": "2026-12-11",
+      "summary": "Свойство доказательства, при котором проверяющий не получает знаний сверх установленного факта истинности утверждения.",
+      "tags": [
+        "zero-knowledge",
+        "proofs",
+        "simulation"
+      ],
+      "related": [
+        "content/topics/zero-knowledge-basics.md",
+        "content/eprint/2026/2026-12-09.json",
+        "content/glossary/completeness.md",
+        "content/glossary/soundness.md",
+        "content/glossary/fiat-shamir.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/glossary/zero-knowledge.md",
+          "size_bytes": 2688,
+          "sha256": "43d2bb7026c0bf462311a423a31a06581f74804ff00e73bafd15dd2707e1d597"
+        },
+        "html": {
+          "path": "content/glossary/zero-knowledge.html",
+          "size_bytes": 2249,
+          "sha256": "47020bdf9a66c0949aa2f67d10219e6c9717d9c9a86375ad6281ff58f782ef03"
         }
       }
     }

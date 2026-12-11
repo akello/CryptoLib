@@ -106,6 +106,7 @@ try {
   await page.getByRole('heading', { name: 'Zero-knowledge: с чего начать', exact: true }).waitFor()
   check('Ручной Markdown-конспект открывается')
   await openSection('glossary')
+  await page.getByRole('button', { name: /Soundness — стойкость к ложному доказательству/ }).click()
   await page.getByRole('heading', { name: 'Soundness — стойкость к ложному доказательству', exact: true }).waitFor()
   await page.getByRole('button', { name: /Zero-knowledge: с чего начать/ }).click()
   await page.getByRole('heading', { name: 'Zero-knowledge: с чего начать', exact: true }).waitFor()
