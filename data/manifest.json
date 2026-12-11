@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-10T13:35:55Z",
-  "content_version": "49723616e8ae9b8637428de38a983e3475512a87ce2ca813b6f91b0c1da7b83b",
+  "generated_at": "2026-12-11T07:33:00Z",
+  "content_version": "2451f1469f4777f7e3d092ebb226f2f636c25c4f6287593ac73fea06cde08a9b",
   "counts": {
     "reviews": 30,
     "papers": 4,
-    "topics": 6,
+    "topics": 7,
     "glossary": 1
   },
   "reviews": [
@@ -1483,6 +1483,38 @@
           "path": "content/topics/gnss-code-crypto-sources.html",
           "size_bytes": 106778,
           "sha256": "57caab60a22cf4eb7a6e3c7ba57f2c149c0ddd07ea7021464db420b659ae4bea"
+        }
+      }
+    },
+    {
+      "kind": "topic",
+      "title": "Криптография на решётках: математические основы, предположения о сложности и постквантовые схемы",
+      "status": "published",
+      "date": "2026-12-11",
+      "summary": "Математические основы решёток, задачи SIS и LWE, редукции сложности, ML-KEM, ML-DSA, Falcon и современные стандарты постквантовой криптографии.",
+      "tags": [
+        "lattices",
+        "LWE",
+        "SIS",
+        "Module-LWE",
+        "ML-KEM",
+        "ML-DSA",
+        "Falcon",
+        "post-quantum"
+      ],
+      "related": [
+        "content/topics/formal_cryptographic_security_models.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/topics/lattice_based_cryptography.md",
+          "size_bytes": 50843,
+          "sha256": "328fdfc9415d273c3603ebe8c4a17d3a97209bf6a7736b576160e26003decfae"
+        },
+        "html": {
+          "path": "content/topics/lattice_based_cryptography.html",
+          "size_bytes": 454415,
+          "sha256": "1f79716cefeccf1647db7ee8120794040c962b68450711a7242af7aa2df8ad96"
         }
       }
     },
