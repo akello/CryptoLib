@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-11T08:32:45Z",
-  "content_version": "77a96ff505a06b4f6f84339aac4c4a58436d301f4ccdc411442d569aa3c3098c",
+  "generated_at": "2026-12-12T09:47:49Z",
+  "content_version": "714bae91e2c88d65225736df6e93ac1d09a619e5a3207633ab53d354a22bf5b9",
   "counts": {
     "reviews": 30,
     "papers": 4,
-    "topics": 7,
+    "topics": 8,
     "glossary": 38
   },
   "reviews": [
@@ -1424,6 +1424,43 @@
           "path": "content/topics/boolean_functions_in_cryptography.html",
           "size_bytes": 330211,
           "sha256": "34714f242c1a3c3a39fea483b7dd7140f1fa6dff45beb5d35dae897fb28af95f"
+        }
+      }
+    },
+    {
+      "kind": "topic",
+      "title": "Теоретико-кодовая криптография: математические задачи, сложность и постквантовые схемы",
+      "status": "published",
+      "date": "2026-12-12",
+      "summary": "Линейные коды и Syndrome Decoding, схемы McEliece, HQC и BIKE, кодовые подписи, SDitH и современное состояние постквантовой стандартизации.",
+      "tags": [
+        "code-based",
+        "post-quantum",
+        "syndrome-decoding",
+        "McEliece",
+        "HQC",
+        "BIKE",
+        "SDitH",
+        "KEM",
+        "signatures"
+      ],
+      "related": [
+        "content/topics/lattice_based_cryptography.md",
+        "content/glossary/kem.md",
+        "content/glossary/ind-cca.md",
+        "content/glossary/euf-cma.md",
+        "content/glossary/multiparty-computation.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/topics/code_based_post_quantum_cryptography.md",
+          "size_bytes": 64440,
+          "sha256": "ef1c2f0f1c5e91913800cd5bb00b2e411d3d9398946820917d95360887a836ef"
+        },
+        "html": {
+          "path": "content/topics/code_based_post_quantum_cryptography.html",
+          "size_bytes": 473221,
+          "sha256": "63249a82fb8c5eebd3c8f6625d3e372a0d4ddc4dbb42dc7d6018818c2e175774"
         }
       }
     },
