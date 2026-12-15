@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-15T13:30:07Z",
-  "content_version": "d66cc2fbdd3534462df92c9c3fcda623fadfa97337b2bebc22cf47f65c970628",
+  "generated_at": "2026-12-15T14:35:36Z",
+  "content_version": "e006db098c445a5decb130b81c7f85bf42673cc25eda4bff461f36cfa12c9f83",
   "counts": {
     "reviews": 31,
     "papers": 12,
-    "topics": 8,
+    "topics": 11,
     "glossary": 38
   },
   "reviews": [
@@ -1519,6 +1519,37 @@
     },
     {
       "kind": "topic",
+      "title": "Как работала «Энигма» и как раскрыли её шифр",
+      "status": "published",
+      "date": "2026-12-15",
+      "summary": "Электромеханика и математическая модель «Энигмы», польские методы Реевского и Зыгальского, британская Bombe и причины успешного криптоанализа.",
+      "tags": [
+        "Enigma",
+        "rotor-machines",
+        "classical-ciphers",
+        "cryptanalysis",
+        "Rejewski",
+        "Turing",
+        "Bombe"
+      ],
+      "related": [
+        "content/topics/vic_cipher.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/topics/enigma.md",
+          "size_bytes": 35865,
+          "sha256": "51215a42830f97be048ad5ab77e40cc465e1fb5739dafd2bb25fcd34069b3198"
+        },
+        "html": {
+          "path": "content/topics/enigma.html",
+          "size_bytes": 115883,
+          "sha256": "96bee71bb5fe467bbfd6253f6a71f77e92dd1da31528bad63c0e8d1e62d2844e"
+        }
+      }
+    },
+    {
+      "kind": "topic",
       "title": "Формальные модели стойкости в криптографии: IND, INT, EUF и SUF",
       "status": "published",
       "date": "2026-12-09",
@@ -1605,6 +1636,68 @@
           "path": "content/topics/lattice_based_cryptography.html",
           "size_bytes": 454415,
           "sha256": "1f79716cefeccf1647db7ee8120794040c962b68450711a7242af7aa2df8ad96"
+        }
+      }
+    },
+    {
+      "kind": "topic",
+      "title": "Клод Шеннон. «Теория связи в секретных системах»",
+      "status": "published",
+      "date": "2026-12-15",
+      "summary": "Модель секретной системы Шеннона, совершенная секретность, энтропия ключа, расстояние единственности и принципы рассеивания и перемешивания.",
+      "tags": [
+        "Shannon",
+        "perfect-secrecy",
+        "entropy",
+        "unicity-distance",
+        "one-time-pad",
+        "information-theory"
+      ],
+      "related": [
+        "content/topics/vic_cipher.md",
+        "content/topics/formal_cryptographic_security_models.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/topics/shannon_secrecy_systems.md",
+          "size_bytes": 23734,
+          "sha256": "942415fdbdb8c2ba49789c57b55298c989368577d020e3e2a06fe57b8f99ee3b"
+        },
+        "html": {
+          "path": "content/topics/shannon_secrecy_systems.html",
+          "size_bytes": 134972,
+          "sha256": "fa429489a2d50a34301a7790af7f1a579ec8b0b0782fedd743ce307f02398f0b"
+        }
+      }
+    },
+    {
+      "kind": "topic",
+      "title": "Шифр ВИК советской разведки",
+      "status": "published",
+      "date": "2026-12-15",
+      "summary": "Устройство ручного шифра ВИК, вычисление ключей и двойная перестановка на историческом примере, криптоанализ и сравнение с AES и «Кузнечиком».",
+      "tags": [
+        "VIC",
+        "classical-ciphers",
+        "transposition",
+        "fractionation",
+        "AES",
+        "Kuznechik"
+      ],
+      "related": [
+        "content/topics/shannon_secrecy_systems.md",
+        "content/topics/enigma.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/topics/vic_cipher.md",
+          "size_bytes": 22384,
+          "sha256": "e37f49f2f9669c90cb60289f9f48a605c8fcea5c6c7cdf8839b55338c2e34c0d"
+        },
+        "html": {
+          "path": "content/topics/vic_cipher.html",
+          "size_bytes": 40517,
+          "sha256": "2f7f08c55571bdca14de889a311fcd4cfed568c392f5f20eef94bf488e678755"
         }
       }
     },

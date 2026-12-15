@@ -159,7 +159,7 @@ th, td { min-width: 72px; padding: 11px 12px; border-bottom: 1px solid var(--lin
 th { background: var(--paper-deep); color: var(--pine-dark); font-family: 'Manrope Variable', sans-serif; font-size: 12px; font-weight: 700; }
 tr:last-child td { border-bottom: 0; }
 .table-scroll p { margin: 0; }
-.katex { font-size: 1.06em; }
+.katex { position: relative; font-size: 1.06em; }
 .math-scroll {
   display: block;
   max-width: 100%;

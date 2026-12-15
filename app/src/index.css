@@ -237,7 +237,7 @@
   .markdown-body th { background: oklch(var(--paper-deep)); color: oklch(var(--pine-dark)); font-family: 'Manrope Variable', sans-serif; font-size: 12px; font-weight: 700; }
   .markdown-body tr:last-child td { border-bottom: 0; }
   .markdown-body .table-scroll p { margin: 0; }
-  .markdown-body .katex { font-size: 1.06em; }
+  .markdown-body .katex { position: relative; font-size: 1.06em; }
   .markdown-body .math-scroll { display: block; max-width: 100%; margin: 24px 0; overflow-x: auto; overflow-y: visible; }
   .markdown-body .katex-display { margin: 24px 0; padding: 4px 2px; overflow: visible; }
   .markdown-body .math-scroll .katex-display { margin: 0; }
