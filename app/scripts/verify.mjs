@@ -51,8 +51,8 @@ const assertRichDocument = async () => {
 
 try {
   await page.goto(baseURL, { waitUntil: 'networkidle' })
-  await page.getByRole('heading', { name: 'Скрытые параметры и явные границы', exact: true }).waitFor()
-  check('Опубликованный обзор загружается из JSON')
+  await page.getByRole('heading', { name: 'Сбои, доказательства и границы стойкости', exact: true }).waitFor()
+  check('Новый обзор загружается из JSON')
   await assertNoOverflow('Desktop overflow')
   await page.screenshot({ path: `${qaDir}desktop.png` })
   check('Desktop: нет горизонтального переполнения')
@@ -142,6 +142,7 @@ try {
     'schnorr_vs_elgamal.md',
     'crypto_review_10days_2026-07-07.md',
     '2026-12-09.json',
+    '2026-12-15.json',
   ]) {
     assert.ok(cached.urls.some((url) => url.includes(path)), `Not cached: ${path}`)
   }
@@ -158,7 +159,7 @@ try {
   await cdp.send('Network.clearBrowserCache')
   await context.setOffline(true)
   await page.reload({ waitUntil: 'domcontentloaded' })
-  await page.getByRole('heading', { name: 'Скрытые параметры и явные границы', exact: true }).waitFor()
+  await page.getByRole('heading', { name: 'Сбои, доказательства и границы стойкости', exact: true }).waitFor()
   await openSection('topics')
   await page.getByRole('button', { name: /Формальные модели стойкости/ }).click()
   await assertRichDocument()
@@ -178,8 +179,8 @@ try {
   await page.screenshot({ path: `${qaDir}mobile-catalog.png` })
   check('375 px: каталог читается без горизонтального скролла')
 
-  await page.getByRole('button', { name: /Скрытые параметры и явные границы/ }).first().click()
-  await page.getByRole('heading', { name: /Hotwire\. Как связать/ }).waitFor()
+  await page.getByRole('button', { name: /Сбои, доказательства и границы стойкости/ }).first().click()
+  await page.getByRole('heading', { name: /Verifiable CryptoNets\. Как проверить/ }).waitFor()
   await page.screenshot({ path: `${qaDir}mobile-reader.png` })
   await assertNoOverflow('Mobile reader overflow')
   await page.getByRole('button', { name: 'К каталогу' }).click()

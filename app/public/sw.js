@@ -28,7 +28,7 @@ self.addEventListener('fetch', (event) => {
   event.respondWith((async () => {
     const isHashedAsset = /\/assets\/.+-[A-Za-z0-9_-]{8,}\./.test(url.pathname)
     if (isHashedAsset) {
-      const cachedAsset = await caches.match(request)
+      const cachedAsset = await caches.match(request, { ignoreVary: true })
       if (cachedAsset) return cachedAsset
     }
 
@@ -41,10 +41,11 @@ self.addEventListener('fetch', (event) => {
       }
       return response
     } catch (error) {
-      const cached = await caches.match(request)
+      // Public static hosts may add Vary: Origin; requests here are same-origin only.
+      const cached = await caches.match(request, { ignoreVary: true })
       if (cached) return cached
       if (request.mode === 'navigate') {
-        const fallback = await caches.match('./index.html') || await caches.match('./')
+        const fallback = await caches.match('./index.html', { ignoreVary: true }) || await caches.match('./', { ignoreVary: true })
         if (fallback) return fallback
       }
       throw error

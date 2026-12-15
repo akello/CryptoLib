@@ -1,14 +1,67 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-12T09:47:49Z",
-  "content_version": "714bae91e2c88d65225736df6e93ac1d09a619e5a3207633ab53d354a22bf5b9",
+  "generated_at": "2026-12-15T13:30:07Z",
+  "content_version": "d66cc2fbdd3534462df92c9c3fcda623fadfa97337b2bebc22cf47f65c970628",
   "counts": {
-    "reviews": 30,
-    "papers": 4,
+    "reviews": 31,
+    "papers": 12,
     "topics": 8,
     "glossary": 38
   },
   "reviews": [
+    {
+      "kind": "eprint-review",
+      "title": "Сбои, доказательства и границы стойкости",
+      "status": "published",
+      "date": "2026-12-15",
+      "period": {
+        "start": "2026-12-09T00:00:00Z",
+        "end": "2026-12-15T07:30:16Z"
+      },
+      "tags": [
+        "eprint",
+        "zero-knowledge",
+        "fhe",
+        "cryptanalysis",
+        "lattice",
+        "code-based",
+        "rowhammer",
+        "fido2",
+        "randomized-encoding"
+      ],
+      "paper_ids": [
+        "2026/3299",
+        "2026/3303",
+        "2026/3308",
+        "2026/3312",
+        "2026/3327",
+        "2026/3328",
+        "2026/3337",
+        "2026/3345"
+      ],
+      "artifacts": {
+        "json": {
+          "path": "content/eprint/2026/2026-12-15.json",
+          "size_bytes": 25013,
+          "sha256": "e4a034f4874c33f0999e5588be1b2cc10f3e5f9470bc7c49aa204ba776b8a07e"
+        },
+        "md": {
+          "path": "content/eprint/2026/2026-12-15.md",
+          "size_bytes": 21656,
+          "sha256": "6b8509df5557698a4808abf0a913329a3c7f86494eb7ee7f415ef6178f6cfe19"
+        },
+        "html": {
+          "path": "content/eprint/2026/2026-12-15.html",
+          "size_bytes": 22899,
+          "sha256": "f95b43b7513a0c88690c6f16bb4f0b0e9025e05b149442b5474050bc706abe33"
+        },
+        "pdf": {
+          "path": "content/eprint/2026/2026-12-15.pdf",
+          "size_bytes": 44324,
+          "sha256": "58b01f5f93349c6e346e38d13a2651eac995011ce564fef2b94b482d3db8dde8"
+        }
+      }
+    },
     {
       "kind": "eprint-review",
       "title": "Скрытые параметры и явные границы",
