@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-15T14:35:36Z",
-  "content_version": "e006db098c445a5decb130b81c7f85bf42673cc25eda4bff461f36cfa12c9f83",
+  "generated_at": "2026-12-16T10:58:43Z",
+  "content_version": "870ff93a5a4a7c7b606ad35808475d06329d6106e139148b013c06d23733dbba",
   "counts": {
     "reviews": 31,
     "papers": 12,
-    "topics": 11,
+    "topics": 13,
     "glossary": 38
   },
   "reviews": [
@@ -1604,6 +1604,79 @@
           "path": "content/topics/gnss-code-crypto-sources.html",
           "size_bytes": 106778,
           "sha256": "57caab60a22cf4eb7a6e3c7ba57f2c149c0ddd07ea7021464db420b659ae4bea"
+        }
+      }
+    },
+    {
+      "kind": "topic",
+      "title": "Постквантовые подписи на основе хеш-функций",
+      "status": "published",
+      "date": "2026-12-16",
+      "summary": "Одноразовые подписи Лэмпорта и WOTS+, деревья Меркла, LMS/XMSS и SLH-DSA: параметры, размеры, управление состоянием, атаки и стандарты.",
+      "tags": [
+        "hash-based",
+        "post-quantum",
+        "Lamport",
+        "WOTS+",
+        "Merkle-tree",
+        "LMS",
+        "XMSS",
+        "SPHINCS+",
+        "SLH-DSA"
+      ],
+      "related": [
+        "content/topics/isogeny_based_post_quantum_cryptography.md",
+        "content/topics/birthday_paradox_cryptography.md",
+        "content/topics/lattice_based_cryptography.md",
+        "content/topics/code_based_post_quantum_cryptography.md",
+        "content/glossary/euf-cma.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/topics/hash_based_post_quantum_cryptography.md",
+          "size_bytes": 37254,
+          "sha256": "cd39af0070d33652526d9c4253c4c43216fa77aac51a5f4ebec4d9dbf7b62a93"
+        },
+        "html": {
+          "path": "content/topics/hash_based_post_quantum_cryptography.html",
+          "size_bytes": 187157,
+          "sha256": "2ae857d2b9ee5d0d4f7c69750e71ea46951bdd87115b0eb3312c1a57e93fc989"
+        }
+      }
+    },
+    {
+      "kind": "topic",
+      "title": "Постквантовая криптография на изогениях",
+      "status": "published",
+      "date": "2026-12-16",
+      "summary": "Математика изогений, SIDH/SIKE и взлом 2022 года, CSIDH и SQIsign, современные оценки стойкости и статус стандартизации.",
+      "tags": [
+        "isogeny-based",
+        "post-quantum",
+        "SIDH",
+        "SIKE",
+        "CSIDH",
+        "SQIsign",
+        "elliptic-curves",
+        "cryptanalysis"
+      ],
+      "related": [
+        "content/topics/hash_based_post_quantum_cryptography.md",
+        "content/topics/lattice_based_cryptography.md",
+        "content/topics/code_based_post_quantum_cryptography.md",
+        "content/glossary/ind-cca.md",
+        "content/glossary/euf-cma.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/topics/isogeny_based_post_quantum_cryptography.md",
+          "size_bytes": 37413,
+          "sha256": "e6f096eff6c7ed648e56ae7d87d9cdfc1ee969a848eb7fe320529db737e733e1"
+        },
+        "html": {
+          "path": "content/topics/isogeny_based_post_quantum_cryptography.html",
+          "size_bytes": 220821,
+          "sha256": "ec8050b2629d8661ace436fd5f3a83e44f3bcec2f90fb0873108d2852acebf63"
         }
       }
     },
