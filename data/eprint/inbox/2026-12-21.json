@@ -1,0 +1,773 @@
+{
+  "schema_version": 1,
+  "kind": "eprint-inbox",
+  "status": "draft",
+  "generated_at": "2026-12-21T15:27:07Z",
+  "window": {
+    "start": "2026-12-15T00:00:00Z",
+    "end": "2026-12-21T15:27:07Z",
+    "days": 7
+  },
+  "source": {
+    "rss_url": "https://eprint.iacr.org/rss/rss.xml",
+    "rss_last_build_date": "2026-12-21T14:57:30Z",
+    "metadata_license": "Metadata is available under the CC0 license https://creativecommons.org/publicdomain/zero/1.0/. Each article has a PDF with different license specified for each one.",
+    "article_license_note": "PDF licenses vary by article; see the rights field and the article itself.",
+    "annual_index_years": [
+      2026
+    ]
+  },
+  "preferred_keywords": [
+    "zero-knowledge",
+    "zkVM",
+    "SNARK",
+    "post-quantum",
+    "lattice",
+    "private set intersection",
+    "cryptanalysis",
+    "side-channel",
+    "TLS",
+    "Signal"
+  ],
+  "new_papers": [
+    {
+      "eprint_id": "2026/3380",
+      "title": "QRMVL: Bounded-State Hash-Based Signatures for Bitcoin with a Stateless Fallback",
+      "url": "https://eprint.iacr.org/2026/3380",
+      "pdf_url": "https://eprint.iacr.org/2026/3380.pdf",
+      "pdf_bytes": 147631,
+      "published_at": "2026-12-15T05:16:50Z",
+      "authors": [
+        "Eunji (Karin) Lee"
+      ],
+      "categories": [],
+      "abstract": "Hash-based signatures rest on fewer assumptions than any other post-quantum signature family, which makes them a natural replacement for Bitcoin's Schnorr signatures, but the standardized stateless scheme SLH-DSA produces signatures of 7,856 bytes or more. Stateful LMS signatures with small trees are 3–10× smaller, at the price that a one-time key used twice is compromised. We ask whether Bitcoin wallets can use stateful signatures safely. The same question arises for SHRINCS (draft BIP 363), a purpose-built scheme of the same stateful-plus-fallback shape whose security analysis assumes correct state management. We first show that a natural idea, deriving the one-time key index from the spent outpoint, is insecure: a fee replacement (RBF) re-signs the same outpoint, and indices collide by the birthday bound. For the same reason a counter rebuilt from confirmed history undercounts: replaced transactions carry signatures that never confirm, so the chain is not the signer's counter. We compute the exact success probability of a forgery after one such reuse and find that its median cost falls to between 2^27 and 2^61 hash evaluations, depending on parameters. We then present QRMVL, in which every output commits to a two-leaf script tree: a small LMS tree (32 one-time keys) for ordinary spends and an SLH-DSA leaf as a stateless fallback. It uses standardized schemes only and needs no new signature scheme or key format. A four-rule wallet state discipline (reserve before signing, never re-sign, a fresh one-time key per signature, stateless-only after any restore from backup) guarantees, under explicit assumptions, that no one-time key signs two digests, while keys created after a restore sign statefully again. We prove, by a game-based reduction, that output unforgeability follows from the EUF-CMA security of LMS and SLH-DSA, the collision resistance of SHA-256 and the pseudorandomness of the wallet's key derivation. With LMS-SHA256/192-H5-W4 an input costs 408 vB, about 5× less than an SLH-DSA-SHA2-128s input, at an upper-bound validation cost per witness byte comparable to SLH-DSA; the signature is about 2.5× the size of the smallest SHRINCS stateful signature, the price of standardized schemes. Every number is reproduced by a public script and a reference implementation that matches the RFC 8554 test vectors.",
+      "rights": "https://creativecommons.org/licenses/by/4.0/",
+      "matched_keywords": [
+        "post-quantum"
+      ]
+    },
+    {
+      "eprint_id": "2026/3384",
+      "title": "Measuring the Cost of Quantum-Resistant Key Establishment: ML-KEM-512 Compared with RSA-2048 and X25519",
+      "url": "https://eprint.iacr.org/2026/3384",
+      "pdf_url": "https://eprint.iacr.org/2026/3384.pdf",
+      "pdf_bytes": 331439,
+      "published_at": "2026-12-15T08:23:31Z",
+      "authors": [
+        "Siddharth Roy",
+        "B. Yochna Rao"
+      ],
+      "categories": [
+        "Implementation"
+      ],
+      "abstract": "Standardized as FIPS 203, ML-KEM is NIST's replacement for RSA and elliptic-curve key establishment, which a large quantum computer running Shor's algorithm would break. Engineers planning a migration need measured costs, not only asymptotics. We benchmark ML-KEM-512 (derived from CRYSTALS-Kyber) against RSA-2048 with OAEP and X25519, using liboqs 0.16.0 for ML-KEM and OpenSSL 3.5.5 for the classical schemes. All three run behind one KEM-style interface, each is checked for correctness before timing, and the benchmark is repeated in 3 independent rounds in shuffled order, so every mean has a 95% confidence interval. On an Intel Core i5-10300H under WSL2, ML-KEM-512 key generation takes 11.9 microseconds, against 88.7 microseconds for X25519 and 53.4 milliseconds for RSA-2048. Decapsulation takes 13.8 microseconds, against 716 microseconds for RSA-2048 decryption. The cost moves to bandwidth: the 800-byte public key and 768-byte ciphertext are about 3 times RSA-2048's and about 25 times X25519's. Limitations: the schemes differ in security level (RSA-2048 is weaker than ML-KEM-512, and X25519 is not quantum resistant), the results come from one main laptop, and the ML-KEM code is the library's, not ours. Code, raw data and a demonstration are public.",
+      "rights": "https://creativecommons.org/licenses/by/4.0/",
+      "matched_keywords": []
+    },
+    {
+      "eprint_id": "2026/3385",
+      "title": "Formal Semantics for the Tamarin Prover's Language in Lean, enabling Effective Proof Methods and Tamarin Proof Certification",
+      "url": "https://eprint.iacr.org/2026/3385",
+      "pdf_url": "https://eprint.iacr.org/2026/3385.pdf",
+      "pdf_bytes": 804586,
+      "published_at": "2026-12-15T09:41:42Z",
+      "authors": [
+        "Cas Cremers",
+        "Kevin Milner",
+        "Théophile Wallez"
+      ],
+      "categories": [],
+      "abstract": "The Tamarin Prover is a widely used tool for the analysis of security protocols, enabling both verification and falsification for intricate security properties of complex protocols. In this work, we formalize the semantics of Tamarin's input language in Lean 4, and develop a domain-specific language (DSL) in Lean that allows Tamarin's spthy syntax to be used verbatim within Lean, and enables proving or disproving Tamarin statements directly in Lean. To support modern proof methods, we develop an embedding of the Tamarin semantics into the Bob DyLean semantics, and prove the equivalence of statements in Tamarin to their DyLean embedding. This embedding makes it possible to use DyLean's proof methods to prove or disprove Tamarin statements about protocols. We extend Tamarin to produce proofs that Lean can check fully automatically, without any further input from a user or a coding agent. For the supported fragment of Tamarin's equational theories, the resulting Lean theorem establishes the original Tamarin lemma without requiring trust in the implementations of Tamarin or Maude. Our case studies range from examples in Tamarin's distribution to some of the largest publicly available Tamarin models, including a model combining all modes of SPDM 1.2 and a 205-rule model of Bluetooth cross-transport key derivation. Using trace replay and coding agents, we automatically prove or refute all 9,865 selected lemma instances in Lean. The agents took a few hours to construct the largest proof.",
+      "rights": "https://creativecommons.org/licenses/by/4.0/",
+      "matched_keywords": []
+    },
+    {
+      "eprint_id": "2026/3386",
+      "title": "Sub-Kilobyte X448 Implementations for ARM Cortex-M33",
+      "url": "https://eprint.iacr.org/2026/3386",
+      "pdf_url": "https://eprint.iacr.org/2026/3386.pdf",
+      "pdf_bytes": 634644,
+      "published_at": "2026-12-15T10:18:03Z",
+      "authors": [
+        "Milos Drutarovsky",
+        "Nikita Kuropatkin"
+      ],
+      "categories": [
+        "Implementation"
+      ],
+      "abstract": "X448, the elliptic-curve Diffie–Hellman function specified in RFC 7748, offers a 224-bit security level and TLS 1.3 support, yet optimised implementations for low-cost microcontrollers remain rare compared to X25519. We target applications where flash memory is tightly constrained and the key exchange runs only occasionally. A bootloader is a prime example: because it occupies flash memory that would otherwise be used by the main firmware, keeping its code size small is more important than making it fast. We first built a compact X448 implementation, called small, that is comparable to the most efficient published one, by Lenngren. Since the goal was an X448 that fits into the tightest flash budgets, we then pushed further, trading speed for size to bring X448 below one kilobyte of flash. The two resulting variants, mini and micro, rely on a command interpreter that runs the ladder and the inversion from compact command tables, besides a shared multiply-accumulate row and panel products with early carry folding. All three variants are constant-time assembly implementations of X448 for the ARM Cortex-M33 that, to the best of our knowledge, are the most compact published for this core. The three variants, small, mini and micro, occupy 1 412, 604 and 468 bytes of flash and use 560, 524 and 504 bytes of peak stack. Our smallest variant, micro, needs 69.8 % less flash than the size-optimised implementation of Lenngren, but it is slower, taking 328.3 % more cycles. The mini variant needs 61.0 % less flash and takes 86.6 % more cycles. This loss of speed is a direct consequence of the much smaller code. Even our fastest variant, which computes an X448 scalar multiplication in 2 976 120 cycles on the Cortex-M33 of a Raspberry Pi Pico 2, needs 8.8 % less flash and 15.7 % less stack, while taking only 8.4 % more cycles than Lenngren reported for his implementation (measured on a different Cortex-M33 platform).",
+      "rights": "https://creativecommons.org/licenses/by/4.0/",
+      "matched_keywords": [
+        "TLS"
+      ]
+    },
+    {
+      "eprint_id": "2026/3387",
+      "title": "Rich Preprocessing for MPC-in-the-Head: Practical Mixed-Domain Proofs with Applications to Post-Quantum Bitcoin Custody",
+      "url": "https://eprint.iacr.org/2026/3387",
+      "pdf_url": "https://eprint.iacr.org/2026/3387.pdf",
+      "pdf_bytes": 1111283,
+      "published_at": "2026-12-15T10:42:06Z",
+      "authors": [
+        "Yehuda Lindell",
+        "Gil Segev"
+      ],
+      "categories": [],
+      "abstract": "MPC-in-the-head (MPCitH), introduced by Ishai, Kushilevitz, Ostrovsky and Sahai (STOC '07), is a central paradigm for efficient zero-knowledge proofs. Katz, Kolesnikov, and Wang (CCS '18) extended the paradigm to support preprocessing for Boolean circuits, significantly improving its concrete efficiency in the Boolean domain. In this work we extend MPCitH with preprocessing beyond the Boolean domain, introducing rich preprocessing for mixed-domain computations that may simultaneously operate over fields, elliptic curves, and Boolean circuits. Preserving the paradigm's post-quantum posture, we present a variety of concretely efficient protocols for field arithmetic, conversions between arithmetic and Boolean representations, and elliptic-curve operations. Together, our protocols support expressive statements combining algebraic and Boolean computations without embedding elliptic-curve arithmetic into large Boolean circuits or non-native fields. We apply our techniques to mitigating quantum risk in the auditing and key backup of dormant Bitcoin addresses whose public keys have not been revealed. Conventional mechanisms for proving ownership or verifying key backups reveal the public key, thereby making the corresponding funds vulnerable to a quantum attacker. We construct a practical non-interactive proof of knowledge of a private key corresponding to a Bitcoin address without revealing the corresponding public key. We additionally construct publicly verifiable encryption of the corresponding private key, enabling the correctness of a backup to be verified without revealing the public key. To further demonstrate the expressiveness of our techniques, we construct a practical non-interactive proof of knowledge of an ECDSA signature relative to Bitcoin addresses without revealing the corresponding public key. Our implementation demonstrates practical off-chain performance with configurable tradeoffs between computation time and proof size.",
+      "rights": "https://creativecommons.org/licenses/by/4.0/",
+      "matched_keywords": [
+        "zero-knowledge",
+        "post-quantum"
+      ]
+    },
+    {
+      "eprint_id": "2026/3388",
+      "title": "Which Required Checks Can ACVP Detect? Mutation Analysis of the ML-KEM and ML-DSA Validation Vectors",
+      "url": "https://eprint.iacr.org/2026/3388",
+      "pdf_url": "https://eprint.iacr.org/2026/3388.pdf",
+      "pdf_bytes": 852568,
+      "published_at": "2026-12-15T10:45:47Z",
+      "authors": [
+        "Yuxiang Ji"
+      ],
+      "categories": [
+        "Implementation"
+      ],
+      "abstract": "FIPS 203 and FIPS 204, the U.S. federal standards for ML-KEM and ML-DSA, require an implementation to check the keys, ciphertexts and signatures it receives: for example, that every coefficient of an encapsulation key is below the modulus, or that the hint in a signature is well formed. A module that skips such a check still answers every well-formed input correctly. Validation tests a module against the vectors of the Automated Cryptographic Validation Program (ACVP) of the U.S. National Institute of Standards and Technology (NIST), and the vectors catch that module only if one of them is rejected by the skipped check alone. We measure, check by check, whether they can: we edit one check in an implementation, making it looser or stricter, and replay the full vector set against the original and the edited build. Over eleven states of ACVP-Server, three implementations and the live NIST Demo server, three ML-DSA verification checks carry a fault that no vector in the published sets detects at any state we measure, among them the hint-ordering fault behind CVE-2026-24850, which an independent community vector set catches. The cause is masking: most corrupted signatures also fail the commitment check, which hides whether the check they target is present. Fixes to the vectors moved coverage between checks, and a verifier that is too strict at a boundary is caught only by chance.",
+      "rights": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+      "matched_keywords": []
+    },
+    {
+      "eprint_id": "2026/3389",
+      "title": "SAS: Swift and Secure First-Order Masked Dot Product for Deep Neural Networks",
+      "url": "https://eprint.iacr.org/2026/3389",
+      "pdf_url": "https://eprint.iacr.org/2026/3389.pdf",
+      "pdf_bytes": 1104262,
+      "published_at": "2026-12-15T10:52:04Z",
+      "authors": [
+        "Lorenzo Casalino",
+        "Yves Sidi",
+        "Rubén Salvador"
+      ],
+      "categories": [
+        "Implementation"
+      ],
+      "abstract": "Recent work has studied the application of masking, a formally proven countermeasure, to protect deep neural networks (DNNs) from side-channel weight extraction. However, state-of-the-art software masking for DNNs does not account for potential security degradation caused by microarchitecture-induced leakage. In this paper, we show how the core of DNN inference, the dot product between inputs and weights, is potentially exposed to such a problem, and provide a methodology for developing optimised, leakage-free first-order masked dot product gadgets. Taking an Arm Cortex-M4-powered STM32F303RDT6 integrated on the ChipWhisperer CW308T-STM32F3 as a case study, we first show how the state-of-the-art gadget fails to preserve the expected security guarantees, due to both compiler optimisations and microarchitecture-induced leakage. Second, we characterise for the first time the side-channel behaviour of the Arm MLA instruction, which accelerates multiply-and-accumulate operations of the dot product. Third, we propose a methodology that builds on this characterisation to design an efficient, side-channel-secure first-order dot-product gadget. We assess the information leakage of our gadget using a ChipWhisperer Husky, demonstrating no evidence of leakage up to 3 million power traces while achieving a 33.10% speed-up compared to the reference, microarchitecture-unaware dot product gadget. Our gadget provides significant side-channel security improvements when integrated into convolution layers, while incurring a 4.01% slowdown for a CNN compared to the state-of-the-art reference. Our work provides a systematic approach to designing efficient, side-channel-secure inference on edge devices.",
+      "rights": "https://creativecommons.org/licenses/by/4.0/",
+      "matched_keywords": [
+        "side-channel"
+      ]
+    },
+    {
+      "eprint_id": "2026/3390",
+      "title": "Efficient Elliptic-Curve Cryptography in R1CS over Almost Arbitrary Curves",
+      "url": "https://eprint.iacr.org/2026/3390",
+      "pdf_url": "https://eprint.iacr.org/2026/3390.pdf",
+      "pdf_bytes": 916723,
+      "published_at": "2026-12-15T11:05:42Z",
+      "authors": [
+        "Nicolas Huber",
+        "Ralf Küsters",
+        "Pascal Reisert",
+        "Felix Röhr"
+      ],
+      "categories": [
+        "Cryptographic protocols"
+      ],
+      "abstract": "General-purpose zero-knowledge proofs (GPZKPs), such as zkSNARKs, are increasingly deployed in privacy-preserving applications, including electronic voting, cryptocurrencies, and privacy-preserving machine learning. Their generality stems from expressive constraint systems, such as rank-1 constraint systems (R1CS), that can encode arbitrary computations. However, expressing complex cryptographic operations in R1CS remains costly, often forcing implementations to rely on specialized, constraint-friendly instantiations of cryptographic primitives. This challenge is especially significant in elliptic-curve cryptography, including ElGamal encryption and Pedersen commitments, where group exponentiations dominate the overall constraint count. Consequently, existing R1CS representations of curve-based primitives typically rely on specialized curve forms, such as Montgomery or twisted Edwards curves, to obtain efficient representations. In this work, we present a new R1CS-friendly exponentiation technique for elliptic curves in short Weierstrass form, covering all elliptic curves over prime fields used in practice. Using only short Weierstrass arithmetic, we reduce the number of constraints required to compute the exponentiation $g^r$ of a fixed generator $g$ to asymptotically $3\\log(r)$, improving on the previous state of the art of approximately $6\\log(r)$, which only holds for twisted Edwards curves. Our result indicates that specialized curve forms are not required to achieve state-of-the-art R1CS efficiency in elliptic-curve cryptography: we achieve lower constraint counts using only short Weierstrass arithmetic than the best-known constructions based on twisted Edwards curves. Building on this result, we construct R1CS representations of exponential ElGamal encryption and Pedersen vector commitments. As an example application, we show that these improvements yield substantially smaller R1CS representations for modern electronic voting protocols based on these primitives compared to previous work. We implement our constructions in circom as part of a modular proving framework supporting multiple R1CS-based proof systems. Our evaluation across several commonly used SNARK fields demonstrates consistent reductions in constraint counts. It enables privacy-preserving winner computation for instant-runoff voting elections with candidate numbers that were previously impractical to support.",
+      "rights": "https://creativecommons.org/licenses/by/4.0/",
+      "matched_keywords": [
+        "zero-knowledge",
+        "SNARK"
+      ]
+    },
+    {
+      "eprint_id": "2026/3391",
+      "title": "Resolving the Subspace Flatness Conjecture",
+      "url": "https://eprint.iacr.org/2026/3391",
+      "pdf_url": "https://eprint.iacr.org/2026/3391.pdf",
+      "pdf_bytes": 505767,
+      "published_at": "2026-12-15T11:08:34Z",
+      "authors": [
+        "Zhao Song",
+        "Xinzhi Zhang"
+      ],
+      "categories": [
+        "Foundations"
+      ],
+      "abstract": "Lattices play a fundamental role in modern cryptography. Let $K\\subset\\mathbb{R}^n$ be a full-dimensional convex body and let $\\Lambda$ be a full-rank lattice. The Kannan--Lovasz [KL88] parameter $R(\\Lambda,K)$ is the strongest volume lower bound on the covering radius $\\mu(\\Lambda,K)$ obtained by passing to a lattice quotient. We present two main results in this paper. Our first result shows that, for every $n \\geq 2$, $ \\mu(\\Lambda,K)/ R(\\Lambda,K) \\le 4.78\\log(1+0.19n) $. The best previous lower bound is $\\Omega(\\log n)$, and the best previous upper bound is $O(\\log^{3/2} n)$. We close this gap by proving that the worst-case ratio is $\\Theta(\\log n)$, resolving the subspace flatness conjecture. Our second result shows the optimal constant for classical flatness is 2.",
+      "rights": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "matched_keywords": [
+        "lattice"
+      ]
+    },
+    {
+      "eprint_id": "2026/3392",
+      "title": "Auditorus: Verifiable Functional Bootstrapping in Less Than a Second",
+      "url": "https://eprint.iacr.org/2026/3392",
+      "pdf_url": "https://eprint.iacr.org/2026/3392.pdf",
+      "pdf_bytes": 1238063,
+      "published_at": "2026-12-15T11:52:54Z",
+      "authors": [
+        "Benjamin Benčina",
+        "Antonio Guimarães",
+        "Russell W. F. Lai",
+        "Michał Osadnik"
+      ],
+      "categories": [
+        "Cryptographic protocols"
+      ],
+      "abstract": "Fully homomorphic encryption (FHE) lets a server compute on encrypted data. To verify the result, the client can ask for a succinct non-interactive argument of knowledge (SNARK). For lattice-based FHE, correct evaluation can be expressed by polynomial equations and norm bounds on the computation trace. Prior approaches used SNARKs that required costly range proofs to enforce those bounds. We present Auditorus, a verifiable FHE scheme for TFHE computations with functional bootstrapping. We relax the evaluation relation by imposing only $\\ell_2$-norm bounds on much of the trace and prove that every satisfying trace decrypts correctly under our worst-case noise conditions. We express bootstrapping as linear and quadratic equations and combine the individual norm bounds into the single bound supported by RoKoko, a lattice-based argument over cyclotomic rings. Only a small part of the trace requires exact range checks. On one thread of a laptop CPU, proving 128 dependent bootstrappings takes 32.6 seconds, about 0.25 seconds per bootstrapping. The 137 KiB proof verifies in 34 milliseconds. A confidential token transfer between encrypted 64-bit balances uses 126 bootstrappings, padded to 128. Proving the transfer takes 32.4 seconds and verification takes 55 milliseconds.",
+      "rights": "https://creativecommons.org/licenses/by/4.0/",
+      "matched_keywords": [
+        "SNARK",
+        "lattice"
+      ]
+    },
+    {
+      "eprint_id": "2026/3393",
+      "title": "Elliptic curves in level-4 Mumford form and isogeny formulas",
+      "url": "https://eprint.iacr.org/2026/3393",
+      "pdf_url": "https://eprint.iacr.org/2026/3393.pdf",
+      "pdf_bytes": 470158,
+      "published_at": "2026-12-15T12:36:22Z",
+      "authors": [
+        "Thomas Decru",
+        "Sabrina Kunzweiler",
+        "Dania Lazzarini",
+        "Luciano Maino"
+      ],
+      "categories": [
+        "Public-key cryptography"
+      ],
+      "abstract": "We give explicit formulas for $4$-isogenies between elliptic curves in level-$4$ theta coordinates (Mumford form). We represent a $4$-isogeny as the composition of coordinate-wise fourth powering, a Fourier transform, a diagonal scaling and an inverse Fourier transform. From this representation, we further derive a representation of the dual isogeny, multiplication-by-$4$ and radical isogeny formulas. The radical formula matches the cost of the state-of-the-art radical $4$-isogenies in level-$2$ theta coordinates. Finally, we also provide the corresponding formulas on the Kummer line.",
+      "rights": "https://creativecommons.org/licenses/by/4.0/",
+      "matched_keywords": []
+    },
+    {
+      "eprint_id": "2026/3394",
+      "title": "When Two Keys Become One: Reflection Attacks on XOR-Combined Key Exchange",
+      "url": "https://eprint.iacr.org/2026/3394",
+      "pdf_url": "https://eprint.iacr.org/2026/3394.pdf",
+      "pdf_bytes": 629562,
+      "published_at": "2026-12-15T12:42:39Z",
+      "authors": [
+        "Bhabani Sankar Das"
+      ],
+      "categories": [
+        "Attacks and cryptanalysis"
+      ],
+      "abstract": "We break three published key exchange protocols with security proofs, inside their own security models, with an adversary that holds no secret key: the revocable identity-based AKE of Wariki et al. (IEICE 2026), whose authors have confirmed the attack on their generic construction, the attribute-based AKE of Gorantla et al. (ACISP 2010) and the leakage-resilient AKE of Alawatugoda (ePrint 2016). In the last two the session key becomes zero. All three derive the session key by XORing evaluations of one pseudorandom function on a common session transcript under independently obtained component secrets, a combiner that goes back to Boyd et al. (ACISP 2008) and the generic KEM-based construction of Fujioka et al. (PKC 2012). Returning a party's own ciphertext or broadcast to it makes two component keys equal, and their terms cancel. Against the reference code of the NGCC candidate TriQ-KEX the adversary predicts the session key in every reflected self-session we ran. The proofs miss the attack because the independence of the component keys comes from a modelling convention, that a party never runs a session with itself or receives its own message as another party's, which these three models do not enforce. We define the missing property, security on the diagonal, prove that a label per term achieves it, and find no further affected design among 43 entries covering constructions, code bases and standards. Code and data: https://github.com/007bsd/xor-combiner-artifact.",
+      "rights": "https://creativecommons.org/licenses/by/4.0/",
+      "matched_keywords": [
+        "cryptanalysis"
+      ]
+    },
+    {
+      "eprint_id": "2026/3395",
+      "title": "Rollback Protection for Recovery Quorums: Correlated Restores and Single-Key Signature Reductions",
+      "url": "https://eprint.iacr.org/2026/3395",
+      "pdf_url": "https://eprint.iacr.org/2026/3395.pdf",
+      "pdf_bytes": 453362,
+      "published_at": "2026-12-15T13:22:23Z",
+      "authors": [
+        "Laudza Kusuma"
+      ],
+      "categories": [
+        "Cryptographic protocols"
+      ],
+      "abstract": "A backup can restore a signing key while erasing its owner's previous approval. We study whether two conflicting recovery certificates can then be issued for the same decision. For independently signed threshold certificates, we analyze a reduction that embeds one challenge key at a hidden signer. Its guarantee depends on the probability that this signer belongs to both quorums, stays honest and retains its decision. When any bounded set of signers can forget, a uniform choice among all signers or among protected signers maximizes this worst-case probability. Correlated restores change the optimum. For disjoint zones and a fixed placement of protected records, we give a polynomial-size linear program. When all but one zone may be restored and no records are protected, a weighted choice can outperform the best uniform choice on any subset by a factor linear in the number of zones. We also minimize additive protection cost and show that two minimum-cost placements can give different reduction losses.",
+      "rights": "https://creativecommons.org/licenses/by/4.0/",
+      "matched_keywords": []
+    },
+    {
+      "eprint_id": "2026/3396",
+      "title": "Short(er) Signatures from Diffie Hellman Assumptions",
+      "url": "https://eprint.iacr.org/2026/3396",
+      "pdf_url": "https://eprint.iacr.org/2026/3396.pdf",
+      "pdf_bytes": 803728,
+      "published_at": "2026-12-15T16:47:10Z",
+      "authors": [
+        "Dario Catalano",
+        "Valentina Frasca",
+        "Emanuele Giunta"
+      ],
+      "categories": [
+        "Foundations"
+      ],
+      "abstract": "Digital signatures are a cornerstone of modern cryptography, yet constructing schemes that are both concise and provably secure under well-established assumptions remains a central challenge. At Eurocrypt 2026, Catalano, Frasca, and Giunta gave the first such schemes from the Decisional Diffie-Hellman (DDH) assumption, without pairings or random oracles. Their signatures consist of about $9$ field elements, albeit at the cost of very large public keys. In this work we revisit and improve upon their constructions in three directions. We propose a new scheme achieving: (i) shorter signatures (about $6$ field elements); (ii) significantly smaller verification keys ($O(\\lambda^3)$ group elements); and (iii) explicit generalization to $k$-Rank DDH up to increasing the signature's size by a factor $k$. Beyond these direct improvements, we further show through a disjunctive argument the existence of short signatures from the Computational Diffie-Hellman (CDH) assumption in the infinitely often regime. Although non-constructive, this constitutes the first such scheme from a well studied computational assumption in pairing-free prime order groups.",
+      "rights": "https://creativecommons.org/licenses/by/4.0/",
+      "matched_keywords": []
+    },
+    {
+      "eprint_id": "2026/3397",
+      "title": "Improving Confidential Transfers for Multi-Purpose Tokens on the XRP Ledger: Unified and Compact Proofs and Key Rotation",
+      "url": "https://eprint.iacr.org/2026/3397",
+      "pdf_url": "https://eprint.iacr.org/2026/3397.pdf",
+      "pdf_bytes": 601900,
+      "published_at": "2026-12-15T18:58:42Z",
+      "authors": [
+        "Murat Cenk",
+        "Aanchal Malhotra",
+        "Tess Dore",
+        "Joseph Ayo Akinyele"
+      ],
+      "categories": [
+        "Cryptographic protocols"
+      ],
+      "abstract": "Confidential Multi-Purpose Tokens (Confidential MPTs) extend the XRP Ledger's XLS-33 Multi-Purpose Token standard with EC-ElGamal-encrypted balances and zero-knowledge proofs that preserve public supply verifiability. This paper presents three improvements to the original design (Cenk, Malhotra, Akinyele, IEEE Access, 2026). First, we replace its modular proof constructions that separate sigma proofs for ciphertext equality, amount linkage, and balance sufficiency with unified, compact AND-composed sigma protocols. Reusing ciphertext encryption randomness as the Pedersen commitment blinding factor eliminates a redundant linkage proof entirely, and a compact Fiat-Shamir serialization transmits only challenge and response scalars. These reduce ConfidentialMPTSend's proof material from 619 to 192 bytes, a 69% reduction, and its total cryptographic payload from 1703 to 1276 bytes, a 25% reduction, with smaller compact proofs for ConfidentialMPTConvert (64 bytes), ConfidentialMPTConvertBack (128 bytes) and ConfidentialMPTClawback (64 bytes). Second, we introduce ciphertext re-randomization in the Send state transition to prevent an inbox-locking denial-of-service in which chosen ciphertext randomness could drive a receiver's inbox to the unserializable group identity. This approach reuses the Fiat-Shamir challenge already computed for the Send proof, at no additional transaction size. Third, we present the ElGamal key rotation protocol for issuer, holder, and auditor roles, together with compact zero-knowledge proofs for it, addressing a gap the original design left open: a compromised or lost ElGamal key had no remediation path, unlike XRPL signing keys. The construction spans three new transaction types and nine proof variants of 64 to 224 bytes. All proofs are compact sigma protocols made non-interactive in the random oracle model; soundness of the protocol rests on the discrete logarithm assumption, and confidentiality of encrypted balances on the decisional Diffie-Hellman assumption.",
+      "rights": "https://creativecommons.org/licenses/by/4.0/",
+      "matched_keywords": [
+        "zero-knowledge"
+      ]
+    },
+    {
+      "eprint_id": "2026/3398",
+      "title": "From Two Words to Many: Concrete Reed-Solomon Proximity Gaps Beyond the Johnson Bound",
+      "url": "https://eprint.iacr.org/2026/3398",
+      "pdf_url": "https://eprint.iacr.org/2026/3398.pdf",
+      "pdf_bytes": 286302,
+      "published_at": "2026-12-15T20:09:04Z",
+      "authors": [
+        "Jonas Hertner"
+      ],
+      "categories": [
+        "Cryptographic protocols"
+      ],
+      "abstract": "A verifier can combine several Reed-Solomon words into one random word. How often can the combination agree with a low-degree polynomial when the original words have no large set of coordinates on which they all decode together? We show that a bound for two words suffices for any number of rows. Suppose that on every restriction of the domain at a fixed agreement threshold T, scalar lists have size at most L and every pair without common agreement admits at most P successful affine shifts. Whenever P < q, L P <= q, and binom(L + 1, 2) < q, every m-tuple of words has at most L simultaneous decodings, and for any tuple without common agreement, both a uniform linear combination and an affine combination with its first coefficient fixed to one pass with probability at most P / q. The reduction is characteristic-free and requires only elementary linear algebra. We then supply explicit, restriction-monotone inputs (L, P_*) strictly beyond the Johnson bound 1 - sqrt(rho) using first-order jet interpolation and univariate resultants under the characteristic guard (2 B_1 - 1) L_0 < K < char(F_q). At block length n = 2^18 and rate 1/2 with 77,070 errors, the resulting zero-extra-sample combination bound yields at least 128.85 bits over the degree-six KoalaBear extension (128.00 bits through 77,459 errors), 134.91 bits over the cubic Goldilocks extension, and 198.91 bits over a 256-bit prime field. All main theorems in Sections 2 through 5 and all 56 concrete field cells of Table 2 are formally verified in Lean 4.36.0 and cross-checked in exact integer arithmetic by a companion script.",
+      "rights": "https://creativecommons.org/licenses/by/4.0/",
+      "matched_keywords": []
+    },
+    {
+      "eprint_id": "2026/3399",
+      "title": "Beyond the Randomized-Basis: Split-Sieve Attacks on ML-DSA",
+      "url": "https://eprint.iacr.org/2026/3399",
+      "pdf_url": "https://eprint.iacr.org/2026/3399.pdf",
+      "pdf_bytes": 953515,
+      "published_at": "2026-12-15T20:15:43Z",
+      "authors": [
+        "Prashanth Ramakrishna"
+      ],
+      "categories": [
+        "Attacks and cryptanalysis"
+      ],
+      "abstract": "Concrete security analyses of FIPS 204 ML-DSA evaluate $\\ell_2$-BKZ sieving on the underlying $\\mathrm{MSIS}_\\infty$ benchmarks by testing sieve outputs individually ($L = 1$). Because individual testing stalls behind the leading $q$-plateau on ML-DSA-65 and ML-DSA-87, the reference Dilithium analysis models basis re-randomization to remove that plateau from the BKZ output (15 to 38 Core-SVP bits below plain Z-shape $\\ell_2$-BKZ), while leaving multi-vector combination of sieve outputs to future work. We resolve that question by introducing Split-Sieve attacks, a family of multi-vector attacks on the real Z-shape that peel $k_1$ parity-check rows to keep the reduced sublattice short and run angularly pruned $2^t$-sum collision trees strictly inside the $\\beta$-dimensional BKZ sieve subspace $V_\\beta \\subset \\mathbb{R}^{m_2}$. With zero dimensions for free and zero ring rotations, Split-Sieve falls below the Dilithium randomized-basis benchmark on every ML-DSA-65 and ML-DSA-87 target under expanded list memory (already beating it on ML-DSA-65 strong unforgeability and both ML-DSA-87 targets at leading-exponent sieve memory with no spherical LSH), lowering the ML-DSA-87 strong-unforgeability estimate to 247.5 classical Core-SVP bits (6.4 bits below Dilithium and 44.2 below plain Z-shape $\\ell_2$-BKZ, widening to 8.8 bits at physical slack $\\sqrt{4/3}$). Composed with dimensions for free via unprojected leading-sublattice sieving, Split-Sieve avoids Babai-lift pool thinning and lowers the ML-DSA-65 and ML-DSA-87 strong-unforgeability estimates to 165.3 and 235.2 classical Core-SVP bits at nominal slack 1.0 (6.5 and 12.6 bits below the prior D4f record, and 167.6 and 239.6 at physical slack $\\sqrt{4/3}$).",
+      "rights": "https://creativecommons.org/licenses/by/4.0/",
+      "matched_keywords": [
+        "lattice",
+        "cryptanalysis"
+      ]
+    },
+    {
+      "eprint_id": "2026/3400",
+      "title": "Exponentially many swaps in LLL at 𝛿 = 1",
+      "url": "https://eprint.iacr.org/2026/3400",
+      "pdf_url": "https://eprint.iacr.org/2026/3400.pdf",
+      "pdf_bytes": 278989,
+      "published_at": "2026-12-15T20:59:51Z",
+      "authors": [
+        "Yi-Lin Hung"
+      ],
+      "categories": [
+        "Foundations"
+      ],
+      "abstract": "We construct an explicit family of integer lattice bases for which the standard LLL algorithm with $\\delta=1$ performs exponentially many swaps in the lattice rank. For $n=2\\ell+3$, the exact number of swaps is $20\\cdot 2^\\ell-2\\ell^2-11\\ell-19$, while the binary input length is polynomial in $n$. Consequently, the standard LLL algorithm at $\\delta=1$ does not admit a polynomial worst-case running time. Our construction is based on a recursive weighted ordering problem in which two additional columns force the algorithm to repeat an earlier sequence of swaps. We realize these comparisons geometrically through an integer Gram matrix. All columns of the resulting rectangular basis have equal length, and every size reduction is trivial. Using a rational triangular factorization and Lagrange's four-square theorem, we further obtain square and unimodular integer bases requiring exponentially many swaps in their dimension. The lower bound also persists for $\\delta_n=1-2^{-n^2}$ for all sufficiently large odd $n$.",
+      "rights": "https://creativecommons.org/licenses/by/4.0/",
+      "matched_keywords": [
+        "lattice"
+      ]
+    },
+    {
+      "eprint_id": "2026/3401",
+      "title": "How Much Bitcoin Could a Quantum Computer Steal Without Being Noticed?",
+      "url": "https://eprint.iacr.org/2026/3401",
+      "pdf_url": "https://eprint.iacr.org/2026/3401.pdf",
+      "pdf_bytes": 300546,
+      "published_at": "2026-12-15T22:27:32Z",
+      "authors": [
+        "Seyyed Mohammad Hassan Halataei"
+      ],
+      "categories": [
+        "Applications"
+      ],
+      "abstract": "About 1.7 million bitcoins, mined in the network's first four years and never moved, are held under public keys that everyone can see; a large quantum computer could compute the private keys and take them. Would anyone notice? The rightful owners of such coins also wake up now and then, and a careful thief could hide among them. We treat the blockchain as a detector and ask how much can be taken before the best statistical test raises an alarm. We prove a simple law: the haul, divided by the square root of the product of the legitimate reactivation rate, the observation time and a burstiness factor, is the signal-to-noise ratio of the best detector, and the thief's best disguise is to imitate the large round-lot movements of real owners. We then measure these quantities on the complete record of the first 210,000 block rewards up to November 2026. Since 2018 owners have moved about 104 such rewards per year, in bursts, and in step with a control group of coins whose keys are hidden. A hidden thief is therefore limited to about 5,700 bitcoins in a year, one third of a percent of the exposed coins, and in the long run to about 2,200 a year, so that removing a tenth of them unnoticed would take most of a century. The record shows no excess so far, and the coins attributed to Bitcoin's creator form an almost background-free alarm. A quantum computer that steals a significant amount announces its own existence.",
+      "rights": "https://creativecommons.org/licenses/by/4.0/",
+      "matched_keywords": [
+        "Signal"
+      ]
+    },
+    {
+      "eprint_id": "2026/3402",
+      "title": "Non-Amortizable Arguments",
+      "url": "https://eprint.iacr.org/2026/3402",
+      "pdf_url": "https://eprint.iacr.org/2026/3402.pdf",
+      "pdf_bytes": 380673,
+      "published_at": "2026-12-15T23:12:10Z",
+      "authors": [
+        "Dan Boneh",
+        "Joseph Bonneau",
+        "Jessica Chen",
+        "Zachary DeStefano",
+        "William Wang",
+        "Lucas Xia"
+      ],
+      "categories": [
+        "Cryptographic protocols"
+      ],
+      "abstract": "Prover markets might assign the same task to multiple provers to reward speed, maintain redundant proving capacity, or hedge against provers going offline. However, assigning redundant work risks colluding provers producing one proof and submitting it multiple times. To address this, we introduce tagged non-interactive arguments and formalize non-amortizability, the property that no prover can produce proofs with $k$ distinct tags while performing significantly less work than $k$ independent provers, where work is measured in the number of oracle queries. We then construct a compiler that transforms any non-interactive argument system in the random oracle model into a tagged non-amortizable argument system, preserving completeness and soundness with negligible performance overhead. We implement a tagged version of a zk-EVM block prover and find that hashing (the practical instantiation of our random oracle) accounts for $19\\%$-$40\\%$ of proving cost, which is provably non-amortizable in our construction. Finally, we give evidence that comparable guarantees are challenging to ensure for group- and sum-check-based arguments. We define conditional amortization, which is amortization relative to a reference (generally state-of-the-art) prover. We show that a simply tagged variant of Groth16 can be conditionally amortized using dynamic SNARK techniques, enabling proofs to be constructed for new tags for about $1\\%$ of honest per-proof cost. Moreover, we also show that a simply tagged variant of sum-check can be significantly conditionally amortized, contrary to common belief; provers can share a large constant fraction ($>70\\%$) of their work across tags. Finally, we prove that two single-scalar multiplications over independent random bases can be computed with fewer group operations than computing them separately, an unconditional obstacle to proving full non-amortizability for MSM-dominated provers in the generic group model.",
+      "rights": "https://creativecommons.org/licenses/by/4.0/",
+      "matched_keywords": [
+        "SNARK"
+      ]
+    },
+    {
+      "eprint_id": "2026/3403",
+      "title": "COMFiZ: CORDIC-based Masked Fixed-point SamplerZ",
+      "url": "https://eprint.iacr.org/2026/3403",
+      "pdf_url": "https://eprint.iacr.org/2026/3403.pdf",
+      "pdf_bytes": 957433,
+      "published_at": "2026-12-16T00:39:25Z",
+      "authors": [
+        "Mert Yassi",
+        "Ron Steinfeld",
+        "Amin Sakzad",
+        "Muhammed F. Esgin",
+        "Raymond K. Zhao"
+      ],
+      "categories": [
+        "Implementation"
+      ],
+      "abstract": "Falcon is a compact and efficient lattice-based digital signature scheme selected by NIST for post-quantum standardization under the name FN-DSA. Its signature generation relies on discrete Gaussian sampling, with the integer sampler $\\textsf{SamplerZ}$ operating on secret-dependent inputs and invoked for each coefficient. Protecting this sampler against side-channel leakage is therefore essential. Masking is a widely used countermeasure against physical side-channel attacks, particularly power and electromagnetic analysis. Although several works have proposed masking countermeasures for $\\textsf{SamplerZ}$, their reliance on floating-point arithmetic introduces substantial overhead. We propose $\\textsf{COMFiZ}$, the first fixed-point masked implementation of Falcon's $\\textsf{SamplerZ}$. $\\textsf{COMFiZ}$ replaces all floating-point arithmetic in Falcon's $\\textsf{SamplerZ}$ with masked fixed-point counterparts, employing hyperbolic CORDIC for exponential evaluation and linear CORDIC for inversion, while preserving the original proposal distribution and rejection-sampling structure. Our design requires no floating-point hardware or masked floating-point emulation, making $\\textsf{COMFiZ}$ suitable for platforms without native floating-point support. Compared with the state-of-the-art masked $\\textsf{SamplerZ}$ implementation of Berthet et al., $\\textsf{COMFiZ}$ achieves speedups of $12.36\\times$ and $13.18\\times$ in masked integer sample generation at masking orders $1$ and $2$, respectively. We also prove the $t$-probing security of $\\textsf{COMFiZ}$ and provide a complete error analysis, deriving absolute-error bounds for its fixed-point computations and a Rényi divergence bound on its output distribution.",
+      "rights": "https://creativecommons.org/licenses/by/4.0/",
+      "matched_keywords": [
+        "post-quantum",
+        "lattice",
+        "side-channel"
+      ]
+    }
+  ],
+  "updated_papers": [
+    {
+      "eprint_id": "2026/3375",
+      "title": "BevoDB: Subsecond Private Information Retrieval on Multi-Terabyte Databases Without GPUs or Client Hints",
+      "url": "https://eprint.iacr.org/2026/3375",
+      "pdf_url": "https://eprint.iacr.org/2026/3375.pdf",
+      "updated_at": "2026-12-15",
+      "authors": [
+        "Nitin Mathai",
+        "Talia Q. Chen",
+        "David J. Wu",
+        "and Vijay Chidambaram"
+      ],
+      "categories": [
+        "Cryptographic protocols",
+        "Cryptographic protocols"
+      ],
+      "abstract": "Private information retrieval (PIR) allows clients to retrieve records without revealing which records they access. However, achieving both low latency and communication at multi-terabyte scale remains challenging. Existing approaches either incur substantial computation or communication costs, or require client-side hints, specialized hardware, or external non-colluding servers. We present BevoDB, a distributed PIR system for commodity CPUs. Its novel protocol, BevoPIR, combines bandwidth-efficient database scanning, ciphertext packing, and logarithmic-depth folding to achieve low communication without excessive cryptographic computation or noise growth. BevoDB distributes the database across CPU workers, which fold intermediate results locally before encrypted aggregation, preserving privacy across the entire database. On a 16 TB database distributed across 32 CPU servers, BevoDB achieves 952 ms end-to-end latency with 914 KB of client-server communication, without client-side hints or non-collusion assumptions. We also demonstrate a practical application: browsers can privately check whether a website's TLS certificate appears in a public security log (256 GB), completing two such lookups in under 120 ms.",
+      "matched_keywords": [
+        "TLS"
+      ]
+    },
+    {
+      "eprint_id": "2026/3376",
+      "title": "Meet-in-the-Middle Meets Guess-and-Determine Rebound: Applications to AES",
+      "url": "https://eprint.iacr.org/2026/3376",
+      "pdf_url": "https://eprint.iacr.org/2026/3376.pdf",
+      "updated_at": "2026-12-15",
+      "authors": [
+        "Qingliang Hou",
+        "Liyuan Tang",
+        "and Xiaoyang Dong"
+      ],
+      "categories": [
+        "Attacks and cryptanalysis",
+        "Attacks and cryptanalysis"
+      ],
+      "abstract": "Rebound attack is one of the most powerful cryptanalytic tool on \\aes under the chosen-key setting. While guess-and-determine (GnD) rebound technique has recently advanced key-committing attack on \\aesgcm and collision attack on {\\sf AES-DM}, high-round inbound systems still suffer from dense non-linear cycles, severe backtracking excess in the greedy GnD solver of Bouillaguet, Derbez, and Fouque. In this paper, we propose a unified rebound attack framework that embeds Meet-in-the-Middle (MitM) inside the GnD inbound phase. This new framework utilizes the linearization of active Sbox, and supports both direct sliced MitM and quotient-space MitM which could efficiently break the non-linear cycles and eliminate backtracking excess. Based on this framework, we achieve significant \\emph{practical breakthroughs} on \\aes. For the chosen-key distinguishers, we significantly reduce the time complexity of 9-round {\\sf AES-128} from $2^{55}$ (Fouque \\etal, CRYPTO 2013) to $2^{43.8}$, and the time complexity of full 14-round {\\sf AES-256} from $2^{88}$ (Dong \\etal, TOSC 2025) to our practical $2^{36}$. For full $12$-round {\\sf AES-192}, we discover a new sparse truncated differential trail and give the first practical chosen-key distinguisher in time of $2^{40}$. For \\aes-like hashing, we present the first practical free-start collision attack on 12-round {\\sf AES-256-MMO/DM} in time of $2^{36}$.",
+      "matched_keywords": [
+        "cryptanalysis"
+      ]
+    },
+    {
+      "eprint_id": "2026/3377",
+      "title": "Quadratic Alphabets for Fully Anonymous Secret Sharing at Threshold Four",
+      "url": "https://eprint.iacr.org/2026/3377",
+      "pdf_url": "https://eprint.iacr.org/2026/3377.pdf",
+      "updated_at": "2026-12-15",
+      "authors": [
+        "Zhi Lu and Jiaheng Zhang"
+      ],
+      "categories": [
+        "Foundations",
+        "Foundations"
+      ],
+      "abstract": "In fully anonymous threshold secret sharing, participants recover the secret from their share values alone, without knowing who contributed each value. We study perfect sharing of one bit at threshold $t$. For each fixed secret, any set of fewer than $t$ participants receives independent uniform shares. At threshold three, a quadratic alphabet is optimal up to a constant factor. At threshold four, the general construction of Ren and Yu uses a quartic alphabet. We give an explicit scheme that attains the optimal quadratic order. For $n\\ge 6$ participants, each share uses $2\\lceil\\log_2(n-2)\\rceil+4$ bits, within five bits of the unrestricted optimum. The main difficulty is that independent shares can coincide. Starting from a geometric design that distributes distinct triples uniformly, we introduce repeated values with exactly the required probabilities while preserving correctness on every four shares. The decoder uses one public point to express both collinearity and concyclicity as coplanarity tests. We prove that this point changes the optimal alphabet exponent for rank-based reconstruction. For every fixed $t\\ge 4$, if the decoder sees only the ranks of all subsets of the received values in a single simple matroid, the optimal alphabet size is $(1+o(1))n^{t-1}$. A mixture of affine maps of prescribed ranks attains this bound. At threshold four, including one public point in the rank tests reduces the optimal alphabet size from cubic to quadratic.",
+      "matched_keywords": []
+    },
+    {
+      "eprint_id": "2026/3378",
+      "title": "AESpresso: Shorter VOLEitH-based Signatures from AES",
+      "url": "https://eprint.iacr.org/2026/3378",
+      "pdf_url": "https://eprint.iacr.org/2026/3378.pdf",
+      "updated_at": "2026-12-15",
+      "authors": [
+        "Boyuan Gao",
+        "Weihan Li",
+        "Zongyang Zhang",
+        "Jianwei Liu",
+        "and Cheng Hong"
+      ],
+      "categories": [
+        "Public-key cryptography",
+        "Public-key cryptography"
+      ],
+      "abstract": "FAEST, a candidate in NIST's additional post-quantum signature process, is a family of VOLE-in-the-head (VOLEitH) schemes whose security reduces to that of AES, yet its signatures remain relatively large among competing candidates. We propose AESpresso, reducing FAEST's signature sizes by 8.9%–13.9% across all six non-Even–Mansour short and fast variants. At NIST level I, the short variant of AESpresso has a combined signature-and-public-key size of 3,735 bytes, close to the 3,732 bytes of the lattice-based ML-DSA-44 (level II). To our knowledge, no previous stateless scheme built solely from standardized symmetric primitives comes this close to ML-DSA. Compared with FAEST, AESpresso speeds up verification and short-variant signing, with at most a 15.6% signing overhead on fast variants. AESpresso builds on two main techniques. First, we design a degree-balancing joint constraint (DBJC) system for AES that shortens the extended witness by jointly optimizing the key-schedule and encryption constraints. Building on the Leurent–Pernot AES key-schedule representation (EUROCRYPT '21), DBJC uses inverse decoders to recover inverses from short hints and stores power checkpoints to balance forward and backward degrees. Second, we construct a new algebraic leaf hash that shortens the GGM-tree leaf commitments while keeping opening ambiguity bounded. It relaxes commitment binding as in Kim–Lee–Son (CCS '26), under standard AES security without extra PRG assumptions.",
+      "matched_keywords": [
+        "post-quantum",
+        "lattice"
+      ]
+    },
+    {
+      "eprint_id": "2026/3379",
+      "title": "LiSTEn: Lattice-Based Silent Threshold Encryption from Programmable Secret Sharing",
+      "url": "https://eprint.iacr.org/2026/3379",
+      "pdf_url": "https://eprint.iacr.org/2026/3379.pdf",
+      "updated_at": "2026-12-15",
+      "authors": [
+        "Jiahao Xuan",
+        "Amin Sakzad",
+        "Ron Steinfeld",
+        "and Muhammed F. Esgin"
+      ],
+      "categories": [
+        "Public-key cryptography",
+        "Public-key cryptography"
+      ],
+      "abstract": "Silent threshold encryption (STE) allows each user to generate a key pair independently, while an encryptor later selects a committee of size $N$ and a threshold $t$ without a trusted dealer or interactive distributed key generation. A central efficiency requirement is that the ciphertext size remain sublinear in $N$. Recent concurrent works follow two routes. One uses programmable secret sharing (PSS) with short reconstruction coefficients, while the other obtains exact shares via registered functional encryption (RFE). The RFE route yields short ciphertexts for low thresholds, but its ciphertext size becomes essentially linear in $N$ near $t=N$, and corrupted positions must be fixed at setup. Along the PSS route, GY allow the adversary to choose the corrupted positions in the challenge phase. In this paper, we present $\\mathsf{LiSTEn}$, a lattice-based STE framework that takes as input a scalar programmable secret sharing scheme with bounded integer reconstruction. Our main instantiation uses a binary-lifted sharing scheme over $\\mathbb Z_q$. Its determinant-lifted branch uses $O(\\log N)$ scalar labels per user, and both the integer reconstruction coefficients and the scaling factor have bit length $O(t\\log N\\log(t\\log N))$. Near $t=N$, its magnified Shamir branch gives a bit-length bound of $O(1+(N-t)\\log N)$. We prove static security in the programmable random oracle model, allowing the adversary to choose the corrupted positions in the challenge phase. Before key generation, setup fixes a maximum committee size $N_{\\max}$ and a threshold parameter $\\tau_{\\max}$, supporting any $N\\leq N_{\\max}$ and $t$ with $\\min\\{t,N-t+1\\}\\leq\\tau_{\\max}$. For every fixed $\\theta>0$, our main instantiation achieves ciphertext sizes $O(\\tau_{\\max}^{11+\\theta}\\mathsf{poly}(\\lambda,\\log N_{\\max}))$ under decomposed LWE and $O(\\tau_{\\max}^{3+\\theta}\\mathsf{poly}(\\lambda,\\log N_{\\max}))$ under $\\ell$-succinct LWE. These bounds assume hardness at a modulus-to-noise ratio of $2^{O(n^\\varphi)}$ in lattice dimension $n$, for a fixed $\\varphi<1$ sufficiently close to one.",
+      "matched_keywords": [
+        "lattice"
+      ]
+    },
+    {
+      "eprint_id": "2026/3381",
+      "title": "zkAFig: Zero-Knowledge Content Compliance for End-to-End Encrypted Images",
+      "url": "https://eprint.iacr.org/2026/3381",
+      "pdf_url": "https://eprint.iacr.org/2026/3381.pdf",
+      "updated_at": "2026-12-15",
+      "authors": [
+        "Zhi Lu"
+      ],
+      "categories": [
+        "Applications",
+        "Applications"
+      ],
+      "abstract": "A recipient may want to block an entire category of images, including photographs that have never appeared on a blocklist. Matching an attachment against known images cannot express this preference. In end-to-end encrypted messaging, how can a relay enforce such a rule before forwarding a photograph it cannot see? We present zkAFig, a transparent zero-knowledge proof system for category policies on encrypted images. To our knowledge, zkAFig is the first implementation that lets a relay verify such a policy before delivery on the exact image an honest recipient decrypts from an AES-GCM attachment. The sender proves that a public classifier assigns no prohibited top label to any prescribed window of a single image, without a reference photograph. A key challenge is that the same AES-GCM ciphertext can authenticate under different keys. Masked parity checks link proofs across two fields. Together these proofs bind the classifier input to the ciphertext and the encryption key to the recipient's key envelope. A shared commitment lets the sender prove all nonlinear cipher operations before the image exists. Interval lookups preserve the classifier's exact integer decision. We prove delivery compliance and confidentiality for equal-length compliant images under a fixed policy, even given the recipient's acceptance bit. For a 64 KB image, interval lookups speed up single-threaded online proving by a factor of 2.45 over direct rounding proofs. On a 128-thread server, online proving takes 2.59 s for the whole image and 7.41 s for nine overlapping windows on a 256 KB image.",
+      "matched_keywords": [
+        "zero-knowledge"
+      ]
+    },
+    {
+      "eprint_id": "2026/3382",
+      "title": "Fuzzy PSI from Symmetric Primitives with Exact Logarithmic Dependence on Distance Threshold",
+      "url": "https://eprint.iacr.org/2026/3382",
+      "pdf_url": "https://eprint.iacr.org/2026/3382.pdf",
+      "updated_at": "2026-12-15",
+      "authors": [
+        "Cong Zhang",
+        "Yang Cao",
+        "Shuaishuai Li",
+        "Yujie Bai",
+        "Juntong Lin",
+        "Yu Chen",
+        "Anyu Wang",
+        "and Xiaoyun Wang"
+      ],
+      "categories": [
+        "Cryptographic protocols",
+        "Cryptographic protocols"
+      ],
+      "abstract": "Fuzzy private set intersection (FPSI) is a protocol that enables a sender with a set of $d$-dimensional vectors $Q$ and a receiver with a set of $d$-dimensional vectors $W$ to learn items $\\vecq \\in Q$ for which there exists some $\\vecw \\in W$ satisfying $\\dist(\\vecq, \\vecw) \\leq \\delta$ under a given distance metric. Previous FPSI works have demonstrated a linear scaling with the distance threshold $\\delta$, while some recent works have achieved a poly-logarithmic dependence on $\\delta$. However, these protocols either support only the $L_\\infty$ distance, or they support general $L_{p\\in[1,\\infty]}$ distances but rely on expensive additive homomorphic encryption (AHE). Achieving exact logarithmic dependence on $\\delta$ for general $L_{p\\in[1,\\infty]}$ distances without relying on costly AHE would constitute a theoretical breakthrough in optimal threshold scaling and a practical advance toward scalable FPSI applications. In this work, we present new FPSI protocols for $L_{p\\in[1,\\infty]}$ distances that are entirely built from oblivious transfer (OT) and symmetric-key primitives. We propose FPSI protocols based on both the apart and the separate assumptions, which are applicable to low- and high-dimensional settings, respectively. Our constructions achieve strictly logarithmic complexity in $\\delta$, which is optimal in the sense that distinguishing all values in an interval of length $O(\\delta)$ necessarily requires $\\Omega(\\log \\delta)$ bits of information. Our core idea is to perform fuzzy matching via prefix representation and interactively determine the correct prefix using equality conditions. To this end, we propose a suite of new components that can be implemented efficiently using only OT and symmetric-key operations. We implement our FPSI protocols and compare them with the state-of-the-art FPSI protocols for $L_{p\\in[1,\\infty]}$ distance. Experiments show that our protocols outperform the prior state-of-the-art by up to $250.3\\times$ in runtime and $93.9\\times$ in communication.",
+      "matched_keywords": [
+        "private set intersection"
+      ]
+    },
+    {
+      "eprint_id": "2026/3383",
+      "title": "Broadcast Encryption from Plain Learning with Errors",
+      "url": "https://eprint.iacr.org/2026/3383",
+      "pdf_url": "https://eprint.iacr.org/2026/3383.pdf",
+      "updated_at": "2026-12-15",
+      "authors": [
+        "Brent Waters and David J. Wu"
+      ],
+      "categories": [
+        "Foundations",
+        "Foundations"
+      ],
+      "abstract": "A long-standing open problem in lattice-based cryptography is constructing broadcast encryption from the plain learning with errors (LWE) assumption. In this work, we give the first such scheme from LWE. To encrypt to a set of users $S$, ciphertexts in our scheme have size $\\sqrt{|S|} \\cdot \\mathsf{poly}(\\lambda)$, where $\\lambda$ is the security parameter. In fact, we achieve the more general notion of flexible (or distributed) broadcast encryption where users can choose their own keys without relying on a trusted authority. Moreover, our scheme is setup-free in that the public parameters just consist of the lattice parameters (which can be derived as a deterministic function of the security parameter). There is no trusted sampling of a random/structured string. We achieve adaptive security from the polynomial hardness of LWE with a polynomial modulus-to-noise ratio. This is the first broadcast encryption scheme (of any type) from standard lattice assumptions as well as the first based on a standard post-quantum hardness assumption. Statement on AI use: An initial version of the main broadcast encryption scheme was discovered via an interaction with GPT-6.3 Astra. The authors then simplified the scheme, developed the extension to adaptive security (in the setup-free model), and rewrote major sections of the paper to better convey the ideas. We refer to the end of Section 1 for more details.",
+      "matched_keywords": [
+        "post-quantum",
+        "lattice"
+      ]
+    },
+    {
+      "eprint_id": "2026/3331",
+      "title": "Matrix-Native Bootstrapping for Matrix-Native Fully Homomorphic Encryption",
+      "url": "https://eprint.iacr.org/2026/3331",
+      "pdf_url": "https://eprint.iacr.org/2026/3331.pdf",
+      "updated_at": "2026-12-16",
+      "authors": [
+        "Rending Ouyang",
+        "Heng Zhang",
+        "Pan Xiao",
+        "Jian Liu",
+        "Cong Zhang",
+        "Kui Ren",
+        "and Chun Chen"
+      ],
+      "categories": [
+        "Public-key cryptography",
+        "Public-key cryptography"
+      ],
+      "abstract": "The Gentry-Lee (GL) fully homomorphic encryption scheme natively supports batched matrix operations, making it attractive for matrix-intensive applications. In the CKKS setting, SHIP demonstrated that bootstrapping can be reorganized into a shallow and highly parallelizable computation, laying the foundation for low-depth bootstrapping in GL. However, the existing low-depth GL bootstrapping method largely leaves GL's native matrix-processing capability untapped: its dominant stage applies SHIP's secret-dependent blind rotation independently to each ciphertext slice. We present $\\mathsf{AirShip}$, a low-depth bootstrapping method tailored to GL that batches blind rotations across all slices using GL's native matrix operations. This design substantially reduces bootstrapping cost while exposing additional parallelism. We further introduce ring-aware optimizations for the main supporting operations: key switching, number-theoretic transforms (NTTs), and slot-to-coefficient conversion. $\\mathsf{AirShip}$ achieves speedups of $8.03\\times$-$12.32\\times$ over the prior low-depth method across the evaluated parameter sets. On a single GPU, it takes $118\\,\\mathrm{ms}$ to bootstrap a ciphertext containing sixteen $256\\times256$ complex matrices.",
+      "matched_keywords": []
+    },
+    {
+      "eprint_id": "2026/3349",
+      "title": "AuTHENA: Verifiable Identity, Delegation, and Mandates for Autonomous AI Agents",
+      "url": "https://eprint.iacr.org/2026/3349",
+      "pdf_url": "https://eprint.iacr.org/2026/3349.pdf",
+      "updated_at": "2026-12-17",
+      "authors": [
+        "Yue Guo",
+        "Harish Karthikeyan",
+        "Leo de Castro",
+        "Antigoni Polychroniadou",
+        "Larry Ray Voss",
+        "Jeremy Wimmer",
+        "Brenden Lane",
+        "Zack Anderson",
+        "and Sumitra Ganesh"
+      ],
+      "categories": [
+        "Applications",
+        "Applications"
+      ],
+      "abstract": "AI agents increasingly act on users’ behalf. They access accounts, make purchases, and spawn sub agents. Yet deployed systems commonly hand agents the user’s full credentials. That leaves no way to tell user actions from agent actions, to limit what an agent may do, or to prove that a human approved a consequential action. Current proposals and standards, including Amazon AgentCore and the Personal Agent Protocol (PAP, also known as Poppy) introduced by Sierra AI and Meta, do not fully address these gaps. We present AuTHENA, a four step framework for trusted agent execution. In addition, AuTHENA is designed so that agents hold no long-lived cryptographic keys. Each agent acts with a short-lived scope token: an OAuth 2.0 token extended to carry a fine-grained, machine-readable verifiable scope, which is the set of actions the user has authorized. The scope token is bound to the user, the agent’s operator. In use cases involving sensitive information, zero-knowledge proofs enable relying parties to verify that an action falls within the authorized scope without revealing sensitive intent values or features. We implemented and tested AuTHENA, an end-to-end authorization system featuring our interpreter that translates natural-language instructions into machine-readable scopes. Users review and confirm the proposed scopes before they are issued as tokens and verified by the receiving endpoint. We formally prove AuTHENA’s security properties and implement the system using OAuth 2.0 Rich Authorization Requests, JWT access tokens, and Demonstrating Proof of Possession (DPoP), enabling existing authorization servers and gateways to support AuTHENA tokens.",
+      "matched_keywords": [
+        "zero-knowledge"
+      ]
+    },
+    {
+      "eprint_id": "2026/3351",
+      "title": "Breaking the Square-Root Barrier for Full-Threshold Multiparty DPFs from One-Way Functions",
+      "url": "https://eprint.iacr.org/2026/3351",
+      "pdf_url": "https://eprint.iacr.org/2026/3351.pdf",
+      "updated_at": "2026-12-18",
+      "authors": [
+        "Guy Zyskind"
+      ],
+      "categories": [
+        "Cryptographic protocols",
+        "Cryptographic protocols"
+      ],
+      "abstract": "We obtain $O_{P,c}(\\lambda\\log N)$-bit keys for full-threshold multiparty distributed point functions (DPFs) from one-way functions. For a one-bit value this holds for any fixed number of parties $P\\geq3$ and any fixed polynomial bound $N\\leq\\lambda^c$ on the domain size. We give the first construction that breaks the square-root barrier for key size in this setting. For any constant $\\varepsilon>0$, our keys have $O_{P,\\varepsilon}(\\lambda\\log N+\\ell N^\\varepsilon)$ bits, where the domain size $N$ and output length $\\ell$ are polynomially bounded in the security parameter $\\lambda$. The parties reconstruct by XOR without error, and any $P-1$ keys hide both the point and its value. The same bounds hold for exact addition over the integers and for finite abelian groups with efficient operations, canonical encodings and efficient sampling. A single set of integer keys works for every modulus chosen after generation. For any fixed $0<\\gamma<1$, values of width $\\ell\\leq\\lambda^{1-\\gamma}$ require only $O_{P,c,\\gamma}(\\lambda\\log N)$ bits per key. We write the equality test $[x=\\alpha]$ as a weighted sum of table lookups in which the addresses of any $P-1$ parties jointly hide $\\alpha$. Since the weights can reveal $\\alpha$, we distribute them using two-party DPFs for each address. We derive the address lists from an identity of Ragavan and give an alternative proof using his private information retrieval scheme. For logarithmic keys we use a server's entire query as one address and mask all its weights together. An error-correcting code keeps the query short. A common cut lets us lift the masked symbols to the integers. Evaluation takes polynomial time with a degree that grows with $P$ and $1/\\varepsilon$.",
+      "matched_keywords": []
+    },
+    {
+      "eprint_id": "2026/3323",
+      "title": "From Floating-Point to Full-Integer Signing in SOLMAE-512 and SOLMAE-1024",
+      "url": "https://eprint.iacr.org/2026/3323",
+      "pdf_url": "https://eprint.iacr.org/2026/3323.pdf",
+      "updated_at": "2026-12-19",
+      "authors": [
+        "Kwangjo Kim"
+      ],
+      "categories": [
+        "Implementation",
+        "Implementation"
+      ],
+      "abstract": "We extend the Type-2 fixed-point implementation of SOLMAE-512 to SOLMAE-1024 and examine how arithmetic optimizations affect signing. The earlier degree-512 study reported a reduction in mean signing time from 424.47 to 326.75 ms over 1,000 trials. At degree 1024 we separate the comparison of complete signing paths from an experiment that changes only the arithmetic backend of the strict integer signer. Across 100 paired messages under one key, both backends produced the same signature bytes and consumed the same number of random bytes in every pair. All 200 signatures verified. Mean signing time fell from 1,322.94 to 557.29 ms, a reduction of 57.87%. Separate tests covered 74,096 arithmetic comparisons and 28,672 paired scalar draws. These experiments assess implementation agreement. They leave open the distance to the ideal Gaussian distribution and the timing behavior of native implementations.",
+      "matched_keywords": []
+    },
+    {
+      "eprint_id": "2026/3332",
+      "title": "Joint Guess-and-Determine Rebound Attack",
+      "url": "https://eprint.iacr.org/2026/3332",
+      "pdf_url": "https://eprint.iacr.org/2026/3332.pdf",
+      "updated_at": "2026-12-19",
+      "authors": [
+        "Tianhao Wang",
+        "Liyuan Tang",
+        "and Xiaoyang Dong"
+      ],
+      "categories": [
+        "Attacks and cryptanalysis",
+        "Attacks and cryptanalysis"
+      ],
+      "abstract": "We present improved classical collision attacks on two representative Hirose double-block-length hash functions, HCF-AES-256 and Romulus-H, within a unified joint guess-and-determine and meet-in-the-middle rebound framework requiring only modest memory. For HCF-AES-256, prior classical attacks reached 9 rounds in the single-key setting without key differences; exploiting related-key joint differentials, we establish a three-tier progression across constant generality. For trail-matched weak constants, we obtain the first classical free-start collision attack on the full 14-round cipher in $2^{126.67}$ estimated compression-call equivalents across 1,819 constants. For sparse constants, we obtain a practical 10-round free-start collision for a class of two-byte sparse constants, an 11-round attack in $2^{108}$ time for a single-byte constant, and a 12-round attack in $2^{96.1}$ time for a large class of two-diagonal sparse constants. For arbitrary nonzero constants, we reach 10 rounds in $2^{63.5}$ time covering $93.93\\%$ of all constants and 11 rounds in $2^{113.6}$ estimated time structurally covering all $2^{128} - 1$ nonzero constants. For Romulus-H, we obtain practical standard collisions on 11 and 12 rounds, theoretical standard collisions on 13, 14, and 15 rounds in $2^{66.83}$, $2^{109.25}$, and $2^{118.87}$ compression calls, respectively, and concrete semi-free-start collisions on 13, 14, and 15 rounds.",
+      "matched_keywords": [
+        "cryptanalysis"
+      ]
+    },
+    {
+      "eprint_id": "2026/3309",
+      "title": "Communication is Bounded by $r^{o(1)}$",
+      "url": "https://eprint.iacr.org/2026/3309",
+      "pdf_url": "https://eprint.iacr.org/2026/3309.pdf",
+      "updated_at": "2026-12-20",
+      "authors": [
+        "Zhao Song and Xinzhi Zhang"
+      ],
+      "categories": [
+        "Foundations",
+        "Foundations"
+      ],
+      "abstract": "In this paper, we prove that every finite total Boolean matrix of real rank $r \\geq 1$ has deterministic communication complexity at most $ r^{o(1)}$. This improves on the previous upper bound of $O(r^{1/3}\\log^{7}(2r))$ established by Song and Zhang [SZ26c].",
+      "matched_keywords": []
+    },
+    {
+      "eprint_id": "2026/3357",
+      "title": "3T-DSS: Enabling Lattice-Based Homomorphic Signatures for Arithmetic Circuits with Standard Security and High Efficiency",
+      "url": "https://eprint.iacr.org/2026/3357",
+      "pdf_url": "https://eprint.iacr.org/2026/3357.pdf",
+      "updated_at": "2026-12-21",
+      "authors": [
+        "Jinpeng Hou",
+        "Yansong Gao",
+        "Xinyi Huang",
+        "Anmin Fu",
+        "and Willy Susilo"
+      ],
+      "categories": [
+        "Public-key cryptography",
+        "Public-key cryptography"
+      ],
+      "abstract": "Homomorphic signatures (HS) enable verifiable computation over signed datasets. Existing lattice-based constructions mainly support two classes of functions: Boolean circuits and the more expressive arithmetic circuits. For Boolean circuits, the current constructions achieve both standard security (i.e., adaptive security in the standard model under standard assumptions) and high efficiency. In contrast, achieving both properties simultaneously for arithmetic circuits remains an open problem. To obtain standard security, existing lattice-based constructions for arithmetic circuits require a large preimage sampling scale per message, where the number of sampled preimages is polynomial in the security parameter $\\lambda$ or the dataset size $N$, rendering the scheme inefficient. In this work, we bridge this efficiency gap by proposing two lattice-based HS schemes for arithmetic circuits that achieve standard security while sampling only three preimages per message. \\begin{itemize} \\item The first scheme supports arithmetic circuits composed of addition gates and multiplication-by-constant gates. Its verification keys have size $\\mathsf{poly}(\\lambda)\\cdot N$, and its signatures have size $\\mathsf{poly}(\\lambda, d)$ for circuits of depth $d$, matching those of existing schemes. \\item The second scheme supports general arithmetic circuits (including multiplication gates) with verification keys of size $\\mathsf{poly}(\\lambda)\\cdot N$. Its signature size is linear in the number of multiplication gates that have non-repetitive right inputs. As a result, it is practical only for circuits that combine linear computations with a limited number of such multiplication gates. This class of circuits is commonly used in homomorphic cryptography to optimize computational efficiency. \\end{itemize} Our efficiency gains stem from a new preimage sampling method called \\textit{triple-trapdoor dual-structure sampling} (3T-DSS). It decouples three independent trapdoors into two groups, both binding the same public key to a message, thereby giving the public key a dual structure. This structure allows one group to be reserved for the security reduction. In the HS scheme constructed using the 3T-DSS method, signing a message requires only three preimage samplings under the three trapdoors, and the resulting preimages form the signature. For the security reduction, the challenger randomly selects preimages associated with the unknown trapdoor group to generate public keys, while the known trapdoor group is used to answer signature queries, thereby achieving standard security.",
+      "matched_keywords": [
+        "lattice"
+      ]
+    },
+    {
+      "eprint_id": "2026/3360",
+      "title": "New Practical Collision Results for Step-Reduced RIPEMD-160",
+      "url": "https://eprint.iacr.org/2026/3360",
+      "pdf_url": "https://eprint.iacr.org/2026/3360.pdf",
+      "updated_at": "2026-12-21",
+      "authors": [
+        "Zhengrong Lu",
+        "Guoxiao Liu",
+        "and Hongbo Yu"
+      ],
+      "categories": [
+        "Attacks and cryptanalysis",
+        "Attacks and cryptanalysis"
+      ],
+      "abstract": "RIPEMD-160 is an ISO/IEC standard hash function based on the Merkle-Damgård construction with a double-branch compression function. By combining two message word difference structures, we obtain practical collisions for 47-, 48-, 50-, and 51-step RIPEMD-160 using eight, five, seven, and seventeen message blocks, respectively. The 51-step collision extends our previous 45-step result by six steps and covers the first three steps of round 4.",
+      "matched_keywords": [
+        "cryptanalysis"
+      ]
+    }
+  ]
+}
