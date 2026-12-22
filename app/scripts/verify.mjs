@@ -48,6 +48,61 @@ const assertRichDocument = async () => {
   const baseDisplay = await page.locator('.markdown-body .katex .base').first().evaluate((element) => getComputedStyle(element).display)
   assert.equal(baseDisplay, 'inline-block', 'KaTeX CSS and renderer versions must match')
 }
+const assertGlossaryDocument = async (entry) => {
+  await page.locator('.markdown-body h2').first().waitFor()
+  assert.ok(!(await page.locator('.reader-summary').textContent())?.includes('$'), `${entry.title}: формула в summary не рендерится`)
+  assert.ok(await page.locator('.markdown-body p').count() >= 3, `${entry.title}: недостаточно текста`)
+  assert.ok(await page.locator('.markdown-body a[href^="https://"]').count() >= 1, `${entry.title}: нет первичного источника`)
+  assert.equal(await page.locator('.katex-error').count(), 0)
+  assert.equal(await page.locator('.markdown-body [node]').count(), 0)
+  if (['polyalphabetic-substitution', 'entropy', 'min-entropy', 'syndrome-decoding', 'isogeny'].includes(entry.slug)) {
+    await page.locator('.markdown-body .katex-display').first().waitFor()
+  }
+}
+
+const codeTopic = 'Теоретико-кодовая криптография: математические задачи, сложность и постквантовые схемы'
+const hashTopic = 'Постквантовые подписи на основе хеш-функций'
+const newGlossaryEntries = [
+  { slug: 'polyalphabetic-substitution', title: 'Многоалфавитная замена — выбор подстановки по позиции и ключу', topic: 'Шифр Виженера' },
+  { slug: 'autokey', title: 'Автоключ — продолжение ключа данными сообщения', topic: 'Шифр Виженера' },
+  { slug: 'kasiski-examination', title: 'Метод Касиски — поиск периода по повторениям', topic: 'Шифр Виженера' },
+  { slug: 'rotor-cipher-machine', title: 'Роторная шифровальная машина — меняющиеся механические подстановки', topic: 'Как работала «Энигма» и как раскрыли её шифр' },
+  { slug: 'straddling-checkerboard', title: 'Straddling checkerboard — разнозначная шифровальная таблица', topic: 'Шифр ВИК советской разведки' },
+  { slug: 'perfect-secrecy', title: 'Совершенная секретность — независимость сообщения и шифртекста', topic: 'Клод Шеннон. «Теория связи в секретных системах»' },
+  { slug: 'one-time-pad', title: 'Одноразовый блокнот — равномерный ключ на одно сообщение', topic: 'Клод Шеннон. «Теория связи в секретных системах»' },
+  { slug: 'unicity-distance', title: 'Расстояние единственности — оценка длины однозначного чтения', topic: 'Клод Шеннон. «Теория связи в секретных системах»' },
+  { slug: 'confusion-diffusion', title: 'Перемешивание и рассеивание — принципы построения шифров', topic: 'Клод Шеннон. «Теория связи в секретных системах»' },
+  { slug: 'entropy', title: 'Энтропия Шеннона — средняя неопределённость источника', topic: 'Случайность в криптографии' },
+  { slug: 'min-entropy', title: 'Мин-энтропия — неопределённость наиболее вероятного исхода', topic: 'Случайность в криптографии' },
+  { slug: 'csprng', title: 'CSPRNG — криптографически стойкий генератор случайных чисел', topic: 'Случайность в криптографии' },
+  { slug: 'drbg', title: 'DRBG — детерминированный генератор случайных битов', topic: 'Случайность в криптографии' },
+  { slug: 'reseeding', title: 'Повторный посев — обновление состояния генератора свежей энтропией', topic: 'Случайность в криптографии' },
+  { slug: 'entropy-conditioning', title: 'Кондиционирование источника энтропии — обработка сырого шума', topic: 'Случайность в криптографии' },
+  { slug: 'rejection-sampling', title: 'Выборка с отбрасыванием — равномерный результат без модульного смещения', topic: 'Случайность в криптографии' },
+  { slug: 'feistel-network', title: 'Сеть Фейстеля — обратимый раунд с необязательно обратимой функцией', topic: 'Блочные шифры на основе сети Фейстеля' },
+  { slug: 'sp-network', title: 'SP-сеть — чередование подстановок и перестановок', topic: 'Блочные шифры на основе SP-сетей' },
+  { slug: 'blind-signature', title: 'Слепая подпись — подписание скрытого от подписанта сообщения', topic: 'Слепая электронная подпись' },
+  { slug: 'one-more-unforgeability', title: 'One-more unforgeability — стойкость к получению лишней подписи', topic: 'Слепая электронная подпись' },
+  { slug: 'bootstrapping', title: 'Bootstrapping — обновление шифртекста для продолжения вычислений', topic: 'Полностью гомоморфное шифрование' },
+  { slug: 'ring-learning-with-errors', title: 'RLWE — задача обучения с ошибками в кольце', topic: 'Полностью гомоморфное шифрование' },
+  { slug: 'secret-sharing', title: 'Разделение секрета — доли с заданной структурой доступа', topic: 'Безопасные многосторонние вычисления' },
+  { slug: 'shamir-secret-sharing', title: 'Схема Шамира — пороговое разделение на многочлене', topic: 'Безопасные многосторонние вычисления' },
+  { slug: 'beaver-triples', title: 'Тройки Бивера — предварительная подготовка умножения в MPC', topic: 'Безопасные многосторонние вычисления' },
+  { slug: 'garbled-circuit', title: 'Искажённая схема — вычисление булевой схемы на случайных метках', topic: 'Безопасные многосторонние вычисления' },
+  { slug: 'sigma-protocol', title: 'Σ-протокол — обязательство, вызов и ответ', topic: 'Доказательства с нулевым разглашением' },
+  { slug: 'proof-of-knowledge', title: 'Доказательство знания — возможность извлечения свидетеля', topic: 'Доказательства с нулевым разглашением' },
+  { slug: 'linear-code', title: 'Линейный код — подпространство для кодирования и исправления ошибок', topic: codeTopic },
+  { slug: 'syndrome-decoding', title: 'Syndrome Decoding — поиск ошибки малого веса по синдрому', topic: codeTopic },
+  { slug: 'information-set-decoding', title: 'Information Set Decoding — декодирование по информационному множеству', topic: codeTopic },
+  { slug: 'classic-mceliece', title: 'Classic McEliece — кодовый KEM на двоичных кодах Гоппы', topic: codeTopic },
+  { slug: 'hash-based-signature', title: 'Хеш-подпись — цифровая подпись на основе хеш-функций', topic: hashTopic },
+  { slug: 'wots-plus', title: 'WOTS+ — одноразовая подпись на цепочках Винтерница', topic: hashTopic },
+  { slug: 'merkle-tree', title: 'Дерево Меркла — хеш-дерево с путём аутентификации', topic: hashTopic },
+  { slug: 'slh-dsa', title: 'SLH-DSA — хеш-подпись без сохранения состояния', topic: hashTopic },
+  { slug: 'isogeny', title: 'Изогения — отображение эллиптических кривых с ядром', topic: 'Постквантовая криптография на изогениях' },
+  { slug: 'sidh-sike', title: 'SIDH и SIKE — взломанные протоколы на изогениях', topic: 'Постквантовая криптография на изогениях' },
+]
+assert.equal(newGlossaryEntries.length, 38)
 
 try {
   await page.goto(baseURL, { waitUntil: 'networkidle' })
@@ -162,6 +217,20 @@ try {
   await page.getByRole('heading', { name: 'Zero-knowledge: с чего начать', exact: true }).waitFor()
   check('Связь между ручными материалами работает')
 
+  for (const entry of newGlossaryEntries) {
+    await openSection('glossary')
+    await page.getByRole('button', { name: entry.title }).first().click()
+    await page.getByRole('heading', { name: entry.title, exact: true }).waitFor()
+    await assertGlossaryDocument(entry)
+    await assertNoOverflow(`Desktop: ${entry.title}`)
+    if (['perfect-secrecy', 'blind-signature', 'shamir-secret-sharing', 'syndrome-decoding', 'isogeny'].includes(entry.slug)) {
+      await page.screenshot({ path: `${qaDir}desktop-glossary-${entry.slug}.png` })
+    }
+    await page.locator('.related-block').getByRole('button', { name: entry.topic, exact: true }).click()
+    await page.getByRole('heading', { name: entry.topic, exact: true }).waitFor()
+  }
+  check('Все 38 новых терминов открываются, содержат источники и ведут к нужным конспектам')
+
   const search = page.getByRole('textbox', { name: 'Поиск по всей библиотеке' })
   await search.fill('2026/3227')
   const result = page.getByRole('button', { name: /Скрытые параметры и явные границы/ }).first()
@@ -185,6 +254,7 @@ try {
     return { keys, urls: requests.map((request) => request.url) }
   })
   for (const path of [
+    ...newGlossaryEntries.map((entry) => `${entry.slug}.md`),
     'zero-knowledge-basics.md',
     'authenticated_encryption_modes.md',
     'birthday_paradox_cryptography.md',
@@ -281,6 +351,19 @@ try {
   }
   await page.screenshot({ path: `${qaDir}mobile-new-topics.png` })
   check('375 px: все восемь новых конспектов читаются без горизонтального переполнения')
+
+  for (const entry of newGlossaryEntries) {
+    await openSection('glossary')
+    await page.getByRole('button', { name: entry.title }).first().click()
+    await page.getByRole('heading', { name: entry.title, exact: true }).waitFor()
+    await assertGlossaryDocument(entry)
+    await assertNoOverflow(`375 px: ${entry.title}`)
+    if (['min-entropy', 'rejection-sampling', 'sidh-sike'].includes(entry.slug)) {
+      await page.evaluate(() => window.scrollTo(0, 0))
+      await page.screenshot({ path: `${qaDir}mobile-glossary-${entry.slug}.png`, fullPage: false })
+    }
+  }
+  check('375 px: все 38 новых терминов читаются без горизонтального переполнения')
 
   await openSection('topics')
   await page.getByRole('button', { name: /Композиции шифрования и аутентификации/ }).click()

@@ -1,10 +1,10 @@
 ---
 title: "S-box — векторная булева функция подстановки"
 status: published
-updated: 2026-12-11
+updated: 2026-12-22
 tags: [S-box, boolean-functions, differential-cryptanalysis]
 summary: "Нелинейное отображение блока входных битов в блок выходных битов, используемое в итеративных шифрах."
-related: [content/topics/boolean_functions_in_cryptography.md, content/reviews/paper-analyses/2026-1672_AFS_ARX_Large_State_S-boxes.md, content/glossary/apn.md, content/glossary/nonlinearity.md]
+related: [content/topics/boolean_functions_in_cryptography.md, content/topics/sp_network_block_ciphers.md, content/reviews/paper-analyses/2026-1672_AFS_ARX_Large_State_S-boxes.md, content/glossary/apn.md, content/glossary/nonlinearity.md, content/glossary/sp-network.md, content/glossary/confusion-diffusion.md]
 ---
 
 # S-box

@@ -1,10 +1,10 @@
 ---
 title: "Completeness — полнота доказательства"
 status: published
-updated: 2026-12-11
+updated: 2026-12-22
 tags: [proofs, completeness, zero-knowledge]
 summary: "Гарантия того, что честное доказательство истинного утверждения будет принято проверяющим."
-related: [content/topics/zero-knowledge-basics.md, content/glossary/zero-knowledge.md, content/glossary/soundness.md]
+related: [content/topics/zero-knowledge-basics.md, content/topics/zero_knowledge_proofs.md, content/glossary/zero-knowledge.md, content/glossary/soundness.md, content/glossary/sigma-protocol.md]
 ---
 
 # Completeness

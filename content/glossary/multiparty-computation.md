@@ -1,10 +1,10 @@
 ---
 title: "MPC — многосторонние конфиденциальные вычисления"
 status: published
-updated: 2026-12-11
+updated: 2026-12-22
 tags: [MPC, protocols, FHE, security-models]
 summary: "Совместное вычисление функции несколькими сторонами без раскрытия их входов сверх разрешённого моделью результата."
-related: [content/reviews/paper-analyses/2026-2403_MPC_from_FHE_without_ZKPoKs.md, content/glossary/fully-homomorphic-encryption.md, content/glossary/zero-knowledge.md, content/glossary/ind-cpa.md]
+related: [content/reviews/paper-analyses/2026-2403_MPC_from_FHE_without_ZKPoKs.md, content/topics/secure_multiparty_computation.md, content/glossary/fully-homomorphic-encryption.md, content/glossary/secret-sharing.md, content/glossary/beaver-triples.md, content/glossary/garbled-circuit.md, content/glossary/zero-knowledge.md, content/glossary/ind-cpa.md]
 ---
 
 # MPC

@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-22T14:29:30Z",
-  "content_version": "b38ce924b0c59a22b544be8fa15b4ab5f65615fe91258a4b065866f9e0a5eb26",
+  "generated_at": "2026-12-22T16:49:28Z",
+  "content_version": "b26ac6523f12f322b3311cbaedfd86abb3e55c9428f92869ad4f9abf02b73ddd",
   "counts": {
     "reviews": 32,
     "papers": 20,
     "topics": 21,
-    "glossary": 38
+    "glossary": 76
   },
   "reviews": [
     {
@@ -2239,6 +2239,66 @@
     },
     {
       "kind": "glossary",
+      "title": "Автоключ — продолжение ключа данными сообщения",
+      "status": "published",
+      "date": "2026-12-22",
+      "summary": "Вариант шифра, в котором короткое начало ключа продолжается символами открытого текста или шифртекста.",
+      "tags": [
+        "classical-ciphers",
+        "Vigenere",
+        "autokey"
+      ],
+      "related": [
+        "content/topics/vigenere_cipher.md",
+        "content/glossary/polyalphabetic-substitution.md",
+        "content/glossary/one-time-pad.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/glossary/autokey.md",
+          "size_bytes": 2138,
+          "sha256": "59f29b8e8fc344f322e4bd352ce24c7414a88fef4527c57259f414b843f0d42a"
+        },
+        "html": {
+          "path": "content/glossary/autokey.html",
+          "size_bytes": 8235,
+          "sha256": "7e38bd4169a97ee41dbbdb059776031a23955b4d02255473b73e5bdd499512fe"
+        }
+      }
+    },
+    {
+      "kind": "glossary",
+      "title": "Тройки Бивера — предварительная подготовка умножения в MPC",
+      "status": "published",
+      "date": "2026-12-22",
+      "summary": "Предварительно разделённые случайные значения с известным произведением, упрощающие интерактивное умножение секретов.",
+      "tags": [
+        "MPC",
+        "Beaver",
+        "preprocessing",
+        "SPDZ"
+      ],
+      "related": [
+        "content/topics/secure_multiparty_computation.md",
+        "content/glossary/multiparty-computation.md",
+        "content/glossary/secret-sharing.md",
+        "content/glossary/message-authentication-code.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/glossary/beaver-triples.md",
+          "size_bytes": 2100,
+          "sha256": "4773b92880bebbc89bec27cccb32dca917ac4bed1e1323252e05a6d1286dc1d5"
+        },
+        "html": {
+          "path": "content/glossary/beaver-triples.html",
+          "size_bytes": 9125,
+          "sha256": "17391209aec98c20314af75b807115377a4c267eb470e5351a91817f75cac3f2"
+        }
+      }
+    },
+    {
+      "kind": "glossary",
       "title": "Бент-функция — функция с равномерным по модулю спектром Уолша",
       "status": "published",
       "date": "2026-12-11",
@@ -2270,7 +2330,7 @@
       "kind": "glossary",
       "title": "Birthday bound — граница дней рождений",
       "status": "published",
-      "date": "2026-12-11",
+      "date": "2026-12-22",
       "summary": "Появление совпадений после порядка квадратного корня от размера пространства случайных значений.",
       "tags": [
         "birthday-bound",
@@ -2280,18 +2340,52 @@
       ],
       "related": [
         "content/topics/birthday_paradox_cryptography.md",
-        "content/glossary/collision-resistance.md"
+        "content/topics/code_based_post_quantum_cryptography.md",
+        "content/topics/feistel_network_block_ciphers.md",
+        "content/glossary/collision-resistance.md",
+        "content/glossary/information-set-decoding.md"
       ],
       "artifacts": {
         "md": {
           "path": "content/glossary/birthday-bound.md",
-          "size_bytes": 1999,
-          "sha256": "e4a83ca25218e894a486f97747e3af29224193cb60984875a2e5944a8fb8a48e"
+          "size_bytes": 2150,
+          "sha256": "570115838b8da8a878a2ed1c5cce09a310fa2d22598baaa385ed6b155ea9820a"
         },
         "html": {
           "path": "content/glossary/birthday-bound.html",
           "size_bytes": 15151,
           "sha256": "40a600e1c92fa78d546238032ee84776215fc7df5b8ae0a1991dcdee6f474597"
+        }
+      }
+    },
+    {
+      "kind": "glossary",
+      "title": "Слепая подпись — подписание скрытого от подписанта сообщения",
+      "status": "published",
+      "date": "2026-12-22",
+      "summary": "Интерактивный протокол, в котором клиент получает подпись сообщения, а подписант не видит содержимое и не может связать выдачу с предъявлением в модели слепоты.",
+      "tags": [
+        "blind-signatures",
+        "RSA",
+        "privacy",
+        "unlinkability"
+      ],
+      "related": [
+        "content/topics/blind_signatures.md",
+        "content/glossary/one-more-unforgeability.md",
+        "content/glossary/euf-cma.md",
+        "content/glossary/zero-knowledge.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/glossary/blind-signature.md",
+          "size_bytes": 2525,
+          "sha256": "56b6d2703f5aca1406c93102b8d166cd8b3947b78fd5ab2c416d52f415d1f90c"
+        },
+        "html": {
+          "path": "content/glossary/blind-signature.html",
+          "size_bytes": 8163,
+          "sha256": "d5341fa5c925ef3bf3817869fdcabc9963d4f7588d960fbf01493d190294d6ab"
         }
       }
     },
@@ -2327,9 +2421,72 @@
     },
     {
       "kind": "glossary",
+      "title": "Bootstrapping — обновление шифртекста для продолжения вычислений",
+      "status": "published",
+      "date": "2026-12-22",
+      "summary": "Гомоморфная операция обновления шифртекста, позволяющая продолжить вычисления после исчерпания доступного бюджета шума или уровней.",
+      "tags": [
+        "FHE",
+        "bootstrapping",
+        "noise-management"
+      ],
+      "related": [
+        "content/topics/fully_homomorphic_encryption.md",
+        "content/glossary/fully-homomorphic-encryption.md",
+        "content/glossary/ring-learning-with-errors.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/glossary/bootstrapping.md",
+          "size_bytes": 2587,
+          "sha256": "65904793579abf27c77afa67ee33a8358fba027094d250ffc5332e77148095ae"
+        },
+        "html": {
+          "path": "content/glossary/bootstrapping.html",
+          "size_bytes": 2004,
+          "sha256": "071fbcde5bbe2b90b6190147ec1e1defa73ab949d2b605cc415f0d2317796736"
+        }
+      }
+    },
+    {
+      "kind": "glossary",
+      "title": "Classic McEliece — кодовый KEM на двоичных кодах Гоппы",
+      "status": "published",
+      "date": "2026-12-22",
+      "summary": "Постквантовый механизм инкапсуляции ключей, использующий секретный эффективный декодер двоичного кода Гоппы.",
+      "tags": [
+        "code-based",
+        "McEliece",
+        "Niederreiter",
+        "KEM",
+        "Goppa"
+      ],
+      "related": [
+        "content/topics/code_based_post_quantum_cryptography.md",
+        "content/glossary/linear-code.md",
+        "content/glossary/syndrome-decoding.md",
+        "content/glossary/information-set-decoding.md",
+        "content/glossary/kem.md",
+        "content/glossary/ind-cca.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/glossary/classic-mceliece.md",
+          "size_bytes": 2574,
+          "sha256": "439a6969092333d8c3843d55e39babe6d9d531025bc67b7ed39ab4f41d2aad49"
+        },
+        "html": {
+          "path": "content/glossary/classic-mceliece.html",
+          "size_bytes": 4335,
+          "sha256": "c5b5f93c49afe6da54049b1306908e7684d9179d90b85e23819a6e04da059120"
+        }
+      }
+    },
+    {
+      "kind": "glossary",
       "title": "Collision resistance — стойкость к коллизиям",
       "status": "published",
-      "date": "2026-12-11",
+      "date": "2026-12-22",
       "summary": "Вычислительная невозможность найти два разных сообщения с одинаковым значением хеш-функции.",
       "tags": [
         "hash",
@@ -2338,14 +2495,17 @@
       ],
       "related": [
         "content/topics/birthday_paradox_cryptography.md",
+        "content/topics/hash_based_post_quantum_cryptography.md",
         "content/glossary/birthday-bound.md",
-        "content/glossary/sis.md"
+        "content/glossary/sis.md",
+        "content/glossary/hash-based-signature.md",
+        "content/glossary/merkle-tree.md"
       ],
       "artifacts": {
         "md": {
           "path": "content/glossary/collision-resistance.md",
-          "size_bytes": 2334,
-          "sha256": "b817efd7e26cfbfb560bcc0c5719c77b89212e86b3fa3e2fcdc400c4539846e5"
+          "size_bytes": 2465,
+          "sha256": "fc035beeb844e467834b0f4964bd7863e0ed5998d84f7826e810d4ff7c8f863e"
         },
         "html": {
           "path": "content/glossary/collision-resistance.html",
@@ -2358,7 +2518,7 @@
       "kind": "glossary",
       "title": "Completeness — полнота доказательства",
       "status": "published",
-      "date": "2026-12-11",
+      "date": "2026-12-22",
       "summary": "Гарантия того, что честное доказательство истинного утверждения будет принято проверяющим.",
       "tags": [
         "proofs",
@@ -2367,19 +2527,114 @@
       ],
       "related": [
         "content/topics/zero-knowledge-basics.md",
+        "content/topics/zero_knowledge_proofs.md",
         "content/glossary/zero-knowledge.md",
-        "content/glossary/soundness.md"
+        "content/glossary/soundness.md",
+        "content/glossary/sigma-protocol.md"
       ],
       "artifacts": {
         "md": {
           "path": "content/glossary/completeness.md",
-          "size_bytes": 2245,
-          "sha256": "9aebcb7f82943b4cdc9f7920ae01e7533acfa1a2cafd886d7cbee99bf09216ff"
+          "size_bytes": 2322,
+          "sha256": "7a2894602f868480ea9b777d65fe8fe39b5d4d26f5d52c8251af207a3fb46838"
         },
         "html": {
           "path": "content/glossary/completeness.html",
           "size_bytes": 5351,
           "sha256": "6c421e52d1012043072c3e7690ad42ca030f8ac8b94eafb4b9798e871dda39f1"
+        }
+      }
+    },
+    {
+      "kind": "glossary",
+      "title": "Перемешивание и рассеивание — принципы построения шифров",
+      "status": "published",
+      "date": "2026-12-22",
+      "summary": "Два принципа Шеннона: усложнение связи шифртекста с ключом и распределение статистики открытого текста по многим позициям.",
+      "tags": [
+        "Shannon",
+        "confusion",
+        "diffusion",
+        "block-ciphers"
+      ],
+      "related": [
+        "content/topics/shannon_secrecy_systems.md",
+        "content/topics/vic_cipher.md",
+        "content/topics/sp_network_block_ciphers.md",
+        "content/glossary/sp-network.md",
+        "content/glossary/s-box.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/glossary/confusion-diffusion.md",
+          "size_bytes": 2300,
+          "sha256": "c06a43f715e60ad01295ffda03de2cb24831cd888c8506cb408effbe68c640a2"
+        },
+        "html": {
+          "path": "content/glossary/confusion-diffusion.html",
+          "size_bytes": 1722,
+          "sha256": "003545c87868f2ddf5c61f2dc3f62e5cf6164b9e4a6d452500cb2ec84bae1ee2"
+        }
+      }
+    },
+    {
+      "kind": "glossary",
+      "title": "CSPRNG — криптографически стойкий генератор случайных чисел",
+      "status": "published",
+      "date": "2026-12-22",
+      "summary": "Генератор, выход которого при соблюдении модели должен быть вычислительно неотличим от случайного и непредсказуем для противника.",
+      "tags": [
+        "CSPRNG",
+        "PRNG",
+        "randomness",
+        "security"
+      ],
+      "related": [
+        "content/topics/randomness_in_cryptography.md",
+        "content/glossary/drbg.md",
+        "content/glossary/reseeding.md",
+        "content/glossary/entropy.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/glossary/csprng.md",
+          "size_bytes": 2485,
+          "sha256": "1b77eb47b45d7cb64a282af047adc9f804cac3dddf98e67df5c6d390af8d4dcc"
+        },
+        "html": {
+          "path": "content/glossary/csprng.html",
+          "size_bytes": 2006,
+          "sha256": "ef7c7e01d32dc04ee63e87b20d0cb2bf36694a1ac4cd2d41bdc8f8dc6a62fa5c"
+        }
+      }
+    },
+    {
+      "kind": "glossary",
+      "title": "DRBG — детерминированный генератор случайных битов",
+      "status": "published",
+      "date": "2026-12-22",
+      "summary": "Алгоритм с внутренним состоянием, который детерминированно вырабатывает биты на основе начального значения и обновлений.",
+      "tags": [
+        "DRBG",
+        "NIST-SP-800-90A",
+        "randomness"
+      ],
+      "related": [
+        "content/topics/randomness_in_cryptography.md",
+        "content/glossary/csprng.md",
+        "content/glossary/reseeding.md",
+        "content/glossary/entropy-conditioning.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/glossary/drbg.md",
+          "size_bytes": 2439,
+          "sha256": "2178a9abc6183a48b41542d40e8e685448c6c9f72a84bbc99163c15e0c75085d"
+        },
+        "html": {
+          "path": "content/glossary/drbg.html",
+          "size_bytes": 1977,
+          "sha256": "e7e5d4f8688aa2599e1d6a5cf59f7694673acabb36e4a89596769538956ed236"
         }
       }
     },
@@ -2411,6 +2666,67 @@
           "path": "content/glossary/elgamal-signature.html",
           "size_bytes": 15384,
           "sha256": "65c2e5de7790174a4acee51525d4db147e339ecb72791ab7b37a9b2e4c82fbe0"
+        }
+      }
+    },
+    {
+      "kind": "glossary",
+      "title": "Кондиционирование источника энтропии — обработка сырого шума",
+      "status": "published",
+      "date": "2026-12-22",
+      "summary": "Преобразование сырых выборок физического источника в выход с заданными статистическими или криптографическими свойствами.",
+      "tags": [
+        "entropy",
+        "conditioning",
+        "extractor",
+        "TRNG"
+      ],
+      "related": [
+        "content/topics/randomness_in_cryptography.md",
+        "content/glossary/min-entropy.md",
+        "content/glossary/entropy.md",
+        "content/glossary/drbg.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/glossary/entropy-conditioning.md",
+          "size_bytes": 2456,
+          "sha256": "4389865aa484fa0408b9927ab3d1d6f3daf9364ba0d62b102eee90cfee942840"
+        },
+        "html": {
+          "path": "content/glossary/entropy-conditioning.html",
+          "size_bytes": 1889,
+          "sha256": "4a664159c60add1dbe4f1e4667da4a468c1d56c2a6e92a59cddef291bc17ec0e"
+        }
+      }
+    },
+    {
+      "kind": "glossary",
+      "title": "Энтропия Шеннона — средняя неопределённость источника",
+      "status": "published",
+      "date": "2026-12-22",
+      "summary": "Средняя неопределённость дискретной случайной величины, измеряемая в битах при логарифме по основанию два.",
+      "tags": [
+        "entropy",
+        "Shannon",
+        "randomness"
+      ],
+      "related": [
+        "content/topics/randomness_in_cryptography.md",
+        "content/topics/shannon_secrecy_systems.md",
+        "content/glossary/min-entropy.md",
+        "content/glossary/unicity-distance.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/glossary/entropy.md",
+          "size_bytes": 1951,
+          "sha256": "7599f0e2870ab05bd3fb1fad180ec6cc6f4b3e01398c28bfab0e526ebe267ab1"
+        },
+        "html": {
+          "path": "content/glossary/entropy.html",
+          "size_bytes": 9828,
+          "sha256": "cd4a901d9535ef09692823e47d16c8716fc8de85832d014e48a306b5c7f1df82"
         }
       }
     },
@@ -2478,9 +2794,40 @@
     },
     {
       "kind": "glossary",
+      "title": "Сеть Фейстеля — обратимый раунд с необязательно обратимой функцией",
+      "status": "published",
+      "date": "2026-12-22",
+      "summary": "Конструкция блочного шифра, делящая состояние на ветви и обеспечивающая обратимость независимо от обратимости раундовой функции.",
+      "tags": [
+        "block-ciphers",
+        "Feistel",
+        "DES",
+        "Luby-Rackoff"
+      ],
+      "related": [
+        "content/topics/feistel_network_block_ciphers.md",
+        "content/topics/sp_network_block_ciphers.md",
+        "content/glossary/sp-network.md",
+        "content/glossary/birthday-bound.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/glossary/feistel-network.md",
+          "size_bytes": 2101,
+          "sha256": "35b4799f79cd4bf7ec62a53a67cf65f7204c364ccdc02467d55fe2763240636b"
+        },
+        "html": {
+          "path": "content/glossary/feistel-network.html",
+          "size_bytes": 15851,
+          "sha256": "f17a0098fc033138665f4e7031b395c537f87fd778267874e85ab284a2e18885"
+        }
+      }
+    },
+    {
+      "kind": "glossary",
       "title": "Fiat–Shamir — преобразование интерактивного доказательства в неинтерактивное",
       "status": "published",
-      "date": "2026-12-11",
+      "date": "2026-12-22",
       "summary": "Замена случайного вызова проверяющего значением хеш-функции от транскрипта протокола.",
       "tags": [
         "Fiat-Shamir",
@@ -2490,15 +2837,17 @@
       ],
       "related": [
         "content/topics/zero-knowledge-basics.md",
+        "content/topics/zero_knowledge_proofs.md",
         "content/reviews/schnorr_vs_elgamal.md",
         "content/glossary/schnorr-signature.md",
-        "content/glossary/soundness.md"
+        "content/glossary/soundness.md",
+        "content/glossary/sigma-protocol.md"
       ],
       "artifacts": {
         "md": {
           "path": "content/glossary/fiat-shamir.md",
-          "size_bytes": 2420,
-          "sha256": "b50d041a263c5d57e6cb359f735a87dd0ff6b2b36ff90e40d118c45f0d744929"
+          "size_bytes": 2497,
+          "sha256": "739207da13ac65cb119736644e094e09907f851e56d61abef9b1723496d3ae40"
         },
         "html": {
           "path": "content/glossary/fiat-shamir.html",
@@ -2511,7 +2860,7 @@
       "kind": "glossary",
       "title": "FHE — полностью гомоморфное шифрование",
       "status": "published",
-      "date": "2026-12-11",
+      "date": "2026-12-22",
       "summary": "Шифрование, позволяющее вычислять функции над шифртекстами и получать зашифрованный результат без раскрытия входов.",
       "tags": [
         "FHE",
@@ -2522,19 +2871,86 @@
       "related": [
         "content/reviews/paper-analyses/2026-2403_MPC_from_FHE_without_ZKPoKs.md",
         "content/topics/lattice_based_cryptography.md",
+        "content/topics/fully_homomorphic_encryption.md",
         "content/glossary/multiparty-computation.md",
-        "content/glossary/lwe.md"
+        "content/glossary/lwe.md",
+        "content/glossary/bootstrapping.md",
+        "content/glossary/ring-learning-with-errors.md"
       ],
       "artifacts": {
         "md": {
           "path": "content/glossary/fully-homomorphic-encryption.md",
-          "size_bytes": 2670,
-          "sha256": "306852285befb9f02e2503ed969d0d82c7020294942d70cc3ed62729e39d5b4e"
+          "size_bytes": 2800,
+          "sha256": "274e193ce9594ba82a61fb4f822ebd7d5bb74c373ef86ec45d581125b833b08b"
         },
         "html": {
           "path": "content/glossary/fully-homomorphic-encryption.html",
           "size_bytes": 6572,
           "sha256": "176f0312953324be27366828112e0129cd042aecc3f42ece801edf18654bd442"
+        }
+      }
+    },
+    {
+      "kind": "glossary",
+      "title": "Искажённая схема — вычисление булевой схемы на случайных метках",
+      "status": "published",
+      "date": "2026-12-22",
+      "summary": "Протокол Яо, в котором значения проводов заменяются случайными метками, а таблицы вентилей позволяют вычислить только разрешённый выход.",
+      "tags": [
+        "MPC",
+        "Yao",
+        "garbled-circuits",
+        "OT"
+      ],
+      "related": [
+        "content/topics/secure_multiparty_computation.md",
+        "content/glossary/multiparty-computation.md",
+        "content/glossary/secret-sharing.md",
+        "content/glossary/boolean-function.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/glossary/garbled-circuit.md",
+          "size_bytes": 2445,
+          "sha256": "ad0660521770ef0c42c290dfee08dbd947454dcc3ddd24a3cf487d374e517251"
+        },
+        "html": {
+          "path": "content/glossary/garbled-circuit.html",
+          "size_bytes": 1827,
+          "sha256": "c6deb8c4c101fd5e263b0dcdd96bad83eab3dbf6af7fa158a103c7e5f724524b"
+        }
+      }
+    },
+    {
+      "kind": "glossary",
+      "title": "Хеш-подпись — цифровая подпись на основе хеш-функций",
+      "status": "published",
+      "date": "2026-12-22",
+      "summary": "Семейство подписей, стойкость которых строится на свойствах хеш-функций и конструкциях одноразовых ключей, цепочек и деревьев.",
+      "tags": [
+        "hash-based",
+        "signatures",
+        "post-quantum",
+        "Merkle"
+      ],
+      "related": [
+        "content/topics/hash_based_post_quantum_cryptography.md",
+        "content/glossary/collision-resistance.md",
+        "content/glossary/wots-plus.md",
+        "content/glossary/merkle-tree.md",
+        "content/glossary/slh-dsa.md",
+        "content/glossary/euf-cma.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/glossary/hash-based-signature.md",
+          "size_bytes": 2724,
+          "sha256": "8009eca4a6ba98bf1e4819a0eaf4a5ed0d5494592b1812eb3fe21b1daa1e3536"
+        },
+        "html": {
+          "path": "content/glossary/hash-based-signature.html",
+          "size_bytes": 2144,
+          "sha256": "a60674d6b801ed6974cf4e1a99cdf6d899df4e4a06553daff375c902466dc839"
         }
       }
     },
@@ -2598,6 +3014,37 @@
     },
     {
       "kind": "glossary",
+      "title": "Information Set Decoding — декодирование по информационному множеству",
+      "status": "published",
+      "date": "2026-12-22",
+      "summary": "Семейство алгоритмов решения задачи декодирования, перебирающих предположения о расположении ошибок по координатам.",
+      "tags": [
+        "code-based",
+        "ISD",
+        "Prange",
+        "cryptanalysis"
+      ],
+      "related": [
+        "content/topics/code_based_post_quantum_cryptography.md",
+        "content/glossary/syndrome-decoding.md",
+        "content/glossary/birthday-bound.md",
+        "content/glossary/classic-mceliece.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/glossary/information-set-decoding.md",
+          "size_bytes": 2387,
+          "sha256": "7f0871abe7520a676f52bd9dd0ddcf25ff8afb9082ebcbe5bf8d0e8685810a2e"
+        },
+        "html": {
+          "path": "content/glossary/information-set-decoding.html",
+          "size_bytes": 11650,
+          "sha256": "af5024632d80e18b0867b920e332d7f1f8866fa26d8fc0085c5e95bedcf0377d"
+        }
+      }
+    },
+    {
+      "kind": "glossary",
       "title": "INT-CTXT — целостность шифртекста",
       "status": "published",
       "date": "2026-12-11",
@@ -2622,6 +3069,62 @@
           "path": "content/glossary/int-ctxt.html",
           "size_bytes": 10761,
           "sha256": "2b7673e581723c80685d7b27735e80d646d6fff5c3f5e7a6bddd628f90260d70"
+        }
+      }
+    },
+    {
+      "kind": "glossary",
+      "title": "Изогения — отображение эллиптических кривых с ядром",
+      "status": "published",
+      "date": "2026-12-22",
+      "summary": "Непостоянное рациональное отображение эллиптических кривых, сохраняющее сложение точек и задающее факторизацию по конечному ядру.",
+      "tags": [
+        "isogeny",
+        "elliptic-curves",
+        "post-quantum"
+      ],
+      "related": [
+        "content/topics/isogeny_based_post_quantum_cryptography.md",
+        "content/glossary/sidh-sike.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/glossary/isogeny.md",
+          "size_bytes": 2136,
+          "sha256": "675bb0042f8cded222afa107bb415fb1cca52f560065512b2001158c7bbe3f94"
+        },
+        "html": {
+          "path": "content/glossary/isogeny.html",
+          "size_bytes": 9354,
+          "sha256": "231878a1e317a536b318102fb86648b0d02a065117669e7d63935309b2446fee"
+        }
+      }
+    },
+    {
+      "kind": "glossary",
+      "title": "Метод Касиски — поиск периода по повторениям",
+      "status": "published",
+      "date": "2026-12-22",
+      "summary": "Криптоаналитический приём, который оценивает длину периодического ключа по расстояниям между повторяющимися фрагментами шифртекста.",
+      "tags": [
+        "classical-ciphers",
+        "cryptanalysis",
+        "Vigenere"
+      ],
+      "related": [
+        "content/topics/vigenere_cipher.md",
+        "content/glossary/polyalphabetic-substitution.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/glossary/kasiski-examination.md",
+          "size_bytes": 2066,
+          "sha256": "ccd993ee6e3c3cf709b80cb269ea2e793c811fbb235ba88842d86a5f148d99cc"
+        },
+        "html": {
+          "path": "content/glossary/kasiski-examination.html",
+          "size_bytes": 2336,
+          "sha256": "8e1bb72b2ceadafe7fc16de5051a5dcc4b18eba0fac04f528c0337844c756f36"
         }
       }
     },
@@ -2687,9 +3190,38 @@
     },
     {
       "kind": "glossary",
+      "title": "Линейный код — подпространство для кодирования и исправления ошибок",
+      "status": "published",
+      "date": "2026-12-22",
+      "summary": "Линейное подпространство векторов фиксированной длины, задаваемое порождающей или проверочной матрицей.",
+      "tags": [
+        "code-based",
+        "linear-codes",
+        "Hamming"
+      ],
+      "related": [
+        "content/topics/code_based_post_quantum_cryptography.md",
+        "content/glossary/syndrome-decoding.md",
+        "content/glossary/classic-mceliece.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/glossary/linear-code.md",
+          "size_bytes": 2134,
+          "sha256": "7829fcb94b81a3228b73b2941ab898b0ca1be65897221752f611fa7debb6672b"
+        },
+        "html": {
+          "path": "content/glossary/linear-code.html",
+          "size_bytes": 18493,
+          "sha256": "1a7244a8dc329ef9c93e61c5857f8c936a697a14cf2cc179ae376ed8febfc38c"
+        }
+      }
+    },
+    {
+      "kind": "glossary",
       "title": "LWE — обучение с ошибками",
       "status": "published",
-      "date": "2026-12-11",
+      "date": "2026-12-22",
       "summary": "Задача восстановления секрета или различения шумных линейных уравнений по модулю q.",
       "tags": [
         "LWE",
@@ -2699,20 +3231,54 @@
       ],
       "related": [
         "content/topics/lattice_based_cryptography.md",
+        "content/topics/fully_homomorphic_encryption.md",
         "content/glossary/module-lwe.md",
+        "content/glossary/ring-learning-with-errors.md",
         "content/glossary/ml-kem.md",
         "content/glossary/lattice.md"
       ],
       "artifacts": {
         "md": {
           "path": "content/glossary/lwe.md",
-          "size_bytes": 1868,
-          "sha256": "138f205b0a762490da954bca3a76eb64193140ddd74e5c88f0b64f952182386f"
+          "size_bytes": 1963,
+          "sha256": "ba74bfc74d07782bdc66b2044134803f93e9b004393558bd2dda27489e78ff24"
         },
         "html": {
           "path": "content/glossary/lwe.html",
           "size_bytes": 14560,
           "sha256": "c4df5775969a35f1b8b9c8cde1792d3fa69c90c15ad7b9d482a6a2c738096844"
+        }
+      }
+    },
+    {
+      "kind": "glossary",
+      "title": "Дерево Меркла — хеш-дерево с путём аутентификации",
+      "status": "published",
+      "date": "2026-12-22",
+      "summary": "Двоичное дерево хешей, позволяющее связать множество листьев с одним корнем и подтверждать отдельный лист логарифмическим числом узлов.",
+      "tags": [
+        "Merkle-tree",
+        "hash",
+        "authentication",
+        "hash-based"
+      ],
+      "related": [
+        "content/topics/hash_based_post_quantum_cryptography.md",
+        "content/glossary/hash-based-signature.md",
+        "content/glossary/wots-plus.md",
+        "content/glossary/collision-resistance.md",
+        "content/glossary/slh-dsa.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/glossary/merkle-tree.md",
+          "size_bytes": 2499,
+          "sha256": "ebf64ebc5719a4f1e98c107bf465300e44c6431905e38f47d4ae1644d2e1c086"
+        },
+        "html": {
+          "path": "content/glossary/merkle-tree.html",
+          "size_bytes": 5852,
+          "sha256": "efb4d93096dfeb408bbe4ff11b5ee39502247470223a5884e217c107471c6600"
         }
       }
     },
@@ -2744,6 +3310,35 @@
           "path": "content/glossary/message-authentication-code.html",
           "size_bytes": 6055,
           "sha256": "d4d30e734d0cd52665b3ee15b134f5b637641c8e62b6d40dadd805b50d9bb07a"
+        }
+      }
+    },
+    {
+      "kind": "glossary",
+      "title": "Мин-энтропия — неопределённость наиболее вероятного исхода",
+      "status": "published",
+      "date": "2026-12-22",
+      "summary": "Мера наихудшего случая, выражающая вероятность угадать значение источника с одной наилучшей попытки.",
+      "tags": [
+        "min-entropy",
+        "randomness",
+        "entropy-sources"
+      ],
+      "related": [
+        "content/topics/randomness_in_cryptography.md",
+        "content/glossary/entropy.md",
+        "content/glossary/entropy-conditioning.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/glossary/min-entropy.md",
+          "size_bytes": 2013,
+          "sha256": "7b29912a19d36fa67412343b9ec4cc7845cd98e774da91dfa85d3842b59fc8a6"
+        },
+        "html": {
+          "path": "content/glossary/min-entropy.html",
+          "size_bytes": 8341,
+          "sha256": "4b1d1f4b2f730a20722cb4ac833ee6af77e8094853f3c323fed5cb4e2697013b"
         }
       }
     },
@@ -2845,7 +3440,7 @@
       "kind": "glossary",
       "title": "MPC — многосторонние конфиденциальные вычисления",
       "status": "published",
-      "date": "2026-12-11",
+      "date": "2026-12-22",
       "summary": "Совместное вычисление функции несколькими сторонами без раскрытия их входов сверх разрешённого моделью результата.",
       "tags": [
         "MPC",
@@ -2855,15 +3450,19 @@
       ],
       "related": [
         "content/reviews/paper-analyses/2026-2403_MPC_from_FHE_without_ZKPoKs.md",
+        "content/topics/secure_multiparty_computation.md",
         "content/glossary/fully-homomorphic-encryption.md",
+        "content/glossary/secret-sharing.md",
+        "content/glossary/beaver-triples.md",
+        "content/glossary/garbled-circuit.md",
         "content/glossary/zero-knowledge.md",
         "content/glossary/ind-cpa.md"
       ],
       "artifacts": {
         "md": {
           "path": "content/glossary/multiparty-computation.md",
-          "size_bytes": 2484,
-          "sha256": "4ae13d1d42b2a1905f4a2f816c780e892e1ca4857e7abc3a99a590ec8a991930"
+          "size_bytes": 2642,
+          "sha256": "ce42a4f9031abe89ee9e85ef460041e692201b0e5d1b933083155732882688e6"
         },
         "html": {
           "path": "content/glossary/multiparty-computation.html",
@@ -2906,7 +3505,7 @@
       "kind": "glossary",
       "title": "Nonce — значение, которое нельзя повторять в заданной области",
       "status": "published",
-      "date": "2026-12-11",
+      "date": "2026-12-22",
       "summary": "Параметр шифрования или подписи, повторное использование которого может нарушить конфиденциальность или раскрыть секретный ключ.",
       "tags": [
         "nonce",
@@ -2916,15 +3515,17 @@
       ],
       "related": [
         "content/topics/authenticated_encryption_modes.md",
+        "content/topics/randomness_in_cryptography.md",
         "content/reviews/schnorr_vs_elgamal.md",
         "content/glossary/aead.md",
-        "content/glossary/schnorr-signature.md"
+        "content/glossary/schnorr-signature.md",
+        "content/glossary/csprng.md"
       ],
       "artifacts": {
         "md": {
           "path": "content/glossary/nonce.md",
-          "size_bytes": 2599,
-          "sha256": "4ad51423f0ec612d7eebf3df05fba920fc323509db6d11a0b2c3320bc749fbed"
+          "size_bytes": 2673,
+          "sha256": "22c20f8fbecb6b26be3d5d9454eb4f3b112a69094de5538746271d536fcb435d"
         },
         "html": {
           "path": "content/glossary/nonce.html",
@@ -2965,9 +3566,279 @@
     },
     {
       "kind": "glossary",
+      "title": "One-more unforgeability — стойкость к получению лишней подписи",
+      "status": "published",
+      "date": "2026-12-22",
+      "summary": "Требование, что после разрешённого числа ответов подписанта клиент не сможет предъявить на одну подпись разных сообщений больше.",
+      "tags": [
+        "blind-signatures",
+        "unforgeability",
+        "security-models"
+      ],
+      "related": [
+        "content/topics/blind_signatures.md",
+        "content/glossary/blind-signature.md",
+        "content/glossary/euf-cma.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/glossary/one-more-unforgeability.md",
+          "size_bytes": 2246,
+          "sha256": "5f13e04995298164e9a8bb3a43be31b641cf1bde3a1401a62550496cc30e9529"
+        },
+        "html": {
+          "path": "content/glossary/one-more-unforgeability.html",
+          "size_bytes": 8038,
+          "sha256": "cfd5d59479206abbb4c9ca0872dce01949992ef1f9eb3c47f23f996ad0f9c852"
+        }
+      }
+    },
+    {
+      "kind": "glossary",
+      "title": "Одноразовый блокнот — равномерный ключ на одно сообщение",
+      "status": "published",
+      "date": "2026-12-22",
+      "summary": "Шифр, в котором сообщение складывается с независимой равномерной ключевой последовательностью той же длины, используемой только один раз.",
+      "tags": [
+        "Shannon",
+        "perfect-secrecy",
+        "XOR"
+      ],
+      "related": [
+        "content/topics/shannon_secrecy_systems.md",
+        "content/topics/vigenere_cipher.md",
+        "content/glossary/perfect-secrecy.md",
+        "content/glossary/entropy.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/glossary/one-time-pad.md",
+          "size_bytes": 1867,
+          "sha256": "8aebfdb35d239a68ff213a7df2d6e0df75b5e2cf91b6a65a93826f25d42b44de"
+        },
+        "html": {
+          "path": "content/glossary/one-time-pad.html",
+          "size_bytes": 12461,
+          "sha256": "9fdafdd8fe2032901c99fb819dd99f25383d7f934a91c89c8dae8eb217de8ed1"
+        }
+      }
+    },
+    {
+      "kind": "glossary",
+      "title": "Совершенная секретность — независимость сообщения и шифртекста",
+      "status": "published",
+      "date": "2026-12-22",
+      "summary": "Информационно-теоретическое свойство: наблюдение шифртекста не меняет распределение вероятностей сообщений.",
+      "tags": [
+        "Shannon",
+        "information-theory",
+        "secrecy"
+      ],
+      "related": [
+        "content/topics/shannon_secrecy_systems.md",
+        "content/glossary/one-time-pad.md",
+        "content/glossary/entropy.md",
+        "content/glossary/ind-cpa.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/glossary/perfect-secrecy.md",
+          "size_bytes": 2139,
+          "sha256": "cfb7c802bc798c60a5190bdfd4f4ce171a3aaf3bc5afdb0453c9ada13689cd8a"
+        },
+        "html": {
+          "path": "content/glossary/perfect-secrecy.html",
+          "size_bytes": 7737,
+          "sha256": "4475b8c8fa62b800ba7ff089a61fff4b8d795f880e08a6f578532075931cafee"
+        }
+      }
+    },
+    {
+      "kind": "glossary",
+      "title": "Многоалфавитная замена — выбор подстановки по позиции и ключу",
+      "status": "published",
+      "date": "2026-12-22",
+      "summary": "Шифр замены, в котором один и тот же символ открытого текста может преобразовываться по-разному в зависимости от ключа и позиции.",
+      "tags": [
+        "classical-ciphers",
+        "substitution",
+        "Vigenere"
+      ],
+      "related": [
+        "content/topics/vigenere_cipher.md",
+        "content/topics/enigma.md",
+        "content/glossary/autokey.md",
+        "content/glossary/kasiski-examination.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/glossary/polyalphabetic-substitution.md",
+          "size_bytes": 2167,
+          "sha256": "585a4c504e315a129f0a0b345ada2421caee5073f650e99293a7afb06fdbf0ef"
+        },
+        "html": {
+          "path": "content/glossary/polyalphabetic-substitution.html",
+          "size_bytes": 6590,
+          "sha256": "b3fea630f0917b5c25c03ae152b71ebca52bbfec542324f3b4cd35e1537ef60a"
+        }
+      }
+    },
+    {
+      "kind": "glossary",
+      "title": "Доказательство знания — возможность извлечения свидетеля",
+      "status": "published",
+      "date": "2026-12-22",
+      "summary": "Свойство протокола, при котором успешный доказывающий должен обладать свидетельством в смысле формального экстрактора знания.",
+      "tags": [
+        "zero-knowledge",
+        "proof-of-knowledge",
+        "knowledge-extractor"
+      ],
+      "related": [
+        "content/topics/zero_knowledge_proofs.md",
+        "content/glossary/sigma-protocol.md",
+        "content/glossary/soundness.md",
+        "content/glossary/zero-knowledge.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/glossary/proof-of-knowledge.md",
+          "size_bytes": 2475,
+          "sha256": "a2bda4de0b6b7d208de34c77969cac93fa218c225ec3c886fb9bad79f184196c"
+        },
+        "html": {
+          "path": "content/glossary/proof-of-knowledge.html",
+          "size_bytes": 5558,
+          "sha256": "9b98b7f302ae2cb0dfffceff2aca25b7dbf900f1a7ff87740cf9205d76708e4f"
+        }
+      }
+    },
+    {
+      "kind": "glossary",
+      "title": "Выборка с отбрасыванием — равномерный результат без модульного смещения",
+      "status": "published",
+      "date": "2026-12-22",
+      "summary": "Метод получения равномерных значений в заданном диапазоне за счёт отбрасывания части исходных равномерных чисел.",
+      "tags": [
+        "randomness",
+        "sampling",
+        "modulo-bias"
+      ],
+      "related": [
+        "content/topics/randomness_in_cryptography.md",
+        "content/glossary/csprng.md",
+        "content/glossary/nonce.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/glossary/rejection-sampling.md",
+          "size_bytes": 2183,
+          "sha256": "0ed5518b164cea4885a1ba8aed7ea7fe48e48f902db7264f2ccdcdd56fd99c03"
+        },
+        "html": {
+          "path": "content/glossary/rejection-sampling.html",
+          "size_bytes": 14219,
+          "sha256": "0c7067218bd15da2f51cbfc9eb9d8271bae269134e23c3f9df15cbd97953f216"
+        }
+      }
+    },
+    {
+      "kind": "glossary",
+      "title": "Повторный посев — обновление состояния генератора свежей энтропией",
+      "status": "published",
+      "date": "2026-12-22",
+      "summary": "Операция включения нового материала в состояние DRBG для ограничения последствий компрометации и продления срока использования.",
+      "tags": [
+        "reseed",
+        "DRBG",
+        "entropy",
+        "prediction-resistance"
+      ],
+      "related": [
+        "content/topics/randomness_in_cryptography.md",
+        "content/glossary/drbg.md",
+        "content/glossary/csprng.md",
+        "content/glossary/min-entropy.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/glossary/reseeding.md",
+          "size_bytes": 2461,
+          "sha256": "d34c4b622c26a627d5ff308ba2c071f5a2aff8aec5c5a6da07491322ed4c9c9c"
+        },
+        "html": {
+          "path": "content/glossary/reseeding.html",
+          "size_bytes": 1880,
+          "sha256": "dc2ccb6f8712423325513ee94967b01e7ae05a58d6cbde65965b469978fde699"
+        }
+      }
+    },
+    {
+      "kind": "glossary",
+      "title": "RLWE — задача обучения с ошибками в кольце",
+      "status": "published",
+      "date": "2026-12-22",
+      "summary": "Структурированный вариант LWE, где скалярные произведения заменены операциями в кольце многочленов.",
+      "tags": [
+        "RLWE",
+        "lattices",
+        "FHE",
+        "post-quantum"
+      ],
+      "related": [
+        "content/topics/fully_homomorphic_encryption.md",
+        "content/topics/lattice_based_cryptography.md",
+        "content/glossary/lwe.md",
+        "content/glossary/module-lwe.md",
+        "content/glossary/fully-homomorphic-encryption.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/glossary/ring-learning-with-errors.md",
+          "size_bytes": 2309,
+          "sha256": "d4ae01d42936308df7d497c94a5d5e4eed324c972bcc9d96c1d059a707675840"
+        },
+        "html": {
+          "path": "content/glossary/ring-learning-with-errors.html",
+          "size_bytes": 9420,
+          "sha256": "98fb6859df5a0812a6612a1461165e7e0333bf900aab557030adf103ace6628b"
+        }
+      }
+    },
+    {
+      "kind": "glossary",
+      "title": "Роторная шифровальная машина — меняющиеся механические подстановки",
+      "status": "published",
+      "date": "2026-12-22",
+      "summary": "Электромеханический шифр, в котором вращение роторов изменяет электрическую подстановку после обработки символов.",
+      "tags": [
+        "history",
+        "Enigma",
+        "rotors",
+        "substitution"
+      ],
+      "related": [
+        "content/topics/enigma.md",
+        "content/glossary/polyalphabetic-substitution.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/glossary/rotor-cipher-machine.md",
+          "size_bytes": 2377,
+          "sha256": "e29d79effc1c068c38539f46234abdbf6d56f32b7f541b5b0732956089728814"
+        },
+        "html": {
+          "path": "content/glossary/rotor-cipher-machine.html",
+          "size_bytes": 9036,
+          "sha256": "0ef33ddee03de76e993f1860d36497f0e5957178071b5f28bf3ef224e5ab457f"
+        }
+      }
+    },
+    {
+      "kind": "glossary",
       "title": "S-box — векторная булева функция подстановки",
       "status": "published",
-      "date": "2026-12-11",
+      "date": "2026-12-22",
       "summary": "Нелинейное отображение блока входных битов в блок выходных битов, используемое в итеративных шифрах.",
       "tags": [
         "S-box",
@@ -2976,15 +3847,18 @@
       ],
       "related": [
         "content/topics/boolean_functions_in_cryptography.md",
+        "content/topics/sp_network_block_ciphers.md",
         "content/reviews/paper-analyses/2026-1672_AFS_ARX_Large_State_S-boxes.md",
         "content/glossary/apn.md",
-        "content/glossary/nonlinearity.md"
+        "content/glossary/nonlinearity.md",
+        "content/glossary/sp-network.md",
+        "content/glossary/confusion-diffusion.md"
       ],
       "artifacts": {
         "md": {
           "path": "content/glossary/s-box.md",
-          "size_bytes": 2168,
-          "sha256": "628ae8d5a3587d17bd995ba197cdcb2cbcd5b0c3d6b59ab9a490dc23f6b8430d"
+          "size_bytes": 2285,
+          "sha256": "49c693fb5757814f6091c0f50920434ed7b5aaf2e7a81f2c6e01a9bab239aa3b"
         },
         "html": {
           "path": "content/glossary/s-box.html",
@@ -3056,6 +3930,129 @@
     },
     {
       "kind": "glossary",
+      "title": "Разделение секрета — доли с заданной структурой доступа",
+      "status": "published",
+      "date": "2026-12-22",
+      "summary": "Распределение секрета на доли так, чтобы только разрешённые коалиции могли восстановить его или выполнить разрешённую операцию.",
+      "tags": [
+        "MPC",
+        "secret-sharing",
+        "threshold"
+      ],
+      "related": [
+        "content/topics/secure_multiparty_computation.md",
+        "content/glossary/multiparty-computation.md",
+        "content/glossary/shamir-secret-sharing.md",
+        "content/glossary/beaver-triples.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/glossary/secret-sharing.md",
+          "size_bytes": 2494,
+          "sha256": "cbb1354136a3bd793d1e7ae3bf88d1f60ec17c34a7e0e7d5835fcb2e32f1a8c1"
+        },
+        "html": {
+          "path": "content/glossary/secret-sharing.html",
+          "size_bytes": 7563,
+          "sha256": "5b0ac86a4f2f90bc511bfa65a405689048b79fe43ee0cc6d26736a13ff3db342"
+        }
+      }
+    },
+    {
+      "kind": "glossary",
+      "title": "Схема Шамира — пороговое разделение на многочлене",
+      "status": "published",
+      "date": "2026-12-22",
+      "summary": "Пороговая схема, в которой секретом служит значение случайного многочлена в нуле, а долями — его значения в разных точках.",
+      "tags": [
+        "secret-sharing",
+        "Shamir",
+        "interpolation",
+        "MPC"
+      ],
+      "related": [
+        "content/topics/secure_multiparty_computation.md",
+        "content/glossary/secret-sharing.md",
+        "content/glossary/multiparty-computation.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/glossary/shamir-secret-sharing.md",
+          "size_bytes": 2189,
+          "sha256": "87d3903503a6c2a32761485c007fccb10d84cbaf06ee379e94e3f6859c16a4f3"
+        },
+        "html": {
+          "path": "content/glossary/shamir-secret-sharing.html",
+          "size_bytes": 10418,
+          "sha256": "5fe1c4f3ea96a8bb5a739080f74375d609358b6f0cedda6321e76952e9d47cb4"
+        }
+      }
+    },
+    {
+      "kind": "glossary",
+      "title": "SIDH и SIKE — взломанные протоколы на изогениях",
+      "status": "published",
+      "date": "2026-12-22",
+      "summary": "Бывший обмен ключом и KEM на суперсингулярных изогениях, ставшие непригодными после атак восстановления секрета 2022 года.",
+      "tags": [
+        "SIDH",
+        "SIKE",
+        "isogeny",
+        "broken",
+        "KEM"
+      ],
+      "related": [
+        "content/topics/isogeny_based_post_quantum_cryptography.md",
+        "content/glossary/isogeny.md",
+        "content/glossary/kem.md",
+        "content/glossary/ind-cca.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/glossary/sidh-sike.md",
+          "size_bytes": 2840,
+          "sha256": "f7f409116f7a12c2a0174a9b5dfac7b09bde0381bad593aaa1dac69071f4cc54"
+        },
+        "html": {
+          "path": "content/glossary/sidh-sike.html",
+          "size_bytes": 2840,
+          "sha256": "33c2913190127adbad791e9b3650ac719c9a1a3c655fe2e1b3bb9b7d138f1a64"
+        }
+      }
+    },
+    {
+      "kind": "glossary",
+      "title": "Σ-протокол — обязательство, вызов и ответ",
+      "status": "published",
+      "date": "2026-12-22",
+      "summary": "Трёхсообщный протокол доказательства знания с полнотой, специальной обоснованностью и нулевым разглашением для честного проверяющего.",
+      "tags": [
+        "zero-knowledge",
+        "sigma-protocol",
+        "Schnorr"
+      ],
+      "related": [
+        "content/topics/zero_knowledge_proofs.md",
+        "content/topics/zero-knowledge-basics.md",
+        "content/glossary/proof-of-knowledge.md",
+        "content/glossary/fiat-shamir.md",
+        "content/glossary/schnorr-signature.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/glossary/sigma-protocol.md",
+          "size_bytes": 2339,
+          "sha256": "7696e8bae54eccdcc4bd6bc02329cb49066d5526524eab3897be5cbbd98234fa"
+        },
+        "html": {
+          "path": "content/glossary/sigma-protocol.html",
+          "size_bytes": 8718,
+          "sha256": "dc7412a27792c5a2f5b4ad4d902472100871be9b923d2a8bf03117188f9a94b4"
+        }
+      }
+    },
+    {
+      "kind": "glossary",
       "title": "SIS — поиск короткого целочисленного решения",
       "status": "published",
       "date": "2026-12-11",
@@ -3087,9 +4084,41 @@
     },
     {
       "kind": "glossary",
+      "title": "SLH-DSA — хеш-подпись без сохранения состояния",
+      "status": "published",
+      "date": "2026-12-22",
+      "summary": "Стандартизованная NIST хеш-подпись на основе SPHINCS+, использующая FORS, WOTS+ и гипердерево без счётчика одноразовых ключей.",
+      "tags": [
+        "SLH-DSA",
+        "SPHINCS+",
+        "FIPS-205",
+        "hash-based"
+      ],
+      "related": [
+        "content/topics/hash_based_post_quantum_cryptography.md",
+        "content/glossary/hash-based-signature.md",
+        "content/glossary/wots-plus.md",
+        "content/glossary/merkle-tree.md",
+        "content/glossary/euf-cma.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/glossary/slh-dsa.md",
+          "size_bytes": 2282,
+          "sha256": "2e3b78c26550a1295ff13ee925751f857df9737f2a521718ca54c545bddc4bc6"
+        },
+        "html": {
+          "path": "content/glossary/slh-dsa.html",
+          "size_bytes": 2185,
+          "sha256": "75a57ee2f9eb7591fbe83c63ee0eedf3a14620813b6913cd7a1927d18cfd66a3"
+        }
+      }
+    },
+    {
+      "kind": "glossary",
       "title": "Soundness — стойкость к ложному доказательству",
       "status": "published",
-      "date": "2026-12-11",
+      "date": "2026-12-22",
       "summary": "Вероятность того, что проверяющий примет недопустимое утверждение, и почему ошибки раундов нельзя рассматривать изолированно.",
       "tags": [
         "proofs",
@@ -3097,20 +4126,83 @@
       ],
       "related": [
         "content/topics/zero-knowledge-basics.md",
+        "content/topics/zero_knowledge_proofs.md",
         "content/eprint/2026/2026-12-09.json",
         "content/glossary/completeness.md",
-        "content/glossary/fiat-shamir.md"
+        "content/glossary/fiat-shamir.md",
+        "content/glossary/proof-of-knowledge.md"
       ],
       "artifacts": {
         "md": {
           "path": "content/glossary/soundness.md",
-          "size_bytes": 2272,
-          "sha256": "bfa75a52d81cd222c5238bc745804749fdf64831ac700183b4591a0acee9a295"
+          "size_bytes": 2353,
+          "sha256": "bd918343edd3ea0beb53c0ddee60736a611c6673c340206eb14ecbe071481a76"
         },
         "html": {
           "path": "content/glossary/soundness.html",
           "size_bytes": 1780,
           "sha256": "7c99903777903c81fb04c7723e706831db7fe7c62a03a97201a50f6b5ff54d2e"
+        }
+      }
+    },
+    {
+      "kind": "glossary",
+      "title": "SP-сеть — чередование подстановок и перестановок",
+      "status": "published",
+      "date": "2026-12-22",
+      "summary": "Конструкция блочного шифра, в которой весь блок проходит через обратимые нелинейные и линейные слои.",
+      "tags": [
+        "block-ciphers",
+        "SPN",
+        "AES",
+        "Kuznyechik"
+      ],
+      "related": [
+        "content/topics/sp_network_block_ciphers.md",
+        "content/topics/feistel_network_block_ciphers.md",
+        "content/glossary/s-box.md",
+        "content/glossary/feistel-network.md",
+        "content/glossary/confusion-diffusion.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/glossary/sp-network.md",
+          "size_bytes": 2092,
+          "sha256": "d3cda20854d33d722c49d6fcc61df83d6b8298ae01fc0d7f10bec557dcada953"
+        },
+        "html": {
+          "path": "content/glossary/sp-network.html",
+          "size_bytes": 9384,
+          "sha256": "5e4c660bb82e7b96f47f374b35817df046059f8432a3f1727601b22f9fac3b26"
+        }
+      }
+    },
+    {
+      "kind": "glossary",
+      "title": "Straddling checkerboard — разнозначная шифровальная таблица",
+      "status": "published",
+      "date": "2026-12-22",
+      "summary": "Таблица, кодирующая частые знаки одной цифрой, а остальные — двумя, с однозначным чтением без разделителей.",
+      "tags": [
+        "history",
+        "VIC",
+        "prefix-code",
+        "substitution"
+      ],
+      "related": [
+        "content/topics/vic_cipher.md",
+        "content/glossary/confusion-diffusion.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/glossary/straddling-checkerboard.md",
+          "size_bytes": 2061,
+          "sha256": "c4e25b3ef74865d0e7ed6c1cb31a5aa7318aed7f83620f2ac042e79ad9754800"
+        },
+        "html": {
+          "path": "content/glossary/straddling-checkerboard.html",
+          "size_bytes": 1614,
+          "sha256": "38f41702b7d86685d26f73c50556905fc5a63e0808ed5e0ee994e536774782fd"
         }
       }
     },
@@ -3177,6 +4269,37 @@
     },
     {
       "kind": "glossary",
+      "title": "Syndrome Decoding — поиск ошибки малого веса по синдрому",
+      "status": "published",
+      "date": "2026-12-22",
+      "summary": "Вычислительная задача найти вектор заданного малого веса, соответствующий известному синдрому.",
+      "tags": [
+        "code-based",
+        "SD",
+        "NP-complete",
+        "decoding"
+      ],
+      "related": [
+        "content/topics/code_based_post_quantum_cryptography.md",
+        "content/glossary/linear-code.md",
+        "content/glossary/information-set-decoding.md",
+        "content/glossary/classic-mceliece.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/glossary/syndrome-decoding.md",
+          "size_bytes": 2240,
+          "sha256": "739c9ac45d1524acd424a0e91183e0c331353d6e015c5b9fa77f3969ab010352"
+        },
+        "html": {
+          "path": "content/glossary/syndrome-decoding.html",
+          "size_bytes": 5816,
+          "sha256": "c7c702bdb409a4cb9930baafc90abe62e6c7c6e90ddaf3d5dd4420606a007fb8"
+        }
+      }
+    },
+    {
+      "kind": "glossary",
       "title": "TESLA — аутентификация с отложенным раскрытием ключа",
       "status": "published",
       "date": "2026-12-11",
@@ -3202,6 +4325,35 @@
           "path": "content/glossary/tesla.html",
           "size_bytes": 2049,
           "sha256": "fc5c20892659f8e4d46edc8582eace4ae6f739cac682e2c999ec3d3f217df058"
+        }
+      }
+    },
+    {
+      "kind": "glossary",
+      "title": "Расстояние единственности — оценка длины однозначного чтения",
+      "status": "published",
+      "date": "2026-12-22",
+      "summary": "Характеристика модели шифра и языка: длина перехвата, при которой среднее число ложных ключей приближается к одному.",
+      "tags": [
+        "Shannon",
+        "information-theory",
+        "cryptanalysis"
+      ],
+      "related": [
+        "content/topics/shannon_secrecy_systems.md",
+        "content/glossary/entropy.md",
+        "content/glossary/perfect-secrecy.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/glossary/unicity-distance.md",
+          "size_bytes": 2054,
+          "sha256": "d5a6d6dc52f848ad9911a6409978014f5cbea837af6c102e2755548e3261e1d5"
+        },
+        "html": {
+          "path": "content/glossary/unicity-distance.html",
+          "size_bytes": 8688,
+          "sha256": "6d724d067713a4cf57baf561a48a58da60c625a47164806ff5255c1fd951e743"
         }
       }
     },
@@ -3236,9 +4388,40 @@
     },
     {
       "kind": "glossary",
+      "title": "WOTS+ — одноразовая подпись на цепочках Винтерница",
+      "status": "published",
+      "date": "2026-12-22",
+      "summary": "Одноразовая схема подписи, раскрывающая промежуточные значения хеш-цепочек в соответствии с цифрами сообщения и контрольной суммы.",
+      "tags": [
+        "hash-based",
+        "WOTS+",
+        "Winternitz",
+        "one-time-signature"
+      ],
+      "related": [
+        "content/topics/hash_based_post_quantum_cryptography.md",
+        "content/glossary/hash-based-signature.md",
+        "content/glossary/merkle-tree.md",
+        "content/glossary/slh-dsa.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/glossary/wots-plus.md",
+          "size_bytes": 2214,
+          "sha256": "efaee2e372b78ac23dca91ea2c35012fdea47baf281e90540dbedd5f42c55524"
+        },
+        "html": {
+          "path": "content/glossary/wots-plus.html",
+          "size_bytes": 13132,
+          "sha256": "d40fe655ab3e41730853d3084c940ec31bf33a27a837cf6d78ed12ac5a213a99"
+        }
+      }
+    },
+    {
+      "kind": "glossary",
       "title": "Zero-knowledge — нулевое разглашение",
       "status": "published",
-      "date": "2026-12-11",
+      "date": "2026-12-22",
       "summary": "Свойство доказательства, при котором проверяющий не получает знаний сверх установленного факта истинности утверждения.",
       "tags": [
         "zero-knowledge",
@@ -3247,16 +4430,19 @@
       ],
       "related": [
         "content/topics/zero-knowledge-basics.md",
+        "content/topics/zero_knowledge_proofs.md",
         "content/eprint/2026/2026-12-09.json",
         "content/glossary/completeness.md",
         "content/glossary/soundness.md",
-        "content/glossary/fiat-shamir.md"
+        "content/glossary/fiat-shamir.md",
+        "content/glossary/sigma-protocol.md",
+        "content/glossary/proof-of-knowledge.md"
       ],
       "artifacts": {
         "md": {
           "path": "content/glossary/zero-knowledge.md",
-          "size_bytes": 2688,
-          "sha256": "43d2bb7026c0bf462311a423a31a06581f74804ff00e73bafd15dd2707e1d597"
+          "size_bytes": 2805,
+          "sha256": "f5afb1c2433e34bab00cab5cf271776fc198be54751dcca2eafa790afb72f062"
         },
         "html": {
           "path": "content/glossary/zero-knowledge.html",

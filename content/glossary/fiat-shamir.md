@@ -1,10 +1,10 @@
 ---
 title: "Fiat–Shamir — преобразование интерактивного доказательства в неинтерактивное"
 status: published
-updated: 2026-12-11
+updated: 2026-12-22
 tags: [Fiat-Shamir, random-oracle, Sigma-protocol, signatures]
 summary: "Замена случайного вызова проверяющего значением хеш-функции от транскрипта протокола."
-related: [content/topics/zero-knowledge-basics.md, content/reviews/schnorr_vs_elgamal.md, content/glossary/schnorr-signature.md, content/glossary/soundness.md]
+related: [content/topics/zero-knowledge-basics.md, content/topics/zero_knowledge_proofs.md, content/reviews/schnorr_vs_elgamal.md, content/glossary/schnorr-signature.md, content/glossary/soundness.md, content/glossary/sigma-protocol.md]
 ---
 
 # Fiat–Shamir

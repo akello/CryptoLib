@@ -1,10 +1,10 @@
 ---
 title: "Collision resistance — стойкость к коллизиям"
 status: published
-updated: 2026-12-11
+updated: 2026-12-22
 tags: [hash, collisions, birthday-bound]
 summary: "Вычислительная невозможность найти два разных сообщения с одинаковым значением хеш-функции."
-related: [content/topics/birthday_paradox_cryptography.md, content/glossary/birthday-bound.md, content/glossary/sis.md]
+related: [content/topics/birthday_paradox_cryptography.md, content/topics/hash_based_post_quantum_cryptography.md, content/glossary/birthday-bound.md, content/glossary/sis.md, content/glossary/hash-based-signature.md, content/glossary/merkle-tree.md]
 ---
 
 # Стойкость к коллизиям

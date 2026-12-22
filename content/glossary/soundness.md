@@ -1,10 +1,10 @@
 ---
 title: "Soundness — стойкость к ложному доказательству"
 status: published
-updated: 2026-12-11
+updated: 2026-12-22
 tags: [proofs, security-definitions]
 summary: "Вероятность того, что проверяющий примет недопустимое утверждение, и почему ошибки раундов нельзя рассматривать изолированно."
-related: [content/topics/zero-knowledge-basics.md, content/eprint/2026/2026-12-09.json, content/glossary/completeness.md, content/glossary/fiat-shamir.md]
+related: [content/topics/zero-knowledge-basics.md, content/topics/zero_knowledge_proofs.md, content/eprint/2026/2026-12-09.json, content/glossary/completeness.md, content/glossary/fiat-shamir.md, content/glossary/proof-of-knowledge.md]
 ---
 
 # Soundness

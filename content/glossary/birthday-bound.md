@@ -1,10 +1,10 @@
 ---
 title: "Birthday bound — граница дней рождений"
 status: published
-updated: 2026-12-11
+updated: 2026-12-22
 tags: [birthday-bound, hash, collisions, probability]
 summary: "Появление совпадений после порядка квадратного корня от размера пространства случайных значений."
-related: [content/topics/birthday_paradox_cryptography.md, content/glossary/collision-resistance.md]
+related: [content/topics/birthday_paradox_cryptography.md, content/topics/code_based_post_quantum_cryptography.md, content/topics/feistel_network_block_ciphers.md, content/glossary/collision-resistance.md, content/glossary/information-set-decoding.md]
 ---
 
 # Граница дней рождений

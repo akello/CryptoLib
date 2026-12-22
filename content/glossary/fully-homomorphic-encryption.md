@@ -1,10 +1,10 @@
 ---
 title: "FHE — полностью гомоморфное шифрование"
 status: published
-updated: 2026-12-11
+updated: 2026-12-22
 tags: [FHE, homomorphic-encryption, MPC, lattices]
 summary: "Шифрование, позволяющее вычислять функции над шифртекстами и получать зашифрованный результат без раскрытия входов."
-related: [content/reviews/paper-analyses/2026-2403_MPC_from_FHE_without_ZKPoKs.md, content/topics/lattice_based_cryptography.md, content/glossary/multiparty-computation.md, content/glossary/lwe.md]
+related: [content/reviews/paper-analyses/2026-2403_MPC_from_FHE_without_ZKPoKs.md, content/topics/lattice_based_cryptography.md, content/topics/fully_homomorphic_encryption.md, content/glossary/multiparty-computation.md, content/glossary/lwe.md, content/glossary/bootstrapping.md, content/glossary/ring-learning-with-errors.md]
 ---
 
 # FHE

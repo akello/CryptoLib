@@ -1,10 +1,10 @@
 ---
 title: "LWE — обучение с ошибками"
 status: published
-updated: 2026-12-11
+updated: 2026-12-22
 tags: [LWE, lattices, post-quantum, encryption]
 summary: "Задача восстановления секрета или различения шумных линейных уравнений по модулю q."
-related: [content/topics/lattice_based_cryptography.md, content/glossary/module-lwe.md, content/glossary/ml-kem.md, content/glossary/lattice.md]
+related: [content/topics/lattice_based_cryptography.md, content/topics/fully_homomorphic_encryption.md, content/glossary/module-lwe.md, content/glossary/ring-learning-with-errors.md, content/glossary/ml-kem.md, content/glossary/lattice.md]
 ---
 
 # LWE
