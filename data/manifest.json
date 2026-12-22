@@ -1,14 +1,67 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-16T10:58:43Z",
-  "content_version": "870ff93a5a4a7c7b606ad35808475d06329d6106e139148b013c06d23733dbba",
+  "generated_at": "2026-12-22T09:48:36Z",
+  "content_version": "29fbbdbce09278e8afb88aa2c009b04a56dbce9443861c94598ff19652df4aa4",
   "counts": {
-    "reviews": 31,
-    "papers": 12,
+    "reviews": 32,
+    "papers": 20,
     "topics": 13,
     "glossary": 38
   },
   "reviews": [
+    {
+      "kind": "eprint-review",
+      "title": "Механизмы доверия: от Tamarin до ML-DSA",
+      "status": "published",
+      "date": "2026-12-22",
+      "period": {
+        "start": "2026-12-15T00:00:00Z",
+        "end": "2026-12-21T15:27:07Z"
+      },
+      "tags": [
+        "eprint",
+        "formal-verification",
+        "zero-knowledge",
+        "fhe",
+        "cryptanalysis",
+        "lattice",
+        "ml-dsa",
+        "ake",
+        "acvp"
+      ],
+      "paper_ids": [
+        "2026/3385",
+        "2026/3388",
+        "2026/3390",
+        "2026/3392",
+        "2026/3394",
+        "2026/3399",
+        "2026/3400",
+        "2026/3402"
+      ],
+      "artifacts": {
+        "json": {
+          "path": "content/eprint/2026/2026-12-22.json",
+          "size_bytes": 29552,
+          "sha256": "dd1e87301b46b2d5cbb420f04f10f50f660698fbd2aef23405e77cb687783b40"
+        },
+        "md": {
+          "path": "content/eprint/2026/2026-12-22.md",
+          "size_bytes": 24683,
+          "sha256": "47b95ac04b8f8cdb89f4dd95e4ddd7f784f2e17aab58d0bcf1f02a0845ba14f5"
+        },
+        "html": {
+          "path": "content/eprint/2026/2026-12-22.html",
+          "size_bytes": 23066,
+          "sha256": "6f3abf8f1c2a428914c7a3282b268ec770f0c1f6acc2ee2ca3343eb483ae7eac"
+        },
+        "pdf": {
+          "path": "content/eprint/2026/2026-12-22.pdf",
+          "size_bytes": 44877,
+          "sha256": "609e117fd87fc8e60b45951c5c84da3751c722cf43796ccd13dff2791be3ab5c"
+        }
+      }
+    },
     {
       "kind": "eprint-review",
       "title": "Сбои, доказательства и границы стойкости",

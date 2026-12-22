@@ -51,8 +51,12 @@ const assertRichDocument = async () => {
 
 try {
   await page.goto(baseURL, { waitUntil: 'networkidle' })
-  await page.getByRole('heading', { name: 'Сбои, доказательства и границы стойкости', exact: true }).waitFor()
+  await page.getByRole('heading', { name: 'Механизмы доверия: от Tamarin до ML-DSA', exact: true }).waitFor()
   check('Новый обзор загружается из JSON')
+  assert.equal(await page.locator('.paper').count(), 8)
+  const newPaperPdfLinks = await page.locator('.paper-links a[href$=".pdf"]').evaluateAll((links) => links.map((link) => link.getAttribute('href')))
+  assert.deepEqual(newPaperPdfLinks, ['3385', '3388', '3390', '3392', '3394', '3399', '3400', '3402'].map((id) => `https://eprint.iacr.org/2026/${id}.pdf`))
+  check('Все восемь полнотекстовых разборов содержат точные ссылки на PDF')
   await assertNoOverflow('Desktop overflow')
   await page.screenshot({ path: `${qaDir}desktop.png` })
   check('Desktop: нет горизонтального переполнения')
@@ -143,6 +147,7 @@ try {
     'crypto_review_10days_2026-07-07.md',
     '2026-12-09.json',
     '2026-12-15.json',
+    '2026-12-22.json',
   ]) {
     assert.ok(cached.urls.some((url) => url.includes(path)), `Not cached: ${path}`)
   }
@@ -159,7 +164,7 @@ try {
   await cdp.send('Network.clearBrowserCache')
   await context.setOffline(true)
   await page.reload({ waitUntil: 'domcontentloaded' })
-  await page.getByRole('heading', { name: 'Сбои, доказательства и границы стойкости', exact: true }).waitFor()
+  await page.getByRole('heading', { name: 'Механизмы доверия: от Tamarin до ML-DSA', exact: true }).waitFor()
   await openSection('topics')
   await page.getByRole('button', { name: /Формальные модели стойкости/ }).click()
   await assertRichDocument()
@@ -179,8 +184,8 @@ try {
   await page.screenshot({ path: `${qaDir}mobile-catalog.png` })
   check('375 px: каталог читается без горизонтального скролла')
 
-  await page.getByRole('button', { name: /Сбои, доказательства и границы стойкости/ }).first().click()
-  await page.getByRole('heading', { name: /Verifiable CryptoNets\. Как проверить/ }).waitFor()
+  await page.getByRole('button', { name: /Механизмы доверия: от Tamarin до ML-DSA/ }).first().click()
+  await page.getByRole('heading', { name: /Tamarin в Lean\. Когда вердикт/ }).waitFor()
   await page.screenshot({ path: `${qaDir}mobile-reader.png` })
   await assertNoOverflow('Mobile reader overflow')
   await page.getByRole('button', { name: 'К каталогу' }).click()
