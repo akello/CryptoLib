@@ -109,6 +109,27 @@ try {
   await page.getByRole('button', { name: /Zero-knowledge: с чего начать/ }).click()
   await page.getByRole('heading', { name: 'Zero-knowledge: с чего начать', exact: true }).waitFor()
   check('Ручной Markdown-конспект открывается')
+
+  const newTopicTitles = [
+    'Слепая электронная подпись',
+    'Блочные шифры на основе сети Фейстеля',
+    'Полностью гомоморфное шифрование',
+    'Безопасные многосторонние вычисления',
+    'Блочные шифры на основе SP-сетей',
+    'Доказательства с нулевым разглашением',
+  ]
+  for (const title of newTopicTitles) {
+    await openSection('topics')
+    await page.getByRole('button', { name: new RegExp(title) }).click()
+    await page.getByRole('heading', { name: title, exact: true }).waitFor()
+    await assertRichDocument()
+    assert.ok(await page.locator('.markdown-body p').count() > 5, `${title}: недостаточно текстового содержимого`)
+    await page.locator('.markdown-body .table-scroll table').first().waitFor()
+    await assertNoOverflow(`Desktop: ${title}`)
+  }
+  await page.screenshot({ path: `${qaDir}desktop-new-topics.png` })
+  check('Шесть новых конспектов открываются с формулами, абзацами, таблицами и без переполнения')
+
   await openSection('glossary')
   await page.getByRole('button', { name: /Soundness — стойкость к ложному доказательству/ }).click()
   await page.getByRole('heading', { name: 'Soundness — стойкость к ложному доказательству', exact: true }).waitFor()
@@ -143,6 +164,12 @@ try {
     'authenticated_encryption_modes.md',
     'birthday_paradox_cryptography.md',
     'formal_cryptographic_security_models.md',
+    'blind_signatures.md',
+    'feistel_network_block_ciphers.md',
+    'fully_homomorphic_encryption.md',
+    'secure_multiparty_computation.md',
+    'sp_network_block_ciphers.md',
+    'zero_knowledge_proofs.md',
     'schnorr_vs_elgamal.md',
     'crypto_review_10days_2026-07-07.md',
     '2026-12-09.json',
@@ -167,6 +194,9 @@ try {
   await page.getByRole('heading', { name: 'Механизмы доверия: от Tamarin до ML-DSA', exact: true }).waitFor()
   await openSection('topics')
   await page.getByRole('button', { name: /Формальные модели стойкости/ }).click()
+  await assertRichDocument()
+  await openSection('topics')
+  await page.getByRole('button', { name: /Полностью гомоморфное шифрование/ }).click()
   await assertRichDocument()
   await openSection('reviews')
   await page.getByRole('button', { name: /Обзор IACR ePrint за 10 дней/ }).click()
@@ -199,6 +229,17 @@ try {
   await page.screenshot({ path: `${qaDir}mobile-formal-models.png` })
   await assertNoOverflow('Mobile formal models overflow')
   check('375 px: формулы нового конспекта не расширяют страницу')
+
+  for (const title of newTopicTitles) {
+    await openSection('topics')
+    await page.getByRole('button', { name: new RegExp(title) }).click()
+    await page.getByRole('heading', { name: title, exact: true }).waitFor()
+    await assertRichDocument()
+    await page.locator('.markdown-body .katex-display').first().scrollIntoViewIfNeeded()
+    await assertNoOverflow(`375 px: ${title}`)
+  }
+  await page.screenshot({ path: `${qaDir}mobile-new-topics.png` })
+  check('375 px: все шесть новых конспектов читаются без горизонтального переполнения')
 
   await openSection('topics')
   await page.getByRole('button', { name: /Композиции шифрования и аутентификации/ }).click()

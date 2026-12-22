@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-22T09:48:36Z",
-  "content_version": "29fbbdbce09278e8afb88aa2c009b04a56dbce9443861c94598ff19652df4aa4",
+  "generated_at": "2026-12-22T13:07:59Z",
+  "content_version": "86666e4d61a1e7cfe4bfc9f1d5a6ff29b8094badbed11d4d3140025ea24b7e59",
   "counts": {
     "reviews": 32,
     "papers": 20,
-    "topics": 13,
+    "topics": 19,
     "glossary": 38
   },
   "reviews": [
@@ -1506,6 +1506,35 @@
     },
     {
       "kind": "topic",
+      "title": "Слепая электронная подпись",
+      "status": "published",
+      "date": "2026-12-22",
+      "summary": "RSA-основа слепых подписей, one-more unforgeability, RSABSSA, электронные деньги и Privacy Pass.",
+      "tags": [
+        "слепые-подписи",
+        "RSA",
+        "Privacy Pass",
+        "электронные-деньги"
+      ],
+      "related": [
+        "content/topics/zero_knowledge_proofs.md",
+        "content/topics/zero-knowledge-basics.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/topics/blind_signatures.md",
+          "size_bytes": 32507,
+          "sha256": "94198f8bd10a73e05898fd6170fd5b772c8072e38f778558335b9846ebd9058f"
+        },
+        "html": {
+          "path": "content/topics/blind_signatures.html",
+          "size_bytes": 171486,
+          "sha256": "4a924a4eb9ce6ae87403bb00b0e020ffa2462b1b2ab0451d091d16a25438ea0b"
+        }
+      }
+    },
+    {
+      "kind": "topic",
       "title": "Булевы функции в криптографии: свойства, бент-функции и современные результаты",
       "status": "published",
       "date": "2026-12-10",
@@ -1603,6 +1632,37 @@
     },
     {
       "kind": "topic",
+      "title": "Блочные шифры на основе сети Фейстеля",
+      "status": "published",
+      "date": "2026-12-22",
+      "summary": "Обратимость сети Фейстеля, ручные примеры, DES, «Магма», Blowfish, Camellia, CLEFIA и теорема Луби — Ракоффа.",
+      "tags": [
+        "блочные-шифры",
+        "Фейстель",
+        "DES",
+        "Магма",
+        "Camellia"
+      ],
+      "related": [
+        "content/topics/sp_network_block_ciphers.md",
+        "content/topics/authenticated_encryption_modes.md",
+        "content/topics/birthday_paradox_cryptography.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/topics/feistel_network_block_ciphers.md",
+          "size_bytes": 33198,
+          "sha256": "18c8f5a6ed3156764eed8b1163f4067876b3d90279fa747f2abb68a0f3881dbc"
+        },
+        "html": {
+          "path": "content/topics/feistel_network_block_ciphers.html",
+          "size_bytes": 189602,
+          "sha256": "520857e493b146cccbb8b930a8a3b3403015e0c0c89fd69eeb43014d11e6e3ec"
+        }
+      }
+    },
+    {
+      "kind": "topic",
       "title": "Формальные модели стойкости в криптографии: IND, INT, EUF и SUF",
       "status": "published",
       "date": "2026-12-09",
@@ -1630,6 +1690,37 @@
           "path": "content/topics/formal_cryptographic_security_models.html",
           "size_bytes": 265010,
           "sha256": "fef511a86c9884a92b46127ce60167a89cf00fe2cd237ca88881cf633de92f0c"
+        }
+      }
+    },
+    {
+      "kind": "topic",
+      "title": "Полностью гомоморфное шифрование",
+      "status": "published",
+      "date": "2026-12-22",
+      "summary": "BFV, BGV, CKKS и TFHE, глубина и bootstrapping, прикладные измерения, OpenFHE и сетевые затраты.",
+      "tags": [
+        "FHE",
+        "CKKS",
+        "TFHE",
+        "гомоморфное-шифрование",
+        "OpenFHE"
+      ],
+      "related": [
+        "content/topics/secure_multiparty_computation.md",
+        "content/topics/zero_knowledge_proofs.md",
+        "content/eprint/2026/2026-12-22.json"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/topics/fully_homomorphic_encryption.md",
+          "size_bytes": 52350,
+          "sha256": "b5c445b9ec755d0066975074404bb2f0d3633ef89d0b634db90236e6d2251bf9"
+        },
+        "html": {
+          "path": "content/topics/fully_homomorphic_encryption.html",
+          "size_bytes": 157843,
+          "sha256": "267979a893256b43e61705106159d86b7a97e75b186110f11706f0f4c1646226"
         }
       }
     },
@@ -1767,6 +1858,37 @@
     },
     {
       "kind": "topic",
+      "title": "Безопасные многосторонние вычисления",
+      "status": "published",
+      "date": "2026-12-22",
+      "summary": "Модели безопасности MPC, разделение секрета, BGW, тройки Бивера, SPDZ, схемы Яо и сравнение с FHE.",
+      "tags": [
+        "MPC",
+        "разделение-секрета",
+        "BGW",
+        "SPDZ",
+        "схемы-Яо"
+      ],
+      "related": [
+        "content/topics/fully_homomorphic_encryption.md",
+        "content/topics/formal_cryptographic_security_models.md",
+        "content/eprint/2026/2026-12-22.json"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/topics/secure_multiparty_computation.md",
+          "size_bytes": 52817,
+          "sha256": "88f37c53191c938f723cffab902f76a0d188d9fa029531f8fe62a11011194ab0"
+        },
+        "html": {
+          "path": "content/topics/secure_multiparty_computation.html",
+          "size_bytes": 226648,
+          "sha256": "0850ecc80746926d3a597559525eab56cd38cace57c2f0ad52dd6d9370ae2081"
+        }
+      }
+    },
+    {
+      "kind": "topic",
       "title": "Клод Шеннон. «Теория связи в секретных системах»",
       "status": "published",
       "date": "2026-12-15",
@@ -1793,6 +1915,35 @@
           "path": "content/topics/shannon_secrecy_systems.html",
           "size_bytes": 134972,
           "sha256": "fa429489a2d50a34301a7790af7f1a579ec8b0b0782fedd743ce307f02398f0b"
+        }
+      }
+    },
+    {
+      "kind": "topic",
+      "title": "Блочные шифры на основе SP-сетей",
+      "status": "published",
+      "date": "2026-12-22",
+      "summary": "Обратимые слои SP-сетей, арифметика и раунды AES, «Кузнечик» и сравнение с сетью Фейстеля.",
+      "tags": [
+        "SP-сеть",
+        "AES",
+        "Кузнечик",
+        "блочные-шифры"
+      ],
+      "related": [
+        "content/topics/feistel_network_block_ciphers.md",
+        "content/topics/authenticated_encryption_modes.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/topics/sp_network_block_ciphers.md",
+          "size_bytes": 31483,
+          "sha256": "aaebe55bbbd8546db5191da824be51321185e0ec9d41de4424ab30a21f1f850e"
+        },
+        "html": {
+          "path": "content/topics/sp_network_block_ciphers.html",
+          "size_bytes": 190028,
+          "sha256": "a628893c8cad860cc0f704ec0a2cc9f85d5b11f441f59b9d886fc0db53a4f213"
         }
       }
     },
@@ -1851,6 +2002,37 @@
           "path": "content/topics/zero-knowledge-basics.html",
           "size_bytes": 5315,
           "sha256": "f2f762d0b61d36f9a56b62844d812f2ae3b7c08b7f26001b682f110af57575c8"
+        }
+      }
+    },
+    {
+      "kind": "topic",
+      "title": "Доказательства с нулевым разглашением",
+      "status": "published",
+      "date": "2026-12-22",
+      "summary": "Полнота, soundness и zero knowledge, протокол Шнорра, Fiat–Shamir, R1CS, SNARK, STARK и Zcash.",
+      "tags": [
+        "zero-knowledge",
+        "протокол-Шнорра",
+        "Fiat-Shamir",
+        "zk-SNARK",
+        "zk-STARK"
+      ],
+      "related": [
+        "content/topics/zero-knowledge-basics.md",
+        "content/topics/blind_signatures.md",
+        "content/eprint/2026/2026-12-22.json"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/topics/zero_knowledge_proofs.md",
+          "size_bytes": 36113,
+          "sha256": "aa0b3dcef29a22b81b7024ad83f0c691bfe9aa801dc73bdfe33cc05951b8c6cd"
+        },
+        "html": {
+          "path": "content/topics/zero_knowledge_proofs.html",
+          "size_bytes": 183884,
+          "sha256": "447d2cde80e8b8165fc16c6ea33c8a8f8205bf79b4b71b127de6934f14a28797"
         }
       }
     }
