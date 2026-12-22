@@ -26,6 +26,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -47,6 +48,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -217,9 +219,15 @@ private fun VerticalDivider() {
 @Composable
 private fun Catalog(state: LibraryUiState, manifest: LibraryManifest, model: MainViewModel) {
     val query = state.query.trim()
-    val entries = remember(manifest, state.section, query) {
-        if (query.isBlank()) manifest.entriesFor(state.section.id)
-        else manifest.allEntries.filter { entry ->
+    val entries = remember(manifest, state.section, state.topicGroup, query) {
+        val sectionEntries = manifest.entriesFor(state.section.id)
+        if (query.isBlank()) {
+            if (state.section == LibrarySection.TOPICS && state.topicGroup != TopicGroup.ALL) {
+                sectionEntries.filter { it.group == state.topicGroup.id }
+            } else {
+                sectionEntries
+            }
+        } else manifest.allEntries.filter { entry ->
             listOf(entry.title, entry.summary.orEmpty(), entry.tags.joinToString(" "), entry.paper_ids.joinToString(" "))
                 .joinToString(" ").lowercase(Locale.ROOT).contains(query.lowercase(Locale.ROOT))
         }
@@ -243,6 +251,10 @@ private fun Catalog(state: LibraryUiState, manifest: LibraryManifest, model: Mai
                     singleLine = true,
                     label = { Text("Поиск") },
                 )
+                if (state.section == LibrarySection.TOPICS && query.isBlank()) {
+                    Spacer(Modifier.height(12.dp))
+                    TopicGroupNavigation(manifest, state.topicGroup, model::changeTopicGroup)
+                }
             }
         }
         items(entries, key = { it.path }) { entry ->
@@ -260,6 +272,32 @@ private fun Catalog(state: LibraryUiState, manifest: LibraryManifest, model: Mai
                 style = MaterialTheme.typography.bodySmall,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
+            )
+        }
+    }
+}
+
+@Composable
+private fun TopicGroupNavigation(
+    manifest: LibraryManifest,
+    selectedGroup: TopicGroup,
+    onSelect: (TopicGroup) -> Unit,
+) {
+    LazyRow(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        items(TopicGroup.entries, key = { it.id }) { group ->
+            val count = if (group == TopicGroup.ALL) {
+                manifest.topics.size
+            } else {
+                manifest.topics.count { it.group == group.id }
+            }
+            FilterChip(
+                selected = selectedGroup == group,
+                onClick = { onSelect(group) },
+                label = { Text("${group.title} $count", maxLines = 1) },
+                modifier = Modifier.height(44.dp),
             )
         }
     }

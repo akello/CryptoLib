@@ -2,6 +2,7 @@
 title: "Булевы функции в криптографии: свойства, бент-функции и современные результаты"
 status: published
 updated: 2026-12-10
+group: theory
 tags: [boolean-functions, bent-functions, nonlinearity, Walsh-transform, algebraic-immunity, S-boxes, APN]
 summary: "Представления и спектральные свойства булевых функций, нелинейность, иммунность, бент-функции, S-блоки и современные результаты."
 related: []

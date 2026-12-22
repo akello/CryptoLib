@@ -2,6 +2,7 @@
 title: "Слепая электронная подпись"
 status: published
 updated: 2026-12-22
+group: asymmetric
 tags: [слепые-подписи, RSA, Privacy Pass, электронные-деньги]
 summary: "RSA-основа слепых подписей, one-more unforgeability, RSABSSA, электронные деньги и Privacy Pass."
 related: [content/topics/zero_knowledge_proofs.md, content/topics/zero-knowledge-basics.md]

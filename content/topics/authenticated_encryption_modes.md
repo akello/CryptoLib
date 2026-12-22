@@ -2,6 +2,7 @@
 title: "Композиции шифрования и аутентификации: EtM, E&M, MtE"
 status: published
 updated: 2026-12-09
+group: block-ciphers
 tags: [authenticated-encryption, AEAD, EtM, E&M, MtE, MAC, TLS]
 summary: "Сравнение EtM, E&M и MtE: гарантии стойкости, контрпримеры, практические ограничения и переход к AEAD."
 related: []

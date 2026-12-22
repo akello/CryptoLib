@@ -12,6 +12,7 @@ import { Input } from '@/components/ui/input'
 import { Badge } from '@/components/ui/badge'
 import {
   assetUrl, entryPath, formatDate, isReviewEntry, plural, saveLibraryOffline, searchEntries, sectionOf, stripFrontmatter,
+  topicGroupOf, topicGroups, type TopicGroupFilter,
 } from '@/lib/library'
 import type { BaseEntry, Manifest, Review, Section } from '@/types/library'
 
@@ -74,6 +75,36 @@ function Navigation({ section, manifest, onChange, mobile = false }: {
         )
       })}
     </nav>
+  )
+}
+
+function TopicGroupNavigation({ manifest, selected, onChange }: {
+  manifest: Manifest
+  selected: TopicGroupFilter
+  onChange: (group: TopicGroupFilter) => void
+}) {
+  const groups: { id: TopicGroupFilter; label: string; count: number }[] = [
+    { id: 'all', label: 'Все', count: manifest.topics.length },
+    ...topicGroups.map((group) => ({
+      ...group,
+      count: manifest.topics.filter((entry) => topicGroupOf(entry) === group.id).length,
+    })),
+  ]
+  return (
+    <div className="topic-groups" role="group" aria-label="Группы конспектов">
+      {groups.map((group) => (
+        <button
+          type="button"
+          key={group.id}
+          className={`topic-group-button ${selected === group.id ? 'topic-group-button-active' : ''}`}
+          aria-pressed={selected === group.id}
+          onClick={() => onChange(group.id)}
+        >
+          <span>{group.label}</span>
+          <span className="topic-group-count">{group.count}</span>
+        </button>
+      ))}
+    </div>
   )
 }
 
@@ -272,6 +303,7 @@ export default function App() {
   const [manifestError, setManifestError] = useState('')
   const [manifestAttempt, setManifestAttempt] = useState(0)
   const [section, setSection] = useState<Section>('reviews')
+  const [topicGroup, setTopicGroup] = useState<TopicGroupFilter>('all')
   const [selected, setSelected] = useState<BaseEntry | null>(null)
   const [query, setQuery] = useState('')
   const [online, setOnline] = useState(navigator.onLine)
@@ -314,8 +346,21 @@ export default function App() {
     if (!manifest) return
     setSection(next)
     setQuery('')
-    setSelected(window.matchMedia('(min-width: 1024px)').matches ? manifest[next][0] ?? null : null)
-  }, [manifest])
+    const entries = next === 'topics' && topicGroup !== 'all'
+      ? manifest.topics.filter((entry) => topicGroupOf(entry) === topicGroup)
+      : manifest[next]
+    setSelected(window.matchMedia('(min-width: 1024px)').matches ? entries[0] ?? null : null)
+  }, [manifest, topicGroup])
+
+  const changeTopicGroup = useCallback((group: TopicGroupFilter) => {
+    setTopicGroup(group)
+    if (!manifest || section !== 'topics') return
+    const entries = group === 'all'
+      ? manifest.topics
+      : manifest.topics.filter((entry) => topicGroupOf(entry) === group)
+    setQuery('')
+    setSelected(window.matchMedia('(min-width: 1024px)').matches ? entries[0] ?? null : null)
+  }, [manifest, section])
 
   const selectEntry = useCallback((entry: BaseEntry) => {
     if (!manifest) return
@@ -338,8 +383,12 @@ export default function App() {
 
   const visibleEntries = useMemo(() => {
     if (!manifest) return []
-    return query.trim() ? searchEntries(manifest, query) : manifest[section]
-  }, [manifest, query, section])
+    if (query.trim()) return searchEntries(manifest, query)
+    if (section === 'topics' && topicGroup !== 'all') {
+      return manifest.topics.filter((entry) => topicGroupOf(entry) === topicGroup)
+    }
+    return manifest[section]
+  }, [manifest, query, section, topicGroup])
 
   if (manifestError && !manifest) {
     return (
@@ -402,6 +451,9 @@ export default function App() {
               <Search size={18} aria-hidden="true" />
               <Input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Название, тема или ePrint ID" />
             </label>
+            {section === 'topics' && !query.trim() && (
+              <TopicGroupNavigation manifest={manifest} selected={topicGroup} onChange={changeTopicGroup} />
+            )}
           </div>
           <div className="catalog-list">
             {visibleEntries.map((entry) => (

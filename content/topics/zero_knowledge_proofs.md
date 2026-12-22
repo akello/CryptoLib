@@ -2,6 +2,7 @@
 title: "Доказательства с нулевым разглашением"
 status: published
 updated: 2026-12-22
+group: theory
 tags: [zero-knowledge, протокол-Шнорра, Fiat-Shamir, zk-SNARK, zk-STARK]
 summary: "Полнота, soundness и zero knowledge, протокол Шнорра, Fiat–Shamir, R1CS, SNARK, STARK и Zcash."
 related: [content/topics/zero-knowledge-basics.md, content/topics/blind_signatures.md, content/eprint/2026/2026-12-22.json]

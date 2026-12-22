@@ -23,10 +23,21 @@ enum class LibrarySection(val id: String, val title: String) {
     GLOSSARY("glossary", "Глоссарий"),
 }
 
+enum class TopicGroup(val id: String, val title: String) {
+    ALL("all", "Все"),
+    HISTORY("history", "История"),
+    BLOCK_CIPHERS("block-ciphers", "Блочные шифры"),
+    ASYMMETRIC("asymmetric", "Асимметричные механизмы"),
+    THEORY("theory", "Теория"),
+    POST_QUANTUM("post-quantum", "Посткванты"),
+    MISC("misc", "Разное"),
+}
+
 data class LibraryUiState(
     val loading: Boolean = true,
     val manifest: LibraryManifest? = null,
     val section: LibrarySection = LibrarySection.REVIEWS,
+    val topicGroup: TopicGroup = TopicGroup.ALL,
     val query: String = "",
     val selected: LibraryEntry? = null,
     val document: DocumentContent? = null,
@@ -94,6 +105,21 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         documentJob?.cancel()
         _state.update {
             it.copy(section = section, query = "", selected = null, document = null, documentError = null, notice = null)
+        }
+    }
+
+    fun changeTopicGroup(group: TopicGroup) {
+        documentJob?.cancel()
+        _state.update {
+            it.copy(
+                topicGroup = group,
+                query = "",
+                selected = null,
+                document = null,
+                documentLoading = false,
+                documentError = null,
+                notice = null,
+            )
         }
     }
 

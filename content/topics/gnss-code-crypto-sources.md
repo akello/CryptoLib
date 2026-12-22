@@ -3,6 +3,7 @@ title: "Криптозащита дальномерных кодов GNSS (M-к�
 date: "2026-08-05"
 summary: "Аннотированная подборка источников по M-коду, P(Y), SCE, SCA и NMA."
 status: published
+group: misc
 tags: ["gnss", "authentication", "nma", "sca", "sce"]
 ---
 

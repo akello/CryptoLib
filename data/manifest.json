@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-22T13:07:59Z",
-  "content_version": "86666e4d61a1e7cfe4bfc9f1d5a6ff29b8094badbed11d4d3140025ea24b7e59",
+  "generated_at": "2026-12-22T14:29:30Z",
+  "content_version": "b38ce924b0c59a22b544be8fa15b4ab5f65615fe91258a4b065866f9e0a5eb26",
   "counts": {
     "reviews": 32,
     "papers": 20,
-    "topics": 19,
+    "topics": 21,
     "glossary": 38
   },
   "reviews": [
@@ -1467,15 +1467,16 @@
       "artifacts": {
         "md": {
           "path": "content/topics/authenticated_encryption_modes.md",
-          "size_bytes": 17643,
-          "sha256": "fe8d03e5499a8c04db6271d11ebc9daad9691e9d9ef94ecb92b4157214806059"
+          "size_bytes": 17664,
+          "sha256": "54b32152050c72681da2cf2271185ec82efe21a8e6bf77fecca61420e04eeda6"
         },
         "html": {
           "path": "content/topics/authenticated_encryption_modes.html",
           "size_bytes": 78964,
           "sha256": "b5f23b57fdcc9c4478ed6e20c3d2f2170bcc1d8bf40ea266d1e2983154656701"
         }
-      }
+      },
+      "group": "block-ciphers"
     },
     {
       "kind": "topic",
@@ -1494,15 +1495,16 @@
       "artifacts": {
         "md": {
           "path": "content/topics/birthday_paradox_cryptography.md",
-          "size_bytes": 10400,
-          "sha256": "38367b3b37f8287f2cd2629bbddc9bd9c1a6331c74fcd592230a69d53ca2b65f"
+          "size_bytes": 10414,
+          "sha256": "364fa3ce2bce3b4cf45efab7eb8342d9dc3c2ca892b4b3b7684fd5d38836370d"
         },
         "html": {
           "path": "content/topics/birthday_paradox_cryptography.html",
           "size_bytes": 110831,
           "sha256": "94c95b4d6172780e4aa8d0ad0b97bf81b2d9423a498e2aada202237e2be78a3d"
         }
-      }
+      },
+      "group": "theory"
     },
     {
       "kind": "topic",
@@ -1523,15 +1525,16 @@
       "artifacts": {
         "md": {
           "path": "content/topics/blind_signatures.md",
-          "size_bytes": 32507,
-          "sha256": "94198f8bd10a73e05898fd6170fd5b772c8072e38f778558335b9846ebd9058f"
+          "size_bytes": 32525,
+          "sha256": "21e4615c818834b5e4d7fad10d4b43defe980890d6d68f5262bee281181f7c69"
         },
         "html": {
           "path": "content/topics/blind_signatures.html",
           "size_bytes": 171486,
           "sha256": "4a924a4eb9ce6ae87403bb00b0e020ffa2462b1b2ab0451d091d16a25438ea0b"
         }
-      }
+      },
+      "group": "asymmetric"
     },
     {
       "kind": "topic",
@@ -1552,15 +1555,16 @@
       "artifacts": {
         "md": {
           "path": "content/topics/boolean_functions_in_cryptography.md",
-          "size_bytes": 31200,
-          "sha256": "0056cdd34cecc2f766b8a0f96270515a3c9562b0e844d9bf5ffda37ccb4a3882"
+          "size_bytes": 31214,
+          "sha256": "8097f67765649340d6a5687bb89187a84f847c9ed2c089c2a436e2f87784d509"
         },
         "html": {
           "path": "content/topics/boolean_functions_in_cryptography.html",
           "size_bytes": 330211,
           "sha256": "34714f242c1a3c3a39fea483b7dd7140f1fa6dff45beb5d35dae897fb28af95f"
         }
-      }
+      },
+      "group": "theory"
     },
     {
       "kind": "topic",
@@ -1589,15 +1593,16 @@
       "artifacts": {
         "md": {
           "path": "content/topics/code_based_post_quantum_cryptography.md",
-          "size_bytes": 64440,
-          "sha256": "ef1c2f0f1c5e91913800cd5bb00b2e411d3d9398946820917d95360887a836ef"
+          "size_bytes": 64460,
+          "sha256": "6ef86bc5b1c7f437a163cbda4c17e94660e5a3371dc34e1dc22518179e055716"
         },
         "html": {
           "path": "content/topics/code_based_post_quantum_cryptography.html",
           "size_bytes": 473221,
           "sha256": "63249a82fb8c5eebd3c8f6625d3e372a0d4ddc4dbb42dc7d6018818c2e175774"
         }
-      }
+      },
+      "group": "post-quantum"
     },
     {
       "kind": "topic",
@@ -1620,15 +1625,16 @@
       "artifacts": {
         "md": {
           "path": "content/topics/enigma.md",
-          "size_bytes": 35865,
-          "sha256": "51215a42830f97be048ad5ab77e40cc465e1fb5739dafd2bb25fcd34069b3198"
+          "size_bytes": 35880,
+          "sha256": "007db3e574e587de193ecad76270e3ac4512927fb87416ae3aa7d3020751c427"
         },
         "html": {
           "path": "content/topics/enigma.html",
           "size_bytes": 115883,
           "sha256": "96bee71bb5fe467bbfd6253f6a71f77e92dd1da31528bad63c0e8d1e62d2844e"
         }
-      }
+      },
+      "group": "history"
     },
     {
       "kind": "topic",
@@ -1651,15 +1657,16 @@
       "artifacts": {
         "md": {
           "path": "content/topics/feistel_network_block_ciphers.md",
-          "size_bytes": 33198,
-          "sha256": "18c8f5a6ed3156764eed8b1163f4067876b3d90279fa747f2abb68a0f3881dbc"
+          "size_bytes": 33219,
+          "sha256": "bb32c9d10f7a8fb010d404e73e0024d9e2fc6f0f08d8e6c6721c1cd887ddf2e1"
         },
         "html": {
           "path": "content/topics/feistel_network_block_ciphers.html",
           "size_bytes": 189602,
           "sha256": "520857e493b146cccbb8b930a8a3b3403015e0c0c89fd69eeb43014d11e6e3ec"
         }
-      }
+      },
+      "group": "block-ciphers"
     },
     {
       "kind": "topic",
@@ -1683,15 +1690,16 @@
       "artifacts": {
         "md": {
           "path": "content/topics/formal_cryptographic_security_models.md",
-          "size_bytes": 35192,
-          "sha256": "3b3eb9d795333185c968b02dd6db200228df097c582e9d2e8a39b84bb89131ef"
+          "size_bytes": 35206,
+          "sha256": "21fd1c9d0569dda8e160360a40dab8b40bbdb0f4531b54f08f6bc5f552352924"
         },
         "html": {
           "path": "content/topics/formal_cryptographic_security_models.html",
           "size_bytes": 265010,
           "sha256": "fef511a86c9884a92b46127ce60167a89cf00fe2cd237ca88881cf633de92f0c"
         }
-      }
+      },
+      "group": "theory"
     },
     {
       "kind": "topic",
@@ -1714,15 +1722,16 @@
       "artifacts": {
         "md": {
           "path": "content/topics/fully_homomorphic_encryption.md",
-          "size_bytes": 52350,
-          "sha256": "b5c445b9ec755d0066975074404bb2f0d3633ef89d0b634db90236e6d2251bf9"
+          "size_bytes": 52368,
+          "sha256": "1a60b29685200bc9f239e65f45d53d3188154b9801d4b793a643acd7c9bb9255"
         },
         "html": {
           "path": "content/topics/fully_homomorphic_encryption.html",
           "size_bytes": 157843,
           "sha256": "267979a893256b43e61705106159d86b7a97e75b186110f11706f0f4c1646226"
         }
-      }
+      },
+      "group": "asymmetric"
     },
     {
       "kind": "topic",
@@ -1741,15 +1750,16 @@
       "artifacts": {
         "md": {
           "path": "content/topics/gnss-code-crypto-sources.md",
-          "size_bytes": 94033,
-          "sha256": "c76e44a8e17c76c0c3e838d4d3355ef8a4a0954a81147e0a4265f0bb7d039c8b"
+          "size_bytes": 94045,
+          "sha256": "22d0804b2698dffd65666eca0201a8fa57ddceccdf936003715a2895f1e30fad"
         },
         "html": {
           "path": "content/topics/gnss-code-crypto-sources.html",
           "size_bytes": 106778,
           "sha256": "57caab60a22cf4eb7a6e3c7ba57f2c149c0ddd07ea7021464db420b659ae4bea"
         }
-      }
+      },
+      "group": "misc"
     },
     {
       "kind": "topic",
@@ -1778,15 +1788,16 @@
       "artifacts": {
         "md": {
           "path": "content/topics/hash_based_post_quantum_cryptography.md",
-          "size_bytes": 37254,
-          "sha256": "cd39af0070d33652526d9c4253c4c43216fa77aac51a5f4ebec4d9dbf7b62a93"
+          "size_bytes": 37274,
+          "sha256": "1ff5d66b88b044ba398735b2d3c4201e0e419bbe3c9a68b90afccdfec82bcbb2"
         },
         "html": {
           "path": "content/topics/hash_based_post_quantum_cryptography.html",
           "size_bytes": 187157,
           "sha256": "2ae857d2b9ee5d0d4f7c69750e71ea46951bdd87115b0eb3312c1a57e93fc989"
         }
-      }
+      },
+      "group": "post-quantum"
     },
     {
       "kind": "topic",
@@ -1814,15 +1825,16 @@
       "artifacts": {
         "md": {
           "path": "content/topics/isogeny_based_post_quantum_cryptography.md",
-          "size_bytes": 37413,
-          "sha256": "e6f096eff6c7ed648e56ae7d87d9cdfc1ee969a848eb7fe320529db737e733e1"
+          "size_bytes": 37433,
+          "sha256": "cd7bca6da136849ef8b213c156ed8cf5081eb8338c0426bc503b73404e26b01b"
         },
         "html": {
           "path": "content/topics/isogeny_based_post_quantum_cryptography.html",
           "size_bytes": 220821,
           "sha256": "ec8050b2629d8661ace436fd5f3a83e44f3bcec2f90fb0873108d2852acebf63"
         }
-      }
+      },
+      "group": "post-quantum"
     },
     {
       "kind": "topic",
@@ -1846,15 +1858,48 @@
       "artifacts": {
         "md": {
           "path": "content/topics/lattice_based_cryptography.md",
-          "size_bytes": 50843,
-          "sha256": "328fdfc9415d273c3603ebe8c4a17d3a97209bf6a7736b576160e26003decfae"
+          "size_bytes": 50863,
+          "sha256": "5309cc7de32e9ae10c8d134a1eecee3b8f55c8c6148c6ea69f186c739c20b5d8"
         },
         "html": {
           "path": "content/topics/lattice_based_cryptography.html",
           "size_bytes": 454415,
           "sha256": "1f79716cefeccf1647db7ee8120794040c962b68450711a7242af7aa2df8ad96"
         }
-      }
+      },
+      "group": "post-quantum"
+    },
+    {
+      "kind": "topic",
+      "title": "Случайность в криптографии",
+      "status": "published",
+      "date": "2026-12-22",
+      "summary": "Энтропия, TRNG и CSPRNG, NIST DRBG, системные API, nonce, выбор без смещения и характерные отказы.",
+      "tags": [
+        "случайность",
+        "CSPRNG",
+        "энтропия",
+        "DRBG",
+        "nonce"
+      ],
+      "related": [
+        "content/topics/birthday_paradox_cryptography.md",
+        "content/topics/authenticated_encryption_modes.md",
+        "content/topics/formal_cryptographic_security_models.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/topics/randomness_in_cryptography.md",
+          "size_bytes": 52320,
+          "sha256": "7fa47151946830ebe7beb4457a5466eb428534911bd574fd00a18a090074e3e6"
+        },
+        "html": {
+          "path": "content/topics/randomness_in_cryptography.html",
+          "size_bytes": 189512,
+          "sha256": "8b3eb91778eaf4a6b347358a7f14726463052a3b2c1b3e2ce2470fa1f246f7be"
+        }
+      },
+      "group": "theory"
     },
     {
       "kind": "topic",
@@ -1877,15 +1922,16 @@
       "artifacts": {
         "md": {
           "path": "content/topics/secure_multiparty_computation.md",
-          "size_bytes": 52817,
-          "sha256": "88f37c53191c938f723cffab902f76a0d188d9fa029531f8fe62a11011194ab0"
+          "size_bytes": 52829,
+          "sha256": "a2d7d0a7055805bd7d4024904064427a05da72df00316d510976fcb8bd410965"
         },
         "html": {
           "path": "content/topics/secure_multiparty_computation.html",
           "size_bytes": 226648,
           "sha256": "0850ecc80746926d3a597559525eab56cd38cace57c2f0ad52dd6d9370ae2081"
         }
-      }
+      },
+      "group": "misc"
     },
     {
       "kind": "topic",
@@ -1908,15 +1954,16 @@
       "artifacts": {
         "md": {
           "path": "content/topics/shannon_secrecy_systems.md",
-          "size_bytes": 23734,
-          "sha256": "942415fdbdb8c2ba49789c57b55298c989368577d020e3e2a06fe57b8f99ee3b"
+          "size_bytes": 23748,
+          "sha256": "fc2b5ecb3060a54e9921700ca3e2124aad571ed92c42d53b17c9c75b5b6abe0b"
         },
         "html": {
           "path": "content/topics/shannon_secrecy_systems.html",
           "size_bytes": 134972,
           "sha256": "fa429489a2d50a34301a7790af7f1a579ec8b0b0782fedd743ce307f02398f0b"
         }
-      }
+      },
+      "group": "theory"
     },
     {
       "kind": "topic",
@@ -1937,15 +1984,16 @@
       "artifacts": {
         "md": {
           "path": "content/topics/sp_network_block_ciphers.md",
-          "size_bytes": 31483,
-          "sha256": "aaebe55bbbd8546db5191da824be51321185e0ec9d41de4424ab30a21f1f850e"
+          "size_bytes": 31504,
+          "sha256": "bfbfadd26a90c356b4f8db7fb8116aa98e8af5e1020f5802930c491361d6082e"
         },
         "html": {
           "path": "content/topics/sp_network_block_ciphers.html",
           "size_bytes": 190028,
           "sha256": "a628893c8cad860cc0f704ec0a2cc9f85d5b11f441f59b9d886fc0db53a4f213"
         }
-      }
+      },
+      "group": "block-ciphers"
     },
     {
       "kind": "topic",
@@ -1968,15 +2016,47 @@
       "artifacts": {
         "md": {
           "path": "content/topics/vic_cipher.md",
-          "size_bytes": 22384,
-          "sha256": "e37f49f2f9669c90cb60289f9f48a605c8fcea5c6c7cdf8839b55338c2e34c0d"
+          "size_bytes": 22399,
+          "sha256": "8ec444a9bcceafe128d9e3080a68df72ad9615cee55d40b7d109bea1b015f150"
         },
         "html": {
           "path": "content/topics/vic_cipher.html",
           "size_bytes": 40517,
           "sha256": "2f7f08c55571bdca14de889a311fcd4cfed568c392f5f20eef94bf488e678755"
         }
-      }
+      },
+      "group": "history"
+    },
+    {
+      "kind": "topic",
+      "title": "Шифр Виженера",
+      "status": "published",
+      "date": "2026-12-22",
+      "summary": "История многоалфавитной замены, квадрат Виженера, автоключ, военная переписка и методы Бэббиджа и Касиски.",
+      "tags": [
+        "история-криптографии",
+        "Виженер",
+        "многоалфавитная-замена",
+        "метод-Касиски"
+      ],
+      "related": [
+        "content/topics/enigma.md",
+        "content/topics/vic_cipher.md",
+        "content/topics/shannon_secrecy_systems.md"
+      ],
+      "artifacts": {
+        "md": {
+          "path": "content/topics/vigenere_cipher.md",
+          "size_bytes": 29318,
+          "sha256": "8e331204f12c74b10972b2a07a993866e6df7610900f5b772bd6563aebf8cc60"
+        },
+        "html": {
+          "path": "content/topics/vigenere_cipher.html",
+          "size_bytes": 40310,
+          "sha256": "68b10519316ebfa1016be1809576129a7c7e73d9b453dc363aba4a8dddf102fc"
+        }
+      },
+      "group": "history"
     },
     {
       "kind": "topic",
@@ -1995,15 +2075,16 @@
       "artifacts": {
         "md": {
           "path": "content/topics/zero-knowledge-basics.md",
-          "size_bytes": 5541,
-          "sha256": "901a1621324eef89921dc32ef09eeb964fe1d7f51ac0f076646d5f3da62032b3"
+          "size_bytes": 5555,
+          "sha256": "035ba5be464a8318a6cc3d632cd860f1df70e11b493015d167334429fb5abc80"
         },
         "html": {
           "path": "content/topics/zero-knowledge-basics.html",
           "size_bytes": 5315,
           "sha256": "f2f762d0b61d36f9a56b62844d812f2ae3b7c08b7f26001b682f110af57575c8"
         }
-      }
+      },
+      "group": "theory"
     },
     {
       "kind": "topic",
@@ -2026,15 +2107,16 @@
       "artifacts": {
         "md": {
           "path": "content/topics/zero_knowledge_proofs.md",
-          "size_bytes": 36113,
-          "sha256": "aa0b3dcef29a22b81b7024ad83f0c691bfe9aa801dc73bdfe33cc05951b8c6cd"
+          "size_bytes": 36127,
+          "sha256": "1fbbaf65d35ecb13b52a4238f1b5727805481ce9b5d7a3842eb63b8393ef85e8"
         },
         "html": {
           "path": "content/topics/zero_knowledge_proofs.html",
           "size_bytes": 183884,
           "sha256": "447d2cde80e8b8165fc16c6ea33c8a8f8205bf79b4b71b127de6934f14a28797"
         }
-      }
+      },
+      "group": "theory"
     }
   ],
   "glossary": [

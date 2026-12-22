@@ -2,6 +2,7 @@
 title: "Формальные модели стойкости в криптографии: IND, INT, EUF и SUF"
 status: published
 updated: 2026-12-09
+group: theory
 tags: [security-models, IND-CPA, IND-CCA, INT-CTXT, EUF-CMA, SUF-CMA, AEAD]
 summary: "Формальные игры безопасности, преимущество противника, модели конфиденциальности, целостности и неподделываемости, связь с аутентифицированным шифрованием."
 related: [content/topics/authenticated_encryption_modes.md, content/topics/birthday_paradox_cryptography.md]

@@ -2,6 +2,7 @@
 title: "Полностью гомоморфное шифрование"
 status: published
 updated: 2026-12-22
+group: asymmetric
 tags: [FHE, CKKS, TFHE, гомоморфное-шифрование, OpenFHE]
 summary: "BFV, BGV, CKKS и TFHE, глубина и bootstrapping, прикладные измерения, OpenFHE и сетевые затраты."
 related: [content/topics/secure_multiparty_computation.md, content/topics/zero_knowledge_proofs.md, content/eprint/2026/2026-12-22.json]

@@ -2,6 +2,7 @@
 title: "Как работала «Энигма» и как раскрыли её шифр"
 status: published
 updated: 2026-12-15
+group: history
 tags: [Enigma, rotor-machines, classical-ciphers, cryptanalysis, Rejewski, Turing, Bombe]
 summary: "Электромеханика и математическая модель «Энигмы», польские методы Реевского и Зыгальского, британская Bombe и причины успешного криптоанализа."
 related: [content/topics/vic_cipher.md]

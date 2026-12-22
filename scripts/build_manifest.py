@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
+TOPIC_GROUP_IDS = {"history", "block-ciphers", "asymmetric", "theory", "post-quantum", "misc"}
 
 
 def parse_args() -> argparse.Namespace:
@@ -40,7 +41,7 @@ def markdown_metadata(path: Path) -> dict[str, Any]:
         end = text.find("\n---\n", 4)
         if end != -1:
             for line in text[4:end].splitlines():
-                match = re.match(r"^(title|date|updated|status|summary|tags|related):\s*(.*?)\s*$", line)
+                match = re.match(r"^(title|date|updated|status|group|summary|tags|related):\s*(.*?)\s*$", line)
                 if match:
                     key, value = match.groups()
                     if key in {"tags", "related"} and value.startswith("[") and value.endswith("]"):
@@ -60,7 +61,7 @@ def document_entry(path: Path, kind: str) -> dict[str, Any]:
         artifact = path.with_suffix(f".{extension}")
         if artifact.is_file():
             artifacts[extension] = file_record(artifact)
-    return {
+    entry = {
         "kind": kind,
         "title": metadata["title"],
         "status": metadata["status"],
@@ -70,6 +71,12 @@ def document_entry(path: Path, kind: str) -> dict[str, Any]:
         "related": metadata.get("related", []),
         "artifacts": artifacts,
     }
+    if kind == "topic":
+        group = metadata.get("group", "misc")
+        if group not in TOPIC_GROUP_IDS:
+            raise ValueError(f"Unknown topic group {group!r} in {relative(path)}")
+        entry["group"] = group
+    return entry
 
 
 def review_entry(path: Path) -> dict[str, Any]:

@@ -2,6 +2,7 @@
 title: "Zero-knowledge: с чего начать"
 status: published
 updated: 2026-12-09
+group: theory
 tags: [zero-knowledge, proofs, basics]
 summary: "Три базовых свойства доказательства и вопросы, которые помогают не потерять модель безопасности."
 related: [content/eprint/2026/2026-12-09.json]

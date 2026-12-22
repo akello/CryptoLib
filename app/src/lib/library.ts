@@ -2,6 +2,22 @@ import type { BaseEntry, Manifest, ReviewEntry, Section } from '@/types/library'
 
 export const CONTENT_CACHE = 'cryptolib-content-v1'
 
+export const topicGroups = [
+  { id: 'history', label: 'История' },
+  { id: 'block-ciphers', label: 'Блочные шифры' },
+  { id: 'asymmetric', label: 'Асимметричные механизмы' },
+  { id: 'theory', label: 'Теория' },
+  { id: 'post-quantum', label: 'Посткванты' },
+  { id: 'misc', label: 'Разное' },
+] as const
+
+export type TopicGroupId = typeof topicGroups[number]['id']
+export type TopicGroupFilter = 'all' | TopicGroupId
+
+export function topicGroupOf(entry: BaseEntry): TopicGroupId {
+  return topicGroups.some((group) => group.id === entry.group) ? entry.group as TopicGroupId : 'misc'
+}
+
 export function assetUrl(path: string) {
   const base = import.meta.env.BASE_URL.endsWith('/')
     ? import.meta.env.BASE_URL

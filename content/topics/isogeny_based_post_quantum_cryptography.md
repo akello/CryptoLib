@@ -2,6 +2,7 @@
 title: "Постквантовая криптография на изогениях"
 status: published
 updated: 2026-12-16
+group: post-quantum
 tags: [isogeny-based, post-quantum, SIDH, SIKE, CSIDH, SQIsign, elliptic-curves, cryptanalysis]
 summary: "Математика изогений, SIDH/SIKE и взлом 2022 года, CSIDH и SQIsign, современные оценки стойкости и статус стандартизации."
 related: [content/topics/hash_based_post_quantum_cryptography.md, content/topics/lattice_based_cryptography.md, content/topics/code_based_post_quantum_cryptography.md, content/glossary/ind-cca.md, content/glossary/euf-cma.md]

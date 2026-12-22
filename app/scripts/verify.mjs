@@ -88,6 +88,29 @@ try {
   check('Архивный обзор: таблица, абзацы, заголовки и комментарии читаются единообразно')
 
   await openSection('topics')
+  const expectedTopicGroups = [
+    { label: 'История', count: 3, titles: ['Как работала «Энигма» и как раскрыли её шифр', 'Шифр ВИК советской разведки', 'Шифр Виженера'] },
+    { label: 'Блочные шифры', count: 3, titles: ['Композиции шифрования и аутентификации: EtM, E&M, MtE', 'Блочные шифры на основе сети Фейстеля', 'Блочные шифры на основе SP-сетей'] },
+    { label: 'Асимметричные механизмы', count: 2, titles: ['Слепая электронная подпись', 'Полностью гомоморфное шифрование'] },
+    { label: 'Теория', count: 7, titles: ['Парадокс дней рождений и его применение в криптографии', 'Булевы функции в криптографии: свойства, бент-функции и современные результаты', 'Формальные модели стойкости в криптографии: IND, INT, EUF и SUF', 'Случайность в криптографии', 'Клод Шеннон. «Теория связи в секретных системах»', 'Zero-knowledge: с чего начать', 'Доказательства с нулевым разглашением'] },
+    { label: 'Посткванты', count: 4, titles: ['Теоретико-кодовая криптография: математические задачи, сложность и постквантовые схемы', 'Постквантовые подписи на основе хеш-функций', 'Постквантовая криптография на изогениях', 'Криптография на решётках: математические основы, предположения о сложности и постквантовые схемы'] },
+    { label: 'Разное', count: 2, titles: ['Криптозащита дальномерных кодов GNSS (M-код, P(Y), SCE/SCA/NMA)', 'Безопасные многосторонние вычисления'] },
+  ]
+  const allTopicTitles = expectedTopicGroups.flatMap((group) => group.titles)
+  for (const group of [{ label: 'Все', count: 21, titles: allTopicTitles }, ...expectedTopicGroups]) {
+    const button = page.locator('.topic-group-button').filter({ hasText: group.label })
+    await button.waitFor()
+    assert.equal((await button.locator('.topic-group-count').textContent())?.trim(), String(group.count))
+    await button.click()
+    assert.equal(await button.getAttribute('aria-pressed'), 'true')
+    assert.equal(await page.locator('.catalog-list .entry-item').count(), group.count)
+    const titles = await page.locator('.catalog-list .entry-title').allTextContents()
+    assert.deepEqual([...titles].sort(), [...group.titles].sort(), `${group.label}: неверный состав группы`)
+    if (group.label === 'История') await page.screenshot({ path: `${qaDir}desktop-topic-groups.png` })
+  }
+  await page.locator('.topic-group-button').filter({ hasText: 'Все' }).click()
+  check('Группы конспектов содержат ожидаемые материалы, а «Все» восстанавливает 21 запись')
+
   await page.getByRole('button', { name: /Композиции шифрования и аутентификации/ }).click()
   await assertRichDocument()
   await page.locator('.markdown-body .table-scroll table').first().waitFor()
@@ -117,6 +140,8 @@ try {
     'Безопасные многосторонние вычисления',
     'Блочные шифры на основе SP-сетей',
     'Доказательства с нулевым разглашением',
+    'Шифр Виженера',
+    'Случайность в криптографии',
   ]
   for (const title of newTopicTitles) {
     await openSection('topics')
@@ -128,7 +153,7 @@ try {
     await assertNoOverflow(`Desktop: ${title}`)
   }
   await page.screenshot({ path: `${qaDir}desktop-new-topics.png` })
-  check('Шесть новых конспектов открываются с формулами, абзацами, таблицами и без переполнения')
+  check('Восемь новых конспектов открываются с формулами, абзацами, таблицами и без переполнения')
 
   await openSection('glossary')
   await page.getByRole('button', { name: /Soundness — стойкость к ложному доказательству/ }).click()
@@ -170,6 +195,8 @@ try {
     'secure_multiparty_computation.md',
     'sp_network_block_ciphers.md',
     'zero_knowledge_proofs.md',
+    'vigenere_cipher.md',
+    'randomness_in_cryptography.md',
     'schnorr_vs_elgamal.md',
     'crypto_review_10days_2026-07-07.md',
     '2026-12-09.json',
@@ -223,6 +250,20 @@ try {
   check('375 px: чтение и возврат к каталогу работают')
 
   await openSection('topics')
+  const mobileHistory = page.locator('.topic-group-button').filter({ hasText: 'История' })
+  await mobileHistory.click()
+  assert.equal(await page.locator('.catalog-list .entry-item').count(), 3)
+  await page.screenshot({ path: `${qaDir}mobile-topic-groups.png` })
+  await assertNoOverflow('Mobile topic groups overflow')
+  await page.getByRole('button', { name: /Шифр Виженера/ }).click()
+  await page.getByRole('heading', { name: 'Шифр Виженера', exact: true }).waitFor()
+  await assertRichDocument()
+  await page.getByRole('button', { name: 'К каталогу' }).click()
+  assert.equal(await mobileHistory.getAttribute('aria-pressed'), 'true')
+  assert.equal(await page.locator('.catalog-list .entry-item').count(), 3)
+  check('375 px: группа «История» сохраняется после чтения и возврата к каталогу')
+
+  await page.locator('.topic-group-button').filter({ hasText: 'Все' }).click()
   await page.getByRole('button', { name: /Формальные модели стойкости/ }).click()
   await assertRichDocument()
   await page.locator('.markdown-body .katex-display').first().scrollIntoViewIfNeeded()
@@ -239,7 +280,7 @@ try {
     await assertNoOverflow(`375 px: ${title}`)
   }
   await page.screenshot({ path: `${qaDir}mobile-new-topics.png` })
-  check('375 px: все шесть новых конспектов читаются без горизонтального переполнения')
+  check('375 px: все восемь новых конспектов читаются без горизонтального переполнения')
 
   await openSection('topics')
   await page.getByRole('button', { name: /Композиции шифрования и аутентификации/ }).click()

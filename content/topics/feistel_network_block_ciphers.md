@@ -2,6 +2,7 @@
 title: "Блочные шифры на основе сети Фейстеля"
 status: published
 updated: 2026-12-22
+group: block-ciphers
 tags: [блочные-шифры, Фейстель, DES, Магма, Camellia]
 summary: "Обратимость сети Фейстеля, ручные примеры, DES, «Магма», Blowfish, Camellia, CLEFIA и теорема Луби — Ракоффа."
 related: [content/topics/sp_network_block_ciphers.md, content/topics/authenticated_encryption_modes.md, content/topics/birthday_paradox_cryptography.md]

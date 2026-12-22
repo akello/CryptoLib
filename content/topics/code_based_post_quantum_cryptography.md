@@ -2,6 +2,7 @@
 title: "Теоретико-кодовая криптография: математические задачи, сложность и постквантовые схемы"
 status: published
 updated: 2026-12-12
+group: post-quantum
 tags: [code-based, post-quantum, syndrome-decoding, McEliece, HQC, BIKE, SDitH, KEM, signatures]
 summary: "Линейные коды и Syndrome Decoding, схемы McEliece, HQC и BIKE, кодовые подписи, SDitH и современное состояние постквантовой стандартизации."
 related: [content/topics/lattice_based_cryptography.md, content/glossary/kem.md, content/glossary/ind-cca.md, content/glossary/euf-cma.md, content/glossary/multiparty-computation.md]

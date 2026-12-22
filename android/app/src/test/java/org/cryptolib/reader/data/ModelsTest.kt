@@ -16,6 +16,7 @@ class ModelsTest {
         assertEquals(4, manifest.counts.papers)
         assertEquals(1, manifest.counts.topics)
         assertEquals(1, manifest.counts.glossary)
+        assertEquals("misc", manifest.topics.single().group)
         assertEquals("content/eprint/2026/2026-12-09.json", manifest.reviews.single().path)
         assertEquals("content/topics/zero-knowledge-basics.md", manifest.glossary.single().related.single())
         assertTrue(manifest.allEntries.all { it.artifacts.isNotEmpty() })

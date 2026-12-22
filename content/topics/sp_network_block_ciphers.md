@@ -2,6 +2,7 @@
 title: "Блочные шифры на основе SP-сетей"
 status: published
 updated: 2026-12-22
+group: block-ciphers
 tags: [SP-сеть, AES, Кузнечик, блочные-шифры]
 summary: "Обратимые слои SP-сетей, арифметика и раунды AES, «Кузнечик» и сравнение с сетью Фейстеля."
 related: [content/topics/feistel_network_block_ciphers.md, content/topics/authenticated_encryption_modes.md]

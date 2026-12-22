@@ -2,6 +2,7 @@
 title: "Шифр ВИК советской разведки"
 status: published
 updated: 2026-12-15
+group: history
 tags: [VIC, classical-ciphers, transposition, fractionation, AES, Kuznechik]
 summary: "Устройство ручного шифра ВИК, вычисление ключей и двойная перестановка на историческом примере, криптоанализ и сравнение с AES и «Кузнечиком»."
 related: [content/topics/shannon_secrecy_systems.md, content/topics/enigma.md]

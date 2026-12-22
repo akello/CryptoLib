@@ -2,6 +2,7 @@
 title: "Название материала"
 status: published
 updated: YYYY-MM-DD
+group: misc
 tags: [первая-тема, вторая-тема]
 summary: "Одно-два предложения для каталога и поиска."
 related: []

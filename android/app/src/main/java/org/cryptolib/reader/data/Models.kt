@@ -18,6 +18,7 @@ data class LibraryEntry(
     val summary: String? = null,
     val tags: List<String> = emptyList(),
     val related: List<String> = emptyList(),
+    val group: String = "misc",
     val paper_ids: List<String> = emptyList(),
     val artifacts: Map<String, Artifact> = emptyMap(),
 ) {

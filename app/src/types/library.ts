@@ -14,6 +14,7 @@ export interface BaseEntry {
   summary?: string
   tags: string[]
   related?: string[]
+  group?: string
   artifacts: Partial<Record<'json' | 'md' | 'html' | 'pdf', Artifact>>
 }
 

@@ -2,6 +2,7 @@
 title: "Криптография на решётках: математические основы, предположения о сложности и постквантовые схемы"
 status: published
 updated: 2026-12-11
+group: post-quantum
 tags: [lattices, LWE, SIS, Module-LWE, ML-KEM, ML-DSA, Falcon, post-quantum]
 summary: "Математические основы решёток, задачи SIS и LWE, редукции сложности, ML-KEM, ML-DSA, Falcon и современные стандарты постквантовой криптографии."
 related: [content/topics/formal_cryptographic_security_models.md]

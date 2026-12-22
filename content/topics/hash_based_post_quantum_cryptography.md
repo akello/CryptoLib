@@ -2,6 +2,7 @@
 title: "Постквантовые подписи на основе хеш-функций"
 status: published
 updated: 2026-12-16
+group: post-quantum
 tags: [hash-based, post-quantum, Lamport, WOTS+, Merkle-tree, LMS, XMSS, SPHINCS+, SLH-DSA]
 summary: "Одноразовые подписи Лэмпорта и WOTS+, деревья Меркла, LMS/XMSS и SLH-DSA: параметры, размеры, управление состоянием, атаки и стандарты."
 related: [content/topics/isogeny_based_post_quantum_cryptography.md, content/topics/birthday_paradox_cryptography.md, content/topics/lattice_based_cryptography.md, content/topics/code_based_post_quantum_cryptography.md, content/glossary/euf-cma.md]
