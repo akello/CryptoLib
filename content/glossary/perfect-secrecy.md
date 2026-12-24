@@ -1,10 +1,10 @@
 ---
 title: "Совершенная секретность — независимость сообщения и шифртекста"
 status: published
-updated: 2026-12-22
+updated: 2026-12-24
 tags: [Shannon, information-theory, secrecy]
 summary: "Информационно-теоретическое свойство: наблюдение шифртекста не меняет распределение вероятностей сообщений."
-related: [content/topics/shannon_secrecy_systems.md, content/glossary/one-time-pad.md, content/glossary/entropy.md, content/glossary/ind-cpa.md]
+related: [content/topics/shannon_secrecy_systems.md, content/glossary/one-time-pad.md, content/glossary/entropy.md, content/glossary/ind-cpa.md, content/topics/vernam_venona.md, content/glossary/vernam-cipher.md]
 ---
 
 # Совершенная секретность

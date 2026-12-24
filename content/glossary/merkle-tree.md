@@ -1,10 +1,10 @@
 ---
 title: "Дерево Меркла — хеш-дерево с путём аутентификации"
 status: published
-updated: 2026-12-22
+updated: 2026-12-24
 tags: [Merkle-tree, hash, authentication, hash-based]
 summary: "Двоичное дерево хешей, позволяющее связать множество листьев с одним корнем и подтверждать отдельный лист логарифмическим числом узлов."
-related: [content/topics/hash_based_post_quantum_cryptography.md, content/glossary/hash-based-signature.md, content/glossary/wots-plus.md, content/glossary/collision-resistance.md, content/glossary/slh-dsa.md]
+related: [content/topics/hash_based_post_quantum_cryptography.md, content/glossary/hash-based-signature.md, content/glossary/wots-plus.md, content/glossary/collision-resistance.md, content/glossary/slh-dsa.md, content/topics/hash_functions.md, content/glossary/cryptographic-hash-function.md]
 ---
 
 # Дерево Меркла

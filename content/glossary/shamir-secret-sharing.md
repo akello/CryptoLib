@@ -1,10 +1,10 @@
 ---
 title: "Схема Шамира — пороговое разделение на многочлене"
 status: published
-updated: 2026-12-22
+updated: 2026-12-24
 tags: [secret-sharing, Shamir, interpolation, MPC]
 summary: "Пороговая схема, в которой секретом служит значение случайного многочлена в нуле, а долями — его значения в разных точках."
-related: [content/topics/secure_multiparty_computation.md, content/glossary/secret-sharing.md, content/glossary/multiparty-computation.md]
+related: [content/topics/secure_multiparty_computation.md, content/glossary/secret-sharing.md, content/glossary/multiparty-computation.md, content/topics/secret_sharing.md, content/glossary/blakley-secret-sharing.md, content/glossary/verifiable-secret-sharing.md, content/glossary/proactive-secret-sharing.md]
 ---
 
 # Схема Шамира

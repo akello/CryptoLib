@@ -1,10 +1,10 @@
 ---
 title: "MAC — код аутентификации сообщения"
 status: published
-updated: 2026-12-11
+updated: 2026-12-24
 tags: [MAC, authentication, integrity, symmetric-key]
 summary: "Симметричный механизм проверки подлинности и целостности сообщения с помощью общего секретного ключа."
-related: [content/topics/formal_cryptographic_security_models.md, content/topics/authenticated_encryption_modes.md, content/glossary/euf-cma.md, content/glossary/suf-cma.md]
+related: [content/topics/formal_cryptographic_security_models.md, content/topics/authenticated_encryption_modes.md, content/glossary/euf-cma.md, content/glossary/suf-cma.md, content/topics/hash_functions.md, content/glossary/hmac.md]
 ---
 
 # MAC

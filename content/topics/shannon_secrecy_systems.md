@@ -1,11 +1,11 @@
 ---
 title: "Клод Шеннон. «Теория связи в секретных системах»"
 status: published
-updated: 2026-12-15
+updated: 2026-12-24
 group: theory
 tags: [Shannon, perfect-secrecy, entropy, unicity-distance, one-time-pad, information-theory]
 summary: "Модель секретной системы Шеннона, совершенная секретность, энтропия ключа, расстояние единственности и принципы рассеивания и перемешивания."
-related: [content/topics/vic_cipher.md, content/topics/formal_cryptographic_security_models.md]
+related: [content/topics/vic_cipher.md, content/topics/formal_cryptographic_security_models.md, content/topics/vernam_venona.md]
 ---
 
 # Клод Шеннон. «Теория связи в секретных системах»

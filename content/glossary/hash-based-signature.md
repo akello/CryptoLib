@@ -1,10 +1,10 @@
 ---
 title: "Хеш-подпись — цифровая подпись на основе хеш-функций"
 status: published
-updated: 2026-12-22
+updated: 2026-12-24
 tags: [hash-based, signatures, post-quantum, Merkle]
 summary: "Семейство подписей, стойкость которых строится на свойствах хеш-функций и конструкциях одноразовых ключей, цепочек и деревьев."
-related: [content/topics/hash_based_post_quantum_cryptography.md, content/glossary/collision-resistance.md, content/glossary/wots-plus.md, content/glossary/merkle-tree.md, content/glossary/slh-dsa.md, content/glossary/euf-cma.md]
+related: [content/topics/hash_based_post_quantum_cryptography.md, content/glossary/collision-resistance.md, content/glossary/wots-plus.md, content/glossary/merkle-tree.md, content/glossary/slh-dsa.md, content/glossary/euf-cma.md, content/topics/hash_functions.md, content/glossary/cryptographic-hash-function.md]
 ---
 
 # Хеш-подпись

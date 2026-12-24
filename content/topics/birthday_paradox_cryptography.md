@@ -1,11 +1,11 @@
 ---
 title: "Парадокс дней рождений и его применение в криптографии"
 status: published
-updated: 2026-12-09
+updated: 2026-12-24
 group: theory
 tags: [birthday-paradox, hash-functions, collisions, probability, SHA-256]
 summary: "Вывод вероятности совпадений, оценка порядка √N и связь атаки дней рождений со стойкостью хеш-функций к коллизиям и прообразам."
-related: []
+related: [content/topics/hash_functions.md]
 ---
 
 # Парадокс дней рождений и его применение в криптографии

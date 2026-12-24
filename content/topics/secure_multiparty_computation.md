@@ -1,11 +1,11 @@
 ---
 title: "Безопасные многосторонние вычисления"
 status: published
-updated: 2026-12-22
+updated: 2026-12-24
 group: misc
 tags: [MPC, разделение-секрета, BGW, SPDZ, схемы-Яо]
 summary: "Модели безопасности MPC, разделение секрета, BGW, тройки Бивера, SPDZ, схемы Яо и сравнение с FHE."
-related: [content/topics/fully_homomorphic_encryption.md, content/topics/formal_cryptographic_security_models.md, content/eprint/2026/2026-12-22.json]
+related: [content/topics/fully_homomorphic_encryption.md, content/topics/formal_cryptographic_security_models.md, content/eprint/2026/2026-12-22.json, content/topics/secret_sharing.md]
 ---
 
 # Безопасные многосторонние вычисления

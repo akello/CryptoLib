@@ -1,10 +1,10 @@
 ---
 title: "Энтропия Шеннона — средняя неопределённость источника"
 status: published
-updated: 2026-12-22
+updated: 2026-12-24
 tags: [entropy, Shannon, randomness]
 summary: "Средняя неопределённость дискретной случайной величины, измеряемая в битах при логарифме по основанию два."
-related: [content/topics/randomness_in_cryptography.md, content/topics/shannon_secrecy_systems.md, content/glossary/min-entropy.md, content/glossary/unicity-distance.md]
+related: [content/topics/randomness_in_cryptography.md, content/topics/shannon_secrecy_systems.md, content/glossary/min-entropy.md, content/glossary/unicity-distance.md, content/topics/secret_sharing.md, content/topics/vernam_venona.md]
 ---
 
 # Энтропия Шеннона

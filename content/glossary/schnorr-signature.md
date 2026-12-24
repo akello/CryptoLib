@@ -1,10 +1,10 @@
 ---
 title: "Подпись Шнора — подпись на основе Σ-протокола"
 status: published
-updated: 2026-12-11
+updated: 2026-12-24
 tags: [Schnorr, signatures, discrete-log, Fiat-Shamir]
 summary: "Схема подписи, полученная из доказательства знания дискретного логарифма с преобразованием Fiat–Shamir."
-related: [content/reviews/schnorr_vs_elgamal.md, content/glossary/fiat-shamir.md, content/glossary/euf-cma.md, content/glossary/nonce.md]
+related: [content/reviews/schnorr_vs_elgamal.md, content/glossary/fiat-shamir.md, content/glossary/euf-cma.md, content/glossary/nonce.md, content/topics/elliptic_curves.md, content/glossary/eddsa.md, content/glossary/threshold-signature.md]
 ---
 
 # Подпись Шнора

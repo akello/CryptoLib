@@ -1,10 +1,10 @@
 ---
 title: "KEM — механизм инкапсуляции ключей"
 status: published
-updated: 2026-12-11
+updated: 2026-12-24
 tags: [KEM, key-establishment, public-key]
 summary: "Протокольный примитив для создания общего секретного ключа и его инкапсулированного представления."
-related: [content/topics/lattice_based_cryptography.md, content/glossary/ml-kem.md, content/glossary/aead.md, content/glossary/ind-cca.md]
+related: [content/topics/lattice_based_cryptography.md, content/glossary/ml-kem.md, content/glossary/aead.md, content/glossary/ind-cca.md, content/topics/messenger_e2ee.md, content/glossary/pqxdh.md]
 ---
 
 # KEM

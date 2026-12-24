@@ -1,10 +1,10 @@
 ---
 title: "Nonce — значение, которое нельзя повторять в заданной области"
 status: published
-updated: 2026-12-22
+updated: 2026-12-24
 tags: [nonce, IV, AEAD, signatures]
 summary: "Параметр шифрования или подписи, повторное использование которого может нарушить конфиденциальность или раскрыть секретный ключ."
-related: [content/topics/authenticated_encryption_modes.md, content/topics/randomness_in_cryptography.md, content/reviews/schnorr_vs_elgamal.md, content/glossary/aead.md, content/glossary/schnorr-signature.md, content/glossary/csprng.md]
+related: [content/topics/authenticated_encryption_modes.md, content/topics/randomness_in_cryptography.md, content/reviews/schnorr_vs_elgamal.md, content/glossary/aead.md, content/glossary/schnorr-signature.md, content/glossary/csprng.md, content/topics/elliptic_curves.md, content/glossary/ecdsa.md, content/glossary/eddsa.md]
 ---
 
 # Nonce

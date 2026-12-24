@@ -1,10 +1,10 @@
 ---
 title: "Разделение секрета — доли с заданной структурой доступа"
 status: published
-updated: 2026-12-22
+updated: 2026-12-24
 tags: [MPC, secret-sharing, threshold]
 summary: "Распределение секрета на доли так, чтобы только разрешённые коалиции могли восстановить его или выполнить разрешённую операцию."
-related: [content/topics/secure_multiparty_computation.md, content/glossary/multiparty-computation.md, content/glossary/shamir-secret-sharing.md, content/glossary/beaver-triples.md]
+related: [content/topics/secure_multiparty_computation.md, content/glossary/multiparty-computation.md, content/glossary/shamir-secret-sharing.md, content/glossary/beaver-triples.md, content/topics/secret_sharing.md, content/glossary/access-structure.md, content/glossary/blakley-secret-sharing.md, content/glossary/verifiable-secret-sharing.md]
 ---
 
 # Разделение секрета

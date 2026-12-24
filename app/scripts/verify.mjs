@@ -55,7 +55,7 @@ const assertGlossaryDocument = async (entry) => {
   assert.ok(await page.locator('.markdown-body a[href^="https://"]').count() >= 1, `${entry.title}: нет первичного источника`)
   assert.equal(await page.locator('.katex-error').count(), 0)
   assert.equal(await page.locator('.markdown-body [node]').count(), 0)
-  if (['polyalphabetic-substitution', 'entropy', 'min-entropy', 'syndrome-decoding', 'isogeny'].includes(entry.slug)) {
+  if (['polyalphabetic-substitution', 'entropy', 'min-entropy', 'syndrome-decoding', 'isogeny', 'elliptic-curve', 'ecdsa', 'double-ratchet', 'pedersen-commitment', 'two-time-pad'].includes(entry.slug)) {
     await page.locator('.markdown-body .katex-display').first().waitFor()
   }
 }
@@ -103,6 +103,50 @@ const newGlossaryEntries = [
   { slug: 'sidh-sike', title: 'SIDH и SIKE — взломанные протоколы на изогениях', topic: 'Постквантовая криптография на изогениях' },
 ]
 assert.equal(newGlossaryEntries.length, 38)
+const latestGlossaryEntries = [
+  { slug: 'elliptic-curve', title: 'Эллиптическая кривая над конечным полем — группа точек', topic: 'Криптография на эллиптических кривых' },
+  { slug: 'ecdlp', title: 'ECDLP — дискретное логарифмирование на эллиптической кривой', topic: 'Криптография на эллиптических кривых' },
+  { slug: 'ecdh', title: 'ECDH — обмен ключами на эллиптической кривой', topic: 'Криптография на эллиптических кривых' },
+  { slug: 'ecdsa', title: 'ECDSA — подпись на эллиптической кривой', topic: 'Криптография на эллиптических кривых' },
+  { slug: 'eddsa', title: 'EdDSA и Ed25519 — детерминированная подпись на кривой Эдвардса', topic: 'Криптография на эллиптических кривых' },
+  { slug: 'x25519', title: 'X25519 — согласование ключа на Curve25519', topic: 'Криптография на эллиптических кривых' },
+  { slug: 'gost-34-10', title: 'ГОСТ 34.10 — российская цифровая подпись', topic: 'Криптография на эллиптических кривых' },
+  { slug: 'fialka-m125', title: 'М-125 «Фиалка» — советская десятироторная шифровальная машина', topic: 'Шифровальная машина М-125 «Фиалка»' },
+  { slug: 'cryptographic-hash-function', title: 'Криптографическая хеш-функция — дайджест с вычислительными свойствами', topic: 'Криптографические хеш-функции' },
+  { slug: 'preimage-resistance', title: 'Стойкость к прообразу и второму прообразу', topic: 'Криптографические хеш-функции' },
+  { slug: 'merkle-damgard', title: 'Конструкция Меркла — Дамгарда — итеративное сжатие сообщения', topic: 'Криптографические хеш-функции' },
+  { slug: 'sponge-construction', title: 'Губчатая конструкция — поглощение входа и выдача результата', topic: 'Криптографические хеш-функции' },
+  { slug: 'sha-2', title: 'SHA-2 — семейство хеш-функций на конструкции Меркла — Дамгарда', topic: 'Криптографические хеш-функции' },
+  { slug: 'sha-3', title: 'SHA-3 — стандарт хеширования на перестановке Keccak', topic: 'Криптографические хеш-функции' },
+  { slug: 'xof', title: 'XOF — функция с расширяемым выходом', topic: 'Криптографические хеш-функции' },
+  { slug: 'stribog', title: '«Стрибог» — российская хеш-функция ГОСТ 34.11', topic: 'Криптографические хеш-функции' },
+  { slug: 'hmac', title: 'HMAC — код аутентификации на основе хеш-функции', topic: 'Криптографические хеш-функции' },
+  { slug: 'hkdf', title: 'HKDF — выработка ключей через Extract и Expand', topic: 'Криптографические хеш-функции' },
+  { slug: 'memory-hard-function', title: 'Память-трудная функция — защита парольного хеширования', topic: 'Криптографические хеш-функции' },
+  { slug: 'end-to-end-encryption', title: 'Сквозное шифрование — ключи только на конечных устройствах', topic: 'Сквозное шифрование в мессенджерах' },
+  { slug: 'double-ratchet', title: 'Double Ratchet — двойной храповик ключей сообщений', topic: 'Сквозное шифрование в мессенджерах' },
+  { slug: 'forward-secrecy', title: 'Прямая секретность — защита прошлых сеансов после компрометации', topic: 'Сквозное шифрование в мессенджерах' },
+  { slug: 'post-compromise-security', title: 'Восстановление после компрометации — защита будущих сообщений', topic: 'Сквозное шифрование в мессенджерах' },
+  { slug: 'pqxdh', title: 'PQXDH — постквантовое начало асинхронного сеанса Signal', topic: 'Сквозное шифрование в мессенджерах' },
+  { slug: 'sender-keys', title: 'Sender Keys — групповая рассылка по ключу отправителя', topic: 'Сквозное шифрование в мессенджерах' },
+  { slug: 'safety-number', title: 'Число безопасности — проверка ключей собеседника', topic: 'Сквозное шифрование в мессенджерах' },
+  { slug: 'triple-ratchet', title: 'Triple Ratchet — сочетание классического и постквантового храповиков', topic: 'Сквозное шифрование в мессенджерах' },
+  { slug: 'access-structure', title: 'Структура доступа — разрешённые коалиции участников', topic: 'Схемы разделения секрета' },
+  { slug: 'blakley-secret-sharing', title: 'Схема Блэкли — разделение секрета через гиперплоскости', topic: 'Схемы разделения секрета' },
+  { slug: 'verifiable-secret-sharing', title: 'Проверяемое разделение секрета — контроль согласованности долей', topic: 'Схемы разделения секрета' },
+  { slug: 'feldman-commitment', title: 'Обязательства Фельдмана — проверка долей через показатели', topic: 'Схемы разделения секрета' },
+  { slug: 'pedersen-commitment', title: 'Обязательство Педерсена — совершенное сокрытие значения', topic: 'Схемы разделения секрета' },
+  { slug: 'distributed-key-generation', title: 'Распределённая генерация ключа — общий ключ без единственного дилера', topic: 'Схемы разделения секрета' },
+  { slug: 'threshold-signature', title: 'Пороговая подпись — совместное подписание без сборки ключа', topic: 'Схемы разделения секрета' },
+  { slug: 'proactive-secret-sharing', title: 'Проактивное разделение секрета — обновление долей между эпохами', topic: 'Схемы разделения секрета' },
+  { slug: 'vernam-cipher', title: 'Шифр Вернама — сложение сообщения с ключевой лентой', topic: 'Шифр Вернама и проект «Венона»' },
+  { slug: 'two-time-pad', title: 'Двухразовый блокнот — опасное повторное использование гаммы', topic: 'Шифр Вернама и проект «Венона»' },
+  { slug: 'venona-project', title: '«Венона» — проект изучения советских шифртелеграмм', topic: 'Шифр Вернама и проект «Венона»' },
+  { slug: 'codebook', title: 'Кодовая книга — словарь обозначений для слов и сообщений', topic: 'Шифр Вернама и проект «Венона»' },
+]
+assert.equal(latestGlossaryEntries.length, 39)
+const verifiedGlossaryEntries = [...newGlossaryEntries, ...latestGlossaryEntries]
+assert.equal(verifiedGlossaryEntries.length, 77)
 
 try {
   await page.goto(baseURL, { waitUntil: 'networkidle' })
@@ -144,15 +188,15 @@ try {
 
   await openSection('topics')
   const expectedTopicGroups = [
-    { label: 'История', count: 3, titles: ['Как работала «Энигма» и как раскрыли её шифр', 'Шифр ВИК советской разведки', 'Шифр Виженера'] },
+    { label: 'История', count: 5, titles: ['Как работала «Энигма» и как раскрыли её шифр', 'Шифр ВИК советской разведки', 'Шифр Виженера', 'Шифровальная машина М-125 «Фиалка»', 'Шифр Вернама и проект «Венона»'] },
     { label: 'Блочные шифры', count: 3, titles: ['Композиции шифрования и аутентификации: EtM, E&M, MtE', 'Блочные шифры на основе сети Фейстеля', 'Блочные шифры на основе SP-сетей'] },
-    { label: 'Асимметричные механизмы', count: 2, titles: ['Слепая электронная подпись', 'Полностью гомоморфное шифрование'] },
-    { label: 'Теория', count: 7, titles: ['Парадокс дней рождений и его применение в криптографии', 'Булевы функции в криптографии: свойства, бент-функции и современные результаты', 'Формальные модели стойкости в криптографии: IND, INT, EUF и SUF', 'Случайность в криптографии', 'Клод Шеннон. «Теория связи в секретных системах»', 'Zero-knowledge: с чего начать', 'Доказательства с нулевым разглашением'] },
+    { label: 'Асимметричные механизмы', count: 3, titles: ['Слепая электронная подпись', 'Полностью гомоморфное шифрование', 'Криптография на эллиптических кривых'] },
+    { label: 'Теория', count: 9, titles: ['Парадокс дней рождений и его применение в криптографии', 'Булевы функции в криптографии: свойства, бент-функции и современные результаты', 'Формальные модели стойкости в криптографии: IND, INT, EUF и SUF', 'Случайность в криптографии', 'Клод Шеннон. «Теория связи в секретных системах»', 'Zero-knowledge: с чего начать', 'Доказательства с нулевым разглашением', 'Криптографические хеш-функции', 'Схемы разделения секрета'] },
     { label: 'Посткванты', count: 4, titles: ['Теоретико-кодовая криптография: математические задачи, сложность и постквантовые схемы', 'Постквантовые подписи на основе хеш-функций', 'Постквантовая криптография на изогениях', 'Криптография на решётках: математические основы, предположения о сложности и постквантовые схемы'] },
-    { label: 'Разное', count: 2, titles: ['Криптозащита дальномерных кодов GNSS (M-код, P(Y), SCE/SCA/NMA)', 'Безопасные многосторонние вычисления'] },
+    { label: 'Разное', count: 3, titles: ['Криптозащита дальномерных кодов GNSS (M-код, P(Y), SCE/SCA/NMA)', 'Безопасные многосторонние вычисления', 'Сквозное шифрование в мессенджерах'] },
   ]
   const allTopicTitles = expectedTopicGroups.flatMap((group) => group.titles)
-  for (const group of [{ label: 'Все', count: 21, titles: allTopicTitles }, ...expectedTopicGroups]) {
+  for (const group of [{ label: 'Все', count: 27, titles: allTopicTitles }, ...expectedTopicGroups]) {
     const button = page.locator('.topic-group-button').filter({ hasText: group.label })
     await button.waitFor()
     assert.equal((await button.locator('.topic-group-count').textContent())?.trim(), String(group.count))
@@ -164,7 +208,7 @@ try {
     if (group.label === 'История') await page.screenshot({ path: `${qaDir}desktop-topic-groups.png` })
   }
   await page.locator('.topic-group-button').filter({ hasText: 'Все' }).click()
-  check('Группы конспектов содержат ожидаемые материалы, а «Все» восстанавливает 21 запись')
+  check('Группы конспектов содержат ожидаемые материалы, а «Все» восстанавливает 27 записей')
 
   await page.getByRole('button', { name: /Композиции шифрования и аутентификации/ }).click()
   await assertRichDocument()
@@ -197,6 +241,12 @@ try {
     'Доказательства с нулевым разглашением',
     'Шифр Виженера',
     'Случайность в криптографии',
+    'Криптография на эллиптических кривых',
+    'Шифровальная машина М-125 «Фиалка»',
+    'Криптографические хеш-функции',
+    'Сквозное шифрование в мессенджерах',
+    'Схемы разделения секрета',
+    'Шифр Вернама и проект «Венона»',
   ]
   for (const title of newTopicTitles) {
     await openSection('topics')
@@ -204,11 +254,12 @@ try {
     await page.getByRole('heading', { name: title, exact: true }).waitFor()
     await assertRichDocument()
     assert.ok(await page.locator('.markdown-body p').count() > 5, `${title}: недостаточно текстового содержимого`)
+    assert.equal(await page.locator('.markdown-body code.language-mermaid').count(), 0, `${title}: Mermaid не поддерживается офлайн-читалкой`)
     await page.locator('.markdown-body .table-scroll table').first().waitFor()
     await assertNoOverflow(`Desktop: ${title}`)
   }
   await page.screenshot({ path: `${qaDir}desktop-new-topics.png` })
-  check('Восемь новых конспектов открываются с формулами, абзацами, таблицами и без переполнения')
+  check('Четырнадцать новых конспектов открываются с формулами, абзацами, таблицами и без переполнения')
 
   await openSection('glossary')
   await page.getByRole('button', { name: /Soundness — стойкость к ложному доказательству/ }).click()
@@ -217,19 +268,19 @@ try {
   await page.getByRole('heading', { name: 'Zero-knowledge: с чего начать', exact: true }).waitFor()
   check('Связь между ручными материалами работает')
 
-  for (const entry of newGlossaryEntries) {
+  for (const entry of verifiedGlossaryEntries) {
     await openSection('glossary')
     await page.getByRole('button', { name: entry.title }).first().click()
     await page.getByRole('heading', { name: entry.title, exact: true }).waitFor()
     await assertGlossaryDocument(entry)
     await assertNoOverflow(`Desktop: ${entry.title}`)
-    if (['perfect-secrecy', 'blind-signature', 'shamir-secret-sharing', 'syndrome-decoding', 'isogeny'].includes(entry.slug)) {
+    if (['perfect-secrecy', 'blind-signature', 'shamir-secret-sharing', 'syndrome-decoding', 'isogeny', 'ecdsa', 'double-ratchet', 'pedersen-commitment'].includes(entry.slug)) {
       await page.screenshot({ path: `${qaDir}desktop-glossary-${entry.slug}.png` })
     }
     await page.locator('.related-block').getByRole('button', { name: entry.topic, exact: true }).click()
     await page.getByRole('heading', { name: entry.topic, exact: true }).waitFor()
   }
-  check('Все 38 новых терминов открываются, содержат источники и ведут к нужным конспектам')
+  check('Все 77 новых терминов открываются, содержат источники и ведут к нужным конспектам')
 
   const search = page.getByRole('textbox', { name: 'Поиск по всей библиотеке' })
   await search.fill('2026/3227')
@@ -254,7 +305,7 @@ try {
     return { keys, urls: requests.map((request) => request.url) }
   })
   for (const path of [
-    ...newGlossaryEntries.map((entry) => `${entry.slug}.md`),
+    ...verifiedGlossaryEntries.map((entry) => `${entry.slug}.md`),
     'zero-knowledge-basics.md',
     'authenticated_encryption_modes.md',
     'birthday_paradox_cryptography.md',
@@ -267,6 +318,12 @@ try {
     'zero_knowledge_proofs.md',
     'vigenere_cipher.md',
     'randomness_in_cryptography.md',
+    'elliptic_curves.md',
+    'fialka_m125.md',
+    'hash_functions.md',
+    'messenger_e2ee.md',
+    'secret_sharing.md',
+    'vernam_venona.md',
     'schnorr_vs_elgamal.md',
     'crypto_review_10days_2026-07-07.md',
     '2026-12-09.json',
@@ -295,6 +352,12 @@ try {
   await openSection('topics')
   await page.getByRole('button', { name: /Полностью гомоморфное шифрование/ }).click()
   await assertRichDocument()
+  await openSection('topics')
+  await page.getByRole('button', { name: /Криптографические хеш-функции/ }).click()
+  await assertRichDocument()
+  await openSection('topics')
+  await page.getByRole('button', { name: /Сквозное шифрование в мессенджерах/ }).click()
+  await assertRichDocument()
   await openSection('reviews')
   await page.getByRole('button', { name: /Обзор IACR ePrint за 10 дней/ }).click()
   await page.getByRole('heading', { name: /HAWK Controversy/ }).waitFor()
@@ -322,7 +385,7 @@ try {
   await openSection('topics')
   const mobileHistory = page.locator('.topic-group-button').filter({ hasText: 'История' })
   await mobileHistory.click()
-  assert.equal(await page.locator('.catalog-list .entry-item').count(), 3)
+  assert.equal(await page.locator('.catalog-list .entry-item').count(), 5)
   await page.screenshot({ path: `${qaDir}mobile-topic-groups.png` })
   await assertNoOverflow('Mobile topic groups overflow')
   await page.getByRole('button', { name: /Шифр Виженера/ }).click()
@@ -330,7 +393,7 @@ try {
   await assertRichDocument()
   await page.getByRole('button', { name: 'К каталогу' }).click()
   assert.equal(await mobileHistory.getAttribute('aria-pressed'), 'true')
-  assert.equal(await page.locator('.catalog-list .entry-item').count(), 3)
+  assert.equal(await page.locator('.catalog-list .entry-item').count(), 5)
   check('375 px: группа «История» сохраняется после чтения и возврата к каталогу')
 
   await page.locator('.topic-group-button').filter({ hasText: 'Все' }).click()
@@ -350,20 +413,20 @@ try {
     await assertNoOverflow(`375 px: ${title}`)
   }
   await page.screenshot({ path: `${qaDir}mobile-new-topics.png` })
-  check('375 px: все восемь новых конспектов читаются без горизонтального переполнения')
+  check('375 px: все четырнадцать новых конспектов читаются без горизонтального переполнения')
 
-  for (const entry of newGlossaryEntries) {
+  for (const entry of verifiedGlossaryEntries) {
     await openSection('glossary')
     await page.getByRole('button', { name: entry.title }).first().click()
     await page.getByRole('heading', { name: entry.title, exact: true }).waitFor()
     await assertGlossaryDocument(entry)
     await assertNoOverflow(`375 px: ${entry.title}`)
-    if (['min-entropy', 'rejection-sampling', 'sidh-sike'].includes(entry.slug)) {
+    if (['min-entropy', 'rejection-sampling', 'sidh-sike', 'safety-number', 'two-time-pad'].includes(entry.slug)) {
       await page.evaluate(() => window.scrollTo(0, 0))
       await page.screenshot({ path: `${qaDir}mobile-glossary-${entry.slug}.png`, fullPage: false })
     }
   }
-  check('375 px: все 38 новых терминов читаются без горизонтального переполнения')
+  check('375 px: все 77 новых терминов читаются без горизонтального переполнения')
 
   await openSection('topics')
   await page.getByRole('button', { name: /Композиции шифрования и аутентификации/ }).click()

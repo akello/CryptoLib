@@ -1,10 +1,10 @@
 ---
 title: "Роторная шифровальная машина — меняющиеся механические подстановки"
 status: published
-updated: 2026-12-22
+updated: 2026-12-24
 tags: [history, Enigma, rotors, substitution]
 summary: "Электромеханический шифр, в котором вращение роторов изменяет электрическую подстановку после обработки символов."
-related: [content/topics/enigma.md, content/glossary/polyalphabetic-substitution.md]
+related: [content/topics/enigma.md, content/glossary/polyalphabetic-substitution.md, content/topics/fialka_m125.md, content/glossary/fialka-m125.md]
 ---
 
 # Роторная шифровальная машина

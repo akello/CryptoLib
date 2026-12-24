@@ -1,10 +1,10 @@
 ---
 title: "Одноразовый блокнот — равномерный ключ на одно сообщение"
 status: published
-updated: 2026-12-22
+updated: 2026-12-24
 tags: [Shannon, perfect-secrecy, XOR]
 summary: "Шифр, в котором сообщение складывается с независимой равномерной ключевой последовательностью той же длины, используемой только один раз."
-related: [content/topics/shannon_secrecy_systems.md, content/topics/vigenere_cipher.md, content/glossary/perfect-secrecy.md, content/glossary/entropy.md]
+related: [content/topics/shannon_secrecy_systems.md, content/topics/vigenere_cipher.md, content/glossary/perfect-secrecy.md, content/glossary/entropy.md, content/topics/vernam_venona.md, content/glossary/vernam-cipher.md, content/glossary/two-time-pad.md, content/glossary/venona-project.md]
 ---
 
 # Одноразовый блокнот
